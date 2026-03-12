@@ -8,8 +8,9 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import { Calendar } from "lucide-react";
-
+// import { Calendar } from "lucide-react";
+import FilterDropdown from "../../components/FilterDropdown"; 
+import Calendar from "../../assets/images/dash_calander.png"; 
 const data = [
   { month: "April", value: 28 },
   { month: "May", value: 64 },
@@ -29,6 +30,13 @@ const CustomTooltip = ({ active, payload }) => {
 };
 
 const InvestorAcquisition = () => {
+  const [growthRange, setGrowthRange] = React.useState("April-July");
+  const growthOptions = [
+    "April-July",
+    "Aug-Nov",
+    "Dec-March"
+  ];
+
   return (
     <div className="flex flex-col h-full">
       
@@ -37,11 +45,12 @@ const InvestorAcquisition = () => {
         <h3 className="text-white text-lg font-semibold">
           Investor Acquisition
         </h3>
-
-        <div className="flex items-center gap-2 bg-[#1B1F2A] px-4 py-2 rounded-xl text-sm text-white/80">
-          <Calendar size={16} />
-          April - July
-        </div>
+        <FilterDropdown
+          icon={Calendar}
+          options={growthOptions}
+          value={growthRange}
+          onChange={setGrowthRange}
+        />
       </div>
 
       {/* Chart */}

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
+import { FiChevronDown } from "react-icons/fi";
 
-const FilterDropdown = ({ options, value, onChange }) => {
+const FilterDropdown = ({ options, value, onChange, icon }) => {
     const [open, setOpen] = useState(false);
     const ref = useRef();
 
@@ -18,10 +19,17 @@ const FilterDropdown = ({ options, value, onChange }) => {
         <div className="relative" ref={ref}>
             {/* Button */}
             <button
-                onClick={() => setOpen(!open)}
-                className="date-tag"
+              onClick={() => setOpen(!open)}
+              className="date-tag flex items-center justify-between gap-2"
             >
-                {value} 
+              <div className="flex items-center gap-2">
+                {icon && <img src={icon} alt="icon" className="w-4 h-4" />}
+                <span className="text-white">{value}</span>
+              </div>
+
+              <FiChevronDown
+                className={` text-white transition-transform ${open ? "rotate-180" : ""}`}
+              />
             </button>
 
             {/* Popup */}
@@ -36,7 +44,7 @@ const FilterDropdown = ({ options, value, onChange }) => {
                                 setOpen(false);
                             }}
                         >
-                            <span className="font-size-16">{opt}</span>
+                            <span className="text-white font-size-16">{opt}</span>
 
                             <div
                                 className={`radio-indicator ${value === opt ? "active" : ""

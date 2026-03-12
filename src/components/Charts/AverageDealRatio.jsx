@@ -2,13 +2,13 @@ import { PieChart, Pie, Cell } from "recharts";
 import Ankit from "../../assets/images/ankit.png";
 
 const AverageDealRatio = ({ value }) => {
-    const percent = value; // e.g., 45.7%
+    const percent = value;
     const data = [
         { name: "completed", value: percent },
         { name: "remaining", value: 100 - percent },
     ];
 
-    const COLORS = ["#27AE60", "#1A1F2E"]; // green + dark background
+    const COLORS = ["#27AE60", "#1A1F2E"];
 
     const listItems = [
         { name: "Dangote Cement", img: Ankit },

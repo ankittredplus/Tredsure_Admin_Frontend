@@ -10,7 +10,7 @@ import FilterDropdown from "../../components/FilterDropdown";
 import AverageDealRatio from "../../components/Charts/AverageDealRatio";
 import BusinessGrowthChart from "../../components/Charts/BusinessGrowthChart";
 import InvestorAcquisition from "../../components/Charts/InvestorAcquisition";
-
+import BusinessIcon from "../../assets/images/business.png";
 
 const dashboardData = {
   financialSnapshot: {
@@ -66,31 +66,32 @@ const monthList = [
 ];
 
 const allGrowthData = [
-  { month: "April", investor: 75, investment: 25, revenue: 5 },
-  { month: "May", investor: 85, investment: 65, revenue: 35 },
-  { month: "June", investor: 40, investment: 25, revenue: 10 },
-  { month: "July", investor: 120, investment: 65, revenue: 45 },
-  { month: "August", investor: 140, investment: 90, revenue: 60 },
-  { month: "September", investor: 100, investment: 70, revenue: 50 },
-  { month: "October", investor: 80, investment: 55, revenue: 40 },
-  { month: "November", investor: 130, investment: 95, revenue: 70 },
+  { month: "January", investor: 40, investment: 0.8, revenue: 0.8 },
+  { month: "February", investor: 55, investment: 1.6, revenue: 1.6 },
+  { month: "March", investor: 70, investment: 2.4, revenue: 2.4 },
+  { month: "April", investor: 75, investment: 3.2, revenue: 3.2 },
+  { month: "May", investor: 85, investment: 4.0, revenue: 4.0 },
+  { month: "June", investor: 90, investment: 4.8, revenue: 4.8 },
+  { month: "July", investor: 120, investment: 5.6, revenue: 5.6 },
+  { month: "August", investor: 140, investment: 6.4, revenue: 6.4 },
+  { month: "September", investor: 110, investment: 7.2, revenue: 7.2 },
+  { month: "October", investor: 100, investment: 8.0, revenue: 8.0 },
+  { month: "November", investor: 130, investment: 8.8, revenue: 8.8 },
+  { month: "December", investor: 150, investment: 9.6, revenue: 9.6 },
 ];
 
 const Dashboard = () => {
   const [startMonth, setStartMonth] = useState(new Date("2025-04-01"));
   const [endMonth, setEndMonth] = useState(new Date("2025-07-01"));
-  const [showMonthPicker, setShowMonthPicker] = useState(false);
 
   const [startSingleMonth, setStartSingleMonth] = useState(new Date("2025-04-01"));
-  const [showSingleMonthPicker, setShowSingleMonthPicker] = useState(false);
 
   const [startYear, setStartYear] = useState(new Date("2024-01-01"));
   const [endYear, setEndYear] = useState(new Date("2025-01-01"));
-  const [showYearPicker, setShowYearPicker] = useState(false);
 
-  const [investorType, setInvestorType] = useState("Individual");
-  const [vendorType, setVendorType] = useState("Assured");
-  const [dealType, setDealType] = useState("Assured");
+  const [investorType, setInvestorType] = useState("Individual Investor");
+  const [vendorType, setVendorType] = useState("Assured Vendor");
+  const [dealType, setDealType] = useState("Assured Deal");
 
 
   const growthData = allGrowthData.filter((item) => {
@@ -121,7 +122,18 @@ const Dashboard = () => {
     { img: Ankit, name: "Dangote Cement", date: "22 Oct 2025", amount: "₹ 80,00,000.00" },
   ];
 
-  return (
+  const [growthRange, setGrowthRange] = useState("April-July");
+  const growthOptions = [
+    "April-July",
+    "Aug-Nov",
+    "Dec-March"
+  ];
+  const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+  const [selectedMonth, setSelectedMonth] = useState("April");
+ return (
     <div className="dashboard-grid">
   <div className="dashboard-top-row">
 
@@ -202,36 +214,38 @@ const Dashboard = () => {
         </div>
       </div>
 </div>
+
       {/* Business Growth Overview */}
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 res-w-100">
         <div className="xl:col-span-3 card-graph">
           <div className="flex justify-between items-center card-title">
-            <span>Business Growth Overview</span>
-            <div
-              className="date-tag flex items-center gap-3 cursor-pointer"
-              onClick={() => setShowMonthPicker(true)}
-            >
-              <img src={Calender} alt="calendar" />
-              {startMonth.toLocaleString("default", { month: "long" })} -{" "}
-              {endMonth.toLocaleString("default", { month: "long" })}
+            <div className="flex items-center gap-2">
+              <img src={BusinessIcon} alt="icon" className="dash-nav-icon" />
+              <span>Business Growth Overview</span>
             </div>
+            <FilterDropdown
+              icon={Calender}
+              options={growthOptions}
+              value={growthRange}
+              onChange={setGrowthRange}
+            />
           </div>
 
           <BusinessGrowthChart data={growthData} />
 
           <div className="flex gap-6 justify-center mt-4 text-sm">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-blue-500"></span> Investor timeline
+            <div className="text-white flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-green-500"></span> Investment
             </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-green-500"></span> Investment timeline
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-purple-500"></span> Revenue timeline
+            <div className="text-white flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-purple-500"></span> Revenue
             </div>
           </div>
 
         </div>
+
+        {/* Register Investor */}
+
         <div className="xl:col-span-1 card-sec">
           <div className="card-title flex items-center gap-3">
             <div className="dash-nav-img">
@@ -301,13 +315,12 @@ const Dashboard = () => {
   <div className="bg-[#0F111A] rounded-3xl p-6 card-graph">
     <div className="flex justify-between items-center card-title">
       <span>Average Deal Ratio</span>
-      <div
-        className="date-tag flex items-center gap-3 cursor-pointer"
-        onClick={() => setShowSingleMonthPicker(true)}
-      >
-        <img src={Calender} alt="calendar" />
-        {startSingleMonth.toLocaleString("default", { month: "long" })}
-      </div>
+      <FilterDropdown
+  icon={Calender}
+  options={months}
+  value={selectedMonth}
+  onChange={setSelectedMonth}
+/>
     </div>
 
     <AverageDealRatio value={45.7} />
@@ -354,7 +367,7 @@ const Dashboard = () => {
           <div className="flex justify-between items-center mb-4 card-title">
             <span>Top Investor's</span>
             <FilterDropdown
-              options={["Individual", "Company", "NRI"]}
+              options={["Individual Investor", "Company Investor", "NRI Investor"]}
               value={investorType}
               onChange={setInvestorType}
             />
@@ -376,7 +389,7 @@ const Dashboard = () => {
           <div className="flex justify-between items-center mb-4 card-title">
             <span className="">Top Vendor's</span>
             <FilterDropdown
-              options={["Assured", "Unassured"]}
+              options={["Assured Vendor", "Unassured Vendor"]}
               value={vendorType}
               onChange={setVendorType}
             />
@@ -398,7 +411,7 @@ const Dashboard = () => {
           <div className="flex justify-between items-center mb-4 card-title">
             <span className="">Deal Expiring Soon</span>
             <FilterDropdown
-              options={["Assured", "Unassured"]}
+              options={["Assured Deal", "Unassured Deal"]}
               value={dealType}
               onChange={setDealType}
             />
