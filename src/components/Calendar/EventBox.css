@@ -1,0 +1,29 @@
+.event-box {
+
+  font-size: 11px;
+
+  padding: 4px 8px;
+
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    #9EF3C4,
+    #CFFAE3
+  );
+
+  color: #064e3b;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.3);
+}

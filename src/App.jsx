@@ -1,0 +1,84 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import "./Common.css";
+import "@fontsource/saira";
+import StandardInvestor from "./pages/Investor/StandardInvestor";
+import MainLayout from "./components/MainLayout";
+import NotificationPage from "./pages/Notification/NotificationPage";
+import VendorDetails from "./pages/VendorDetails/VendorDetails";
+import VendorDeals from "./pages/VendorDeals/VendorDeals";
+import VendorFinancials from "./pages/VendorFinancials/VendorFinancials";
+import CreateVendor from "./pages/CreateVendor/CreateVendor";
+import BroadcastCenter from "./pages/Broadcast/BroadcastCenter";
+import InvestorDetails from "./pages/Investor/InvestorDetails";
+import InvestorDetailsNRI from "./pages/Investor/InvestorDetailsNRI";
+import InvestorDetailsCompany from "./pages/Investor/InvestorDetailsCompany";
+import InvestorDeals from "./pages/Investor/InvestorDeals";
+import InvestorSubmission from "./pages/InvestorSubmission/InvestorSubmission";
+import ReferralListing from "./pages/Investor/ReferralListing";
+import Profile from "./pages/Profile/Profile";
+import NetEarnings from "./pages/NetEarnings/NetEarnings";
+import MasterInvestor from "./pages/MasterInvestor/MasterInvestor";
+import BroadcastHistory from "./pages/Broadcast/BroadcastHistory";
+import BroadcastSchedule from "./pages/Broadcast/BroadcastSchedule";
+import BroadcastAddCategory from "./pages/Broadcast/BroadcastAddCategory";
+import CalendarPage from "./pages/Calendar/CalendarPage";
+import UnassuredVendors from "./pages/UnassuredVendors/UnassuredVendors";
+import BlacklistedVendors from "./pages/BlacklistedVendors/BlacklistedVendors";
+
+const Login = lazy(() => import("./pages/Authentication/Login/Login"));
+const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
+const ForgotPassword = lazy(() => import("./pages/Authentication/ForgotPassword/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/Authentication/ResetPassword/ResetPassword"));
+const OtpVerification = lazy(() => import("./pages/Authentication/OtpVerification/OtpVerification"));
+const AssuredVendors = lazy(() =>
+  import("./pages/AssuredVendors/AssuredVendors")
+);
+
+function App() {
+  return (
+    <Router>
+      <Suspense fallback={<div>Loading...</div>}>
+       <Routes>
+  {/* AUTH ROUTES */}
+  <Route path="/" element={<Login />} />
+  <Route path="/forgot-password" element={<ForgotPassword />} />
+  <Route path="/reset-password" element={<ResetPassword />} />
+  <Route path="/otp-verification" element={<OtpVerification />} />
+
+  {/* APP ROUTES WITH SIDEBAR */}
+  <Route element={<MainLayout />}>
+    <Route path="/dashboard" element={<Dashboard />} />
+    <Route path="/vendor/assured-vendors" element={<AssuredVendors />} />
+    <Route path="/net-earnings" element={<NetEarnings />} />
+    <Route path="/vendor/:vendorType/:id" element={<VendorDetails />} />
+    <Route path="/vendor/:vendorType/:id/deals" element={<VendorDeals />} />
+    <Route path="/vendor/:vendorType/:id/financials/:year" element={<VendorFinancials />} />
+    <Route path="/vendors/create" element={<CreateVendor />} />
+    <Route path="/broadcast-center" element={<BroadcastCenter />} />
+    <Route path="/notification" element={<NotificationPage />} />
+    <Route path="/investor/standard" element={<StandardInvestor />} />
+    <Route path="/investor/details" element={<StandardInvestor />} />
+    <Route path="/investor/details/individual" element={<InvestorDetails />} />
+    <Route path="/investor/details/company" element={<InvestorDetailsCompany />} />
+    <Route path="/investor/details/nri" element={<InvestorDetailsNRI />} />
+    <Route path="/investor/details/deals" element={<InvestorDeals />} />
+    <Route path="/investor/submission" element={<InvestorSubmission />} />
+    <Route path="/investor/referral-listing"     element={<ReferralListing />} />
+    <Route path="/profile" element={<Profile />} />
+    <Route path="/investor/master" element={<MasterInvestor />} />
+    <Route path="/broadcast-history" element={<BroadcastHistory />} />
+    <Route path="/broadcast-schedule" element={<BroadcastSchedule />} />
+    <Route path="/broadcast-add-category" element={<BroadcastAddCategory />} />
+    <Route path="/Calendar" element={<CalendarPage />} />      
+    <Route path="/vendor/unassured-vendors" element={<UnassuredVendors />} />
+    <Route path="/vendor/blacklisted-vendors" element={<BlacklistedVendors />} />
+  </Route>
+</Routes>
+
+      </Suspense>
+    </Router>
+  );
+}
+
+export default App;

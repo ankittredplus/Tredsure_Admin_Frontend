@@ -1,0 +1,241 @@
+.vendor-form-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 36px;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+.vendor-form-card .required {
+  color: #FF4D4F !important;
+  font-size: 16px;
+  margin-left: 4px;
+}
+/* Grid */
+.vendor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .vendor-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .vendor-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Form group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vendor-form-grid > * {
+  min-width: 0;
+}
+.form-group.full {
+  grid-column: span 3;
+}
+
+@media (max-width: 1200px) {
+  .form-group.full {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-group.full {
+    grid-column: span 1;
+  }
+}
+.address-group {
+  grid-column: span 2;
+}
+.vendor-form-card .vendor-form-grid .form-group > label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #16F28A;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.required {
+  color: #FF4D4F;
+  font-size: 16px;
+  margin-left: 4px;
+}
+.form-group select {
+  appearance: none;
+  font-weight: 400;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 52px;
+  padding: 14px 18px;
+  background: linear-gradient(145deg, #0f1629, #0a1020);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-weight: 400;
+}
+input[type="date"] {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.form-group select,
+.form-group input[type="date"] {
+  color: rgba(255, 255, 255, 0.45);
+}
+/* Default select + date look like placeholder */
+.form-group select,
+.form-group input[type="date"] {
+  color: rgba(255, 255, 255, 0.45);
+}
+/* Default select color */
+.form-group select {
+  color: #ffffff;
+}
+
+/* Placeholder state */
+.form-group select.placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+/* When user selects value */
+.form-group input[type="date"]:valid {
+  color: #ffffff;
+}
+.form-group textarea {
+  min-height: 130px;
+  resize: none;
+  font-weight: 400;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Focus state (premium glow) */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+.upload-box {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0f1629, #0a1020);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.upload-box:hover {
+  border-color: #16F28A;
+  color: #16F28A;
+}
+
+/* Custom Select Wrapper */
+.custom-select {
+  position: relative;
+}
+
+/* Input Box */
+.select-box {
+  height: 52px;
+  padding: 14px 18px;
+  background: linear-gradient(145deg, #0f1629, #0a1020);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+}
+
+/* When selected */
+.select-box:not(:empty) {
+  color: #ffffff;
+}
+
+/* Glass Container */
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 28px;
+  background: rgba(15, 22, 41, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  z-index: 50;
+}
+
+/* Each Option Card */
+.dropdown-item {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0f1629, #0a1020);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e5e7eb;
+  font-size: 16px;
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.dropdown-item:hover {
+  background: #131c35;
+}
+
+/* Selected State */
+.dropdown-item.active {
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.4);
+}
+
+/* Radio Circle */
+.radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #22c55e;
+  position: relative;
+}
+
+/* Filled Dot */
+.dropdown-item.active .radio::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #22c55e;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Error */
+.error {
+  color: #ff4d4f;
+  font-size: 13px;
+  margin-top: 6px;
+}

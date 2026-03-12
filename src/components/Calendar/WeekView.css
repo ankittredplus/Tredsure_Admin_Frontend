@@ -1,0 +1,140 @@
+.week-calendar {
+
+  border-radius: 22px;
+
+  border: 1px solid rgba(255,255,255,0.05);
+
+  overflow: hidden;
+overflow-y: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.02),
+    rgba(0,0,0,0.4)
+  );
+}
+
+/* header */
+
+.week-header {
+
+  display: grid;
+
+  grid-template-columns: 80px repeat(7,1fr);
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.day-header {
+
+  text-align: center;
+
+  padding: 10px;
+
+  font-size: 12px;
+
+  color: #94a3b8;
+}
+
+/* body */
+
+.week-body {
+
+  display: grid;
+
+  grid-template-columns: 80px repeat(7,1fr);
+
+  height: 700px;
+
+  overflow-y: hidden;
+}
+
+/* time column */
+
+.time-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-cell {
+
+  height: 60px;
+
+  font-size: 11px;
+
+  color: #6b7280;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+/* day column */
+
+.day-column {
+
+  position: relative;
+
+  border-left: 1px solid rgba(255,255,255,0.05);
+}
+
+/* hourly cells */
+
+.hour-cell {
+
+  height: 60px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+/* event layer */
+
+.events-layer {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 6px;
+
+  right: 6px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding-top: 10px;
+}
+
+.week-event {
+
+  position: absolute;
+
+  left: 6px;
+  right: 6px;
+
+  height: 28px;
+
+  padding: 4px 8px;
+
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    #9EF3C4,
+    #CFFAE3
+  );
+
+  color: #064e3b;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}

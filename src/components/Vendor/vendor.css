@@ -1,0 +1,364 @@
+/* =========================================
+   VENDOR TABLE - CLEAN PRODUCTION VERSION
+========================================= */
+
+.vendor-table {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* =========================================
+   HEADER WRAPPER (Sticky)
+========================================= */
+
+.vendor-table-header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  padding: 26px 0 18px 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(15, 17, 26, 0.98),
+    rgba(15, 17, 26, 0.95)
+  );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   SHARED GRID STRUCTURE
+========================================= */
+
+.vendor-table-header,
+.vendor-table-row {
+  display: grid;
+  grid-template-columns:
+    80px
+    2.8fr
+    1.5fr
+    2.2fr
+    1.8fr
+    1fr
+    1fr
+    120px;
+
+  align-items: center;
+  padding: 18px 28px;
+  gap: 16px;
+}
+
+/* allow content shrink */
+.vendor-table-header > *,
+.vendor-table-row > * {
+  min-width: 0;
+}
+
+/* =========================================
+   HEADER TITLES
+========================================= */
+
+.vendor-table-header.titles {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 18px;
+}
+
+/* Sortable icon alignment */
+.sortable {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sortable svg {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* =========================================
+   FILTER ROW
+========================================= */
+
+.vendor-table-header.filters {
+  gap: 16px;
+}
+
+/* Search Box */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  height: 42px;
+  padding: 0 14px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+
+  transition: 0.2s ease;
+}
+
+.header-search:focus-within {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.header-search svg {
+  flex-shrink: 0;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #e5e7eb;
+  font-size: 13px;
+}
+
+.header-search input::placeholder {
+  color: #9ca3af;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+.vendor-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   ROWS
+========================================= */
+
+.vendor-table-row {
+  font-size: 14px;
+  color: #e5e7eb;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.2s ease;
+}
+
+.vendor-table-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* ---------- Large Desktop (1600+) ---------- */
+@media (min-width: 1600px) {
+  .vendor-table-header,
+  .vendor-table-row {
+    padding: 22px 40px;
+  }
+}
+
+/* ---------- Laptop ---------- */
+@media (max-width: 1400px) {
+  .vendor-table-header,
+  .vendor-table-row {
+    grid-template-columns:
+      70px
+      2.5fr
+      1.3fr
+      2fr
+      1.6fr
+      1fr
+      1fr
+      110px;
+
+    padding: 16px 22px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+
+  .vendor-table-header,
+  .vendor-table-row {
+    grid-template-columns:
+      60px
+      2.2fr
+      1.2fr
+      1.8fr
+      1.5fr
+      0.9fr
+      0.9fr
+      100px;
+
+    padding: 14px 18px;
+    font-size: 13px;
+  }
+
+  .header-search {
+    height: 38px;
+    padding: 0 12px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+
+  /* Horizontal scroll instead of breaking layout */
+  .vendor-table {
+    overflow-x: auto;
+  }
+
+  .vendor-table-header,
+  .vendor-table-row {
+    min-width: 900px; /* prevents squashing */
+  }
+
+  .vendor-table-header-wrapper {
+    padding: 18px 0 14px 0;
+  }
+
+  .header-search {
+    height: 36px;
+  }
+}/* =========================================
+   PREVENT HEADER WRAP ON LARGE SCREENS
+========================================= */
+
+.vendor-table-header.titles > span {
+  white-space: nowrap;
+}
+
+/* Optional: give more breathing room on large screens */
+@media (min-width: 1600px) {
+  .vendor-table-header,
+  .vendor-table-row {
+    grid-template-columns:
+      90px
+      3fr
+      1.6fr
+      2.5fr
+      2fr
+      1.1fr
+      1.1fr
+      130px;
+  }
+}/* =========================================
+   SORTABLE HEADER (FIGMA STYLE)
+========================================= */
+
+.sortable {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* space between text and arrows */
+}
+
+.sortable-label {
+  white-space: nowrap;
+}
+
+.sortable-icons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.sortable-icons svg {
+  font-size: 10px;   /* bigger like Image 1 */
+  opacity: 0.9;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sortable-icons svg:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.year-pill {
+  background: rgba(255,255,255,0.08);
+  padding: 10px 24px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: #e5e7eb;
+}
+
+.year-pill:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.year-pill.active {
+  background: #27AE60;
+  color: #ffffff;
+}
+
+/* =========================================
+   FINANCIAL POPOVER (FIGMA STYLE)
+========================================= */
+
+.financial-btn-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.financial-popover {
+  position: absolute;
+
+  top: calc(100% + 12px);   /* always below button */
+  right: 0;                 /* align with button right edge */
+
+  width: 480px;
+  max-width: 90vw;          /* responsive safeguard */
+
+  padding: 28px;
+  border-radius: 24px;
+
+  background: linear-gradient(145deg, #0f172a, #020617);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+
+  z-index: 1000;
+}
+.financial-title {
+  color: #22c55e;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.financial-subtitle {
+  color: #22c55e;
+  margin-top: 26px;
+  margin-bottom: 14px;
+}
+
+.financial-year-list {
+  display: flex;
+  gap: 18px;
+}
+
+.year-pill {
+  background: rgba(255,255,255,0.08);
+  padding: 10px 26px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: #e5e7eb;
+}
+
+.year-pill:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.year-pill.active {
+  background: #27AE60;
+  color: #fff;
+}

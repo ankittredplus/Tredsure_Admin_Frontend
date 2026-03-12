@@ -1,0 +1,89 @@
+.schedule-page{
+  padding:30px;
+}
+
+.schedule-container{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.schedule-card{
+  background:rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:18px;
+  position:relative;
+  color:white;
+  backdrop-filter:blur(10px);
+  transition:0.2s;
+}
+
+.schedule-card:hover{
+  transform:translateY(-2px);
+}
+
+.card-number{
+  font-size:32px;
+  font-weight:700;
+  opacity:0.35;
+}
+
+.card-title{
+  font-size:16px;
+  margin-bottom:4px;
+}
+
+.card-role{
+  color:#c0c0c0;
+  font-size:14px;
+}
+
+.card-date{
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.card-recipient{
+  font-size:14px;
+}
+
+.card-message{
+  font-size:13px;
+  margin-top:6px;
+  color:#d1d1d1;
+}
+
+.card-menu{
+  position:absolute;
+  right:14px;
+  top:12px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.menu-dropdown{
+  position:absolute;
+  right:10px;
+  top:40px;
+  background:rgba(80,80,90,0.85);
+  backdrop-filter:blur(8px);
+  border-radius:14px;
+  overflow:hidden;
+  width:130px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+.menu-item{
+  padding:12px;
+  text-align:center;
+  color:white;
+  cursor:pointer;
+}
+
+.menu-item:hover{
+  background:rgba(255,255,255,0.1);
+}
+
+.menu-item:first-child{
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}

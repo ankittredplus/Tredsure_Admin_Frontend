@@ -1,0 +1,114 @@
+.broadcast-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+/* 2-column grid row */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.input-field {
+  display: flex;
+  align-items: center;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 0 14px;
+  height: 48px;
+}
+
+.input-field input,
+.input-field select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.input-field select {
+  appearance: none;
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  color: #fff;
+  resize: none;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.broadcast-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  background: #22c55e;
+  color: #000;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#editor-toolbar {
+  background: #0b0f1a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: 6px;
+}
+
+.ql-toolbar {
+  background: #0b0f1a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px 12px 0 0;
+}
+
+.ql-container {
+  background: #05060F;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: none;
+  color: white;
+  min-height: 150px;
+  border-radius: 0 0 12px 12px;
+}
+
+.ql-editor {
+  color: white;
+}

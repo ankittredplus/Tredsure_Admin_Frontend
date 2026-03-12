@@ -1,0 +1,563 @@
+import "./Navbar.css";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import ScheduleIcon from "../../assets/images/Schedule.png";
+import Notification from "../../assets/images/dash_notification.png";
+import Calender from "../../assets/images/dash_calander.png";
+import Message from "../../assets/images/dash_msg.png";
+import MenuIcon from "../../assets/images/logo_icon.png";
+import Ankit from "../../assets/images/ankit.png";
+import Add from "../../assets/images/adddata.png";
+import Left from "../../assets/images/arrowleft.png";
+import VendorIcon from "../../assets/images/VendorIcon.png";
+import InvestorIcon from "../../assets/images/investoricon.png";
+import DealIcon from "../../assets/images/dealicon.png";
+import { FiChevronLeft } from "react-icons/fi";
+import DashboardIcon from "../../assets/images/dashboard.png";
+import ProfileIcon from "../../assets/images/profile.png";
+import SearchBarIcon from "../../assets/images/Searchbar.png";
+import Search01BarIcon from "../../assets/images/Search01.png";
+
+
+const Navbar = ({ setSidebarOpen }) => {
+    const location = useLocation();
+    const navigate = useNavigate();
+    const currentPath = location.pathname;
+    const isBroadcastOrNotification =
+      location.pathname === "/broadcast-center" ||
+      location.pathname === "/notification";
+
+    const formatTitle = (path) => {
+        const segments = path.split("/").filter(Boolean);
+        if (segments.length === 0) return "Dashboard";
+
+        let lastSegment = segments[segments.length - 1];
+        if (!isNaN(lastSegment)) lastSegment = segments[segments.length - 2];
+
+        return lastSegment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    };
+
+    const getBreadcrumbs = () => {
+      const segments = location.pathname.split("/").filter(Boolean);
+
+      return segments.map((seg, index) => {
+        const path = "/" + segments.slice(0, index + 1).join("/");
+
+        return {
+          label: seg.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
+          path
+        };
+      });
+    };
+
+    const getAddPath = (path) => {
+        if (path.includes("vendor")) return "/vendors/create";
+        if (path.includes("deal")) return "/add-deal";
+        if (path.includes("investor")) return "/add-investor";
+        return "/add-data";
+    };
+
+    const getBackPath = (path) => {
+        if (path.includes("vendor")) return "/vendor/assured-vendors";
+        if (path.includes("vendor-details-deal")) return "/vendor-details";
+        return "/add-data";
+    };
+
+    const handleAddClick = () => navigate(getAddPath(location.pathname));
+    const handleBackClick = () => navigate(getBackPath(location.pathname));
+    const isProfile = location.pathname === "/profile";
+    const [searchQuery, setSearchQuery] = useState("");
+
+    return (
+        <nav
+          className={`navbar 
+          ${isProfile ? "navbar-profile" : ""} 
+          ${isBroadcastOrNotification ? "navbar-broadcast" : ""}`}
+        >
+            <img
+                src={MenuIcon}
+                alt="menu"
+                className="mobile-menu-btn"
+                onClick={() => setSidebarOpen(true)}
+            />
+            {( currentPath === "/vendor-details"
+                || currentPath === "/vendor-details-deal"
+                || currentPath === "/financial-overview-reports") &&
+                <div className="icon-width">
+                    <div className="nav-icon nav-icon-add" onClick={handleBackClick}>
+                        <img src={Left} alt="add" className="nav-img" />
+                    </div>
+                </div>
+            }
+
+            {/* ===== BREADCRUMB ROW (MOVED HERE) ===== */}
+            <div className="nav-left">
+
+                {location.pathname === "/profile" && (
+                  <div className="breadcrumb-pill">
+                    <div 
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+
+                    <span className="crumb-arrow">›</span>
+
+                    <div className="crumb active">
+                      <img src={ProfileIcon} className="crumb-icon" />
+                      Profile
+                    </div>
+                  </div>
+                )}
+
+                {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+\/deals$/) && (
+                  <div className="nav-deal-title">
+                    <button
+                      className="nav-back-square"
+                      onClick={() => {
+                        const id = location.pathname.split("/")[3];
+const vendorType = location.pathname.split("/")[2];
+navigate(`/vendor/${vendorType}/${id}`);                      }}
+                    >
+                    <FiChevronLeft className="nav-back-icon" />
+                    </button>
+                  
+                    <h2 className="nav-title-deals">List of Deals</h2>
+                  </div>
+                )}
+
+                {(location.pathname === "/vendors/create") && (
+                    <div className="breadcrumb-pill">
+                        <div className="crumb clickable" onClick={() => navigate("/vendor/assured-vendors")}>
+                            <img src={VendorIcon} className="crumb-icon" />
+                            Assured Vendors
+                        </div>
+                        <span className="crumb-arrow">›</span>
+                        <div className="crumb active">
+                            <img src={VendorIcon} className="crumb-icon" />
+                            Create Vendor
+                        </div>
+                    </div>
+                )}
+
+                {/* {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+$/) && (
+                    <div className="breadcrumb-pill">
+                        <div className="crumb clickable" onClick={() => navigate("/vendor/assured-vendors")}>
+                            <img src={VendorIcon} className="crumb-icon" />
+                            Assured Vendors
+                        </div>
+                        <span className="crumb-arrow">›</span>
+                        <div className="crumb active">
+                            <img src={VendorIcon} className="crumb-icon" />
+                            Vendor Details
+                        </div>
+                    </div>
+                )} */}
+
+                {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+$/) && (() => {
+  const vendorType = location.pathname.split("/")[2];
+  const vendorLabel =
+    vendorType === "assured-vendors"
+      ? "Assured Vendors"
+      : vendorType === "unassured-vendors"
+      ? "Unassured Vendors"
+      : "Blacklisted Vendors";
+
+  const vendorPath = `/vendor/${vendorType}`;
+
+  return (
+    <div className="breadcrumb-pill">
+      <div
+        className="crumb clickable"
+        onClick={() => navigate(vendorPath)}
+      >
+        <img src={VendorIcon} className="crumb-icon" />
+        {vendorLabel}
+      </div>             
+      <span className="crumb-arrow">›</span>               
+      <div className="crumb active">
+        <img src={VendorIcon} className="crumb-icon" />
+        Vendor Details
+      </div>
+    </div>
+  );
+})()}
+
+                {location.pathname.match(/\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+\/financials\/\d{4}-\d{2}/) && (() => {
+  const segments = location.pathname.split("/");
+  const vendorType = segments[2];
+  const id = segments[3];
+
+  const vendorLabel =
+    vendorType === "assured-vendors"
+      ? "Assured Vendors"
+      : vendorType === "unassured-vendors"
+      ? "Unassured Vendors"
+      : "Blacklisted Vendors";
+
+  return (
+    <div className="breadcrumb-pill">
+
+      <div
+        className="crumb clickable"
+        onClick={() => navigate(`/vendor/${vendorType}`)}
+      >
+        <img src={VendorIcon} className="crumb-icon" />
+        {vendorLabel}
+      </div>
+
+      <span className="crumb-arrow">›</span>
+
+      <div
+        className="crumb clickable"
+        onClick={() => navigate(`/vendor/${vendorType}/${id}`)}
+      >
+        <img src={VendorIcon} className="crumb-icon" />
+        Vendor Details
+      </div>
+
+      <span className="crumb-arrow">›</span>
+
+      <div className="crumb active">
+        <img src={DealIcon} className="crumb-icon" />
+        Company Financial Details
+      </div>
+
+    </div>
+  );
+
+})()}
+
+                {location.pathname.includes("/investor/details/deals") && (
+                  <div className="breadcrumb-pill">
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/investor/standard")}
+                    >
+                      <img src={VendorIcon} className="crumb-icon" />
+                      Assured Vendors
+                    </div>                               
+                    <span className="crumb-arrow">›</span>
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/investor/details/individual")}
+                    >
+                      <img src={VendorIcon} className="crumb-icon" />
+                      Vendor Details
+                    </div>
+                    <span className="crumb-arrow">›</span>
+                    <div className="crumb active">
+                      <img src={DealIcon} className="crumb-icon" />
+                      List of Deals
+                    </div>
+                  </div>
+                )}
+
+                {location.pathname === "/investor/submission" && (
+                  <div className="breadcrumb-pill">
+                    <div className="crumb clickable" onClick={() => navigate("/investor/standard")}>
+                      <img src={VendorIcon} className="crumb-icon" />
+                      Assured Vendors
+                    </div>                               
+                    <span className="crumb-arrow">›</span>
+                    <div className="crumb clickable" onClick={() => navigate("/investor/details/company")}>
+                      <img src={VendorIcon} className="crumb-icon" />
+                      Vendor Details
+                    </div>
+                    <span className="crumb-arrow">›</span>
+                    <div className="crumb active">
+                      <img src={DealIcon} className="crumb-icon" />
+                      View Submission
+                    </div>
+                  </div>
+                )}
+
+                {location.pathname === "/investor/referral-listing" && (
+                  <div className="breadcrumb-pill">
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/investor/standard")}
+                    >
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor
+                    </div>                               
+                    <span className="crumb-arrow">›</span>
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/investor/details/individual")}
+                    >
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor Details
+                    </div>
+                    <span className="crumb-arrow">›</span>
+                    <div className="crumb active">
+                      <img src={DealIcon} className="crumb-icon" />
+                      Referral Listing
+                    </div>
+                  </div>
+                )}
+
+              {/* {location.pathname.match(/^\/vendor\/(assured-vendors|      unassured-vendors|blacklisted-vendors)\/\d+$/) && (() => {
+                  const vendorType = location.pathname.split("/")[2];
+                  const vendorLabel =
+                    vendorType === "assured-vendors"
+                      ? "Assured Vendors"
+                      : vendorType === "unassured-vendors"
+                      ? "Unassured Vendors"
+                      : "Blacklisted Vendors";
+                
+                  const vendorPath = `/vendor/${vendorType}`;
+                  return (
+                    <div className="breadcrumb-pill">
+                      <div
+                        className="crumb clickable"
+                        onClick={() => navigate(vendorPath)}
+                      >
+                        <img src={VendorIcon} className="crumb-icon" />
+                        {vendorLabel}
+                      </div>             
+                      <span className="crumb-arrow">›</span>               
+                      <div className="crumb active">
+                        <img src={VendorIcon} className="crumb-icon" />
+                        Vendor Details
+                      </div>
+                    </div>
+                  );
+                })()} */}
+
+                {location.pathname === "/investor/standard" ? (
+                    <h2 className="nav-title">Standard Investor</h2>
+                ) : (
+                    !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+$/)
+                    && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+\/deals$/)
+                    && !location.pathname.includes("/financials")
+                    && location.pathname !== "/vendors/create"
+                    && location.pathname !== "/notification"
+                    && !location.pathname.includes("/investor/details")
+                    && !location.pathname.includes("/investor/submission")
+                    && !location.pathname.includes("/investor/referral-listing")
+                    && location.pathname !== "/profile"
+                    &&  location.pathname !== "/broadcast-center"
+                    &&  location.pathname !== "/broadcast-history"
+                    &&  location.pathname !== "/broadcast-schedule"
+                    &&  location.pathname !== "/broadcast-add-category"
+                    && location.pathname !== "/calendar"
+                    && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
+                )}
+
+                {location.pathname === "/notification" && (
+                  <div className="breadcrumb-pill">
+                    
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+                                
+                    <span className="crumb-arrow">›</span>
+                                
+                    <div className="crumb active">
+                      <img src={Notification} className="crumb-icon" />
+                      Notification
+                    </div>
+                                
+                  </div>
+                )}
+
+                {location.pathname === "/broadcast-center" && (
+                  <div className="breadcrumb-pill">
+                  
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+
+                    <span className="crumb-arrow">›</span>
+
+                    <div className="crumb active">
+                      <img src={Message} className="crumb-icon" />
+                      Broadcast Center
+                    </div>
+
+                  </div>
+                )}
+
+                {location.pathname === "/broadcast-history" && (
+                  <div className="breadcrumb-pill">
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+                                
+                    <span className="crumb-arrow">›</span>
+                                
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/broadcast-center")}
+                    >
+                      <img src={Message} className="crumb-icon" />
+                      Broadcast Center
+                    </div>
+                                
+                    <span className="crumb-arrow">›</span>
+                                
+                    <div className="crumb active">
+                      <img src={ScheduleIcon} className="crumb-icon-schedule" />
+                      History
+                    </div>
+                  </div>
+                )}
+
+                {location.pathname === "/broadcast-schedule" && (
+                  <div className="breadcrumb-pill">
+                  
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+                                
+                    <span className="crumb-arrow">›</span>
+                                
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/broadcast-center")}
+                    >
+                      <img src={Message} className="crumb-icon" />
+                      Broadcast Center
+                    </div>
+                                
+                    <span className="crumb-arrow">›</span>
+                                
+                    <div className="crumb active">
+                      <img src={ScheduleIcon} className="crumb-icon-schedule" />
+                      Schedule
+                    </div>
+                                
+                  </div>
+                )}
+
+                {location.pathname === "/broadcast-add-category" && (
+                  <div className="breadcrumb-pill">              
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+                    <span className="crumb-arrow">›</span>
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/broadcast-center")}
+                    >
+                      <img src={Message} className="crumb-icon" />
+                      Broadcast Center
+                    </div>
+                    <span className="crumb-arrow">›</span>
+                    <div className="crumb active">
+                      <img src={SearchBarIcon} className="crumb-icon-schedule" />
+                      Add Category
+                    </div>                               
+                  </div>
+                )}
+                
+                {location.pathname === "/calendar" && (
+                  <div className="breadcrumb-pill">
+
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/dashboard")}
+                    >
+                      <img src={DashboardIcon} className="crumb-icon" />
+                      Dashboard
+                    </div>
+
+                    <span className="crumb-arrow">›</span>
+
+                    <div className="crumb active">
+                      <img src={Calender} className="crumb-icon" />
+                      Calendar
+                    </div>
+
+                  </div>
+                )}
+
+            </div>
+            
+            {location.pathname === "/notification" && (
+              <div className="navbar-search">
+                <img src={Search01BarIcon} className="search-icon" />
+
+                <input
+                  type="text"
+                  placeholder="Search here...."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="navbar-search-input"
+                />
+              </div>
+            )}
+
+            {/* ===== ICON ROW ===== */}
+            <div className="navbar-row">
+                <div className="nav-right desktop-only">
+
+                    {(currentPath === "/vendor/assured-vendors"
+                        || currentPath === "/vendor/unassured-vendors") &&
+                        <div className="nav-icon nav-icon-add" onClick={handleAddClick}>
+                            <img src={Add} alt="add" className="nav-img" />
+                        </div>
+                    }
+
+                    <div className={`nav-icon ${currentPath === "/broadcast-center" ? "active-icon" : ""}`}
+                        onClick={() => navigate("/broadcast-center")}>
+                        <img src={Message} alt="message" className="nav-img" />
+                    </div>
+
+                    <div className={`nav-icon ${currentPath.includes("calendar") ? "active-icon" : ""}`}>
+  <Link to="/calendar">
+    <img src={Calender} alt="calendar" className="nav-img" />
+  </Link>
+</div>
+
+                    <div className={`nav-icon ${currentPath.includes("notification") ? "active-icon" : ""}`}>
+                        <Link to="/notification">
+                            <img src={Notification} alt="notification" className="nav-img" />
+                        </Link>
+                    </div>
+
+                    <div className="profile-wrapper">
+                        <div 
+  className="profile-box display-none"
+  onClick={() => navigate("/profile")}
+  style={{ cursor: "pointer" }}
+>
+                            <img src={Ankit} alt="profile" className="profile-img" />
+                            <div className="profile-info">
+                                <p className="profile-name">Ankit Mishra</p>
+                                <p className="profile-role">Super Admin</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </nav>
+    );
+};
+
+export default Navbar;

@@ -1,0 +1,70 @@
+import "./MainLayout.css";
+import Navbar from "./Navbar/Navbar";
+import Sidebar from "./Sidebar/Sidebar";
+import { useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+
+const MainLayout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
+  const vendorDetailPage = /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+/;
+  const hideSidebar =
+  location.pathname.includes("/investor/details") ||
+  location.pathname.includes("/investor/submission") ||
+  location.pathname.includes("/investor/referral-listing")||
+  location.pathname.includes("/vendors/create")||
+  location.pathname.includes("/financials")||
+  vendorDetailPage.test(location.pathname);
+  const isProfile = location.pathname === "/profile";
+
+return (
+  <div className="min-h-screen bg-[#05060F]">
+
+    {/* PROFILE PAGE LAYOUT */}
+    {isProfile ? (
+      <>
+        {/* FULL WIDTH NAVBAR */}
+        <Navbar setSidebarOpen={setSidebarOpen} />
+
+        {/* BELOW NAVBAR */}
+        <div className="flex">
+          {!hideSidebar && (
+            <div className="w-[260px] shrink-0">
+              <Sidebar
+                sidebarOpen={sidebarOpen}
+                setSidebarOpen={setSidebarOpen}
+              />
+            </div>
+          )}
+
+          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+            <Outlet />
+          </main>
+        </div>
+      </>
+    ) : (
+      /* DEFAULT LAYOUT */
+      <div className="flex">
+        {!hideSidebar && (
+          <div className="w-[260px] shrink-0">
+            <Sidebar
+              sidebarOpen={sidebarOpen}
+              setSidebarOpen={setSidebarOpen}
+            />
+          </div>
+        )}
+
+        <div className="flex flex-col flex-1">
+          <Navbar setSidebarOpen={setSidebarOpen} />
+          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+            <Outlet />
+          </main>
+        </div>
+      </div>
+    )}
+
+  </div>
+);
+    };
+
+export default MainLayout;

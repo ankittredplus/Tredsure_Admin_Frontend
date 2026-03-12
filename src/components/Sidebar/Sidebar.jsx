@@ -1,0 +1,154 @@
+import React, { useEffect, useRef, useState } from "react";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import AuthLogo from "../../assets/images/auth_logo.png";
+import ArrowUp from "../../assets/images/arrowup.png";
+import ArrowDown from "../../assets/images/arrowdown.png";
+import ArrowLine from "../../assets/images/arrowline.png";
+import ArrowLineGreen from "../../assets/images/arrowlinegreen.png";
+import Ankit from "../../assets/images/ankit.png";
+
+import "./Sidebar.css";
+import { SidebarData } from "./SidebarData";
+
+const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
+    const [openMenu, setOpenMenu] = useState(null);
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [open, setOpen] = useState(false);
+    const menuRef = useRef(null);
+    const isProfile = location.pathname === "/profile";
+    const handleToggle = (label) => {
+        setOpenMenu(openMenu === label ? null : label);
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (menuRef.current && !menuRef.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    useEffect(() => {
+        setSidebarOpen(false);
+    }, [location.pathname]);
+
+    return (
+<div
+  className={`sidebar 
+    ${sidebarOpen ? "sidebar-open" : ""} 
+    ${isProfile ? "sidebar-profile" : ""}
+  `}
+>
+            <Link to="/dashboard">
+                <div
+                    className="sidebar-logo"
+                    onClick={() => setSidebarOpen(false)}
+                >
+                    <img src={AuthLogo} alt="logo" className="sidebar-auth-logo" />
+                </div>
+            </Link>
+
+            {/* MOBILE PROFILE + ICONS */}
+            <div className="sidebar-mobile-user lg-hidden" ref={menuRef}>
+                <div className="mobile-profile" onClick={() => setOpen(!open)}>
+                    <img src={Ankit} className="mobile-profile-img" />
+
+                    <div className="mobile-profile-text">
+                        <p className="profile-name">Ankit Mishra</p>
+                        <p className="profile-role">Super Admin</p>
+                    </div>
+
+                    <img src={ArrowDown} alt="arrow" className={`arrow-img ${open ? "rotate" : ""}`} />
+
+                </div>
+
+                {open && (
+                    <div className="profile-dropdown">
+                        <div className="items-center justify-between cursor-pointer rounded-xl transition">
+                            <Link to="/profile">
+                                <p className="dropdown-item">View Profile</p>
+                            </Link>
+                            <p className="dropdown-item logout">Logout</p>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            <div className="sidebar-scroll">
+                {/* Menu */}
+                <ul className="sidebar-menu">
+                    {SidebarData.map((item, index) => {
+                        const isActive =
+                            location.pathname === item.path ||
+                            (item.children &&
+                                item.children.some((child) => child.path === location.pathname));
+
+                        return (
+                            <li key={index}>
+                                <div
+                                    className={`menu-item ${isActive ? "active" : ""}`}
+                                    onClick={() => {
+                                        if (item.path) {
+                                            navigate(item.path);
+                                            setSidebarOpen(false);
+                                        }
+                                        if (item.children) handleToggle(item.label);
+                                    }}
+                                >
+                                    <div className="menu-left">
+                                        <img 
+  src={isActive ? item.activeIcon : item.icon} 
+  className="menu-icon" 
+/>
+                                        <span className="menu-label">{item.label}</span>
+                                    </div>
+
+                                    {item.children && (
+                                        <span className="arrow">
+                                            <img
+                                                src={openMenu === item.label ? ArrowUp : ArrowDown}
+                                                className="menu-icon"
+                                            />
+                                        </span>
+                                    )}
+                                </div>
+
+                                {item.children && openMenu === item.label && (
+                                    <ul className="dropdown-sidebar">
+                                        {item.children.map((child, i) => (
+                                            <li
+                                                key={i}
+                                                className={`dropdown-item ${location.pathname === child.path ? "active" : ""
+                                                    }`}
+                                                onClick={() => {
+                                                    navigate(child.path);
+                                                    setSidebarOpen(false);
+                                                }}
+                                            >
+                                                <img
+                                                    src={
+                                                        location.pathname === child.path
+                                                            ? ArrowLineGreen
+                                                            : ArrowLine
+                                                    }
+                                                    className="arrow-line-icon"
+                                                />
+                                                <span>{child.label}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        </div>
+    );
+};
+
+export default Sidebar;

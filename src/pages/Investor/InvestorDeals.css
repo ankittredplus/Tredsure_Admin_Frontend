@@ -1,0 +1,116 @@
+.investor-deals-page {
+  padding: 0;
+}
+
+.deals-table-card {
+  background: linear-gradient(180deg, #0b1220 0%, #0a0f1a 100%);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 20px;
+}
+tbody tr:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+thead th {
+  text-align: left;
+  padding: 14px;
+  font-size: 14px;
+  color: #cbd5e1;   /* FIX */
+  opacity: 1;       /* FIX */
+}
+thead tr {
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+}
+
+tbody td {
+  padding: 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  color: #e2e8f0;   /* FIX */
+}
+
+
+.deals-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.pagination-left span {
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+.pagination-left .active {
+  font-weight: bold;
+}
+
+.page-counter {
+  opacity: 0.7;
+}
+.deals-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+/* existing pagination buttons stay same */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.items-per-page {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #9aa4b2;
+  font-size: 13px;
+}
+
+.ipp-select {
+  background: #0e1628;
+  border: 1px solid #1e2a44;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #fff;
+}
+
+.page-counter {
+  background: #0e1628;
+  border: 1px solid #1e2a44;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.page-btn img {
+  width: 14px;
+  height: 14px;
+  filter: brightness(0) invert(1);
+}
+
+.page-btn {
+  background: #0e1628;
+  border: 1px solid #1e2a44;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.page-btn {
+  background: #0f1b33;
+  border: 1px solid #263659;
+}
+

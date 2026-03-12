@@ -1,0 +1,109 @@
+/* Main Card */
+.ia-card {
+  background: radial-gradient(
+      circle at top right,
+      rgba(39, 174, 96, 0.12),
+      transparent 40%
+    ),
+    linear-gradient(90deg, #11121b 0%, #070811 100%);
+  border-radius: 28px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0px 0px 40px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header */
+.ia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ia-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Date Pill */
+.ia-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* Chart Area */
+.ia-chart {
+  flex: 1;
+  min-height: 260px;
+}
+
+/* Tooltip */
+.ia-tooltip {
+  background: #2b2c34;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================= */
+/* 📱 Tablet */
+@media (max-width: 1024px) {
+  .ia-card {
+    padding: 22px;
+  }
+
+  .ia-title {
+    font-size: 20px;
+  }
+
+  .ia-chart {
+    min-height: 220px;
+  }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .ia-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .ia-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ia-title {
+    font-size: 18px;
+  }
+
+  .ia-pill {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .ia-chart {
+    min-height: 200px;
+  }
+}
+
+/* 📱 Small Mobile */
+@media (max-width: 480px) {
+  .ia-chart {
+    min-height: 180px;
+  }
+}

@@ -1,0 +1,167 @@
+.vendor-details-page {
+  padding: 0;
+  color: #e5e7eb;
+}
+
+.vendor-details-breadcrumb {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 16px;
+}
+
+.vendor-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.04);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.vendor-basic-info {
+  display: flex;
+  gap: 20px;
+}
+
+.vendor-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vendor-header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.vendor-header-actions button {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: #e5e7eb;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.vendor-btn.primary {
+  background: #27AE60;
+  color: #fff;
+}
+
+.vendor-btn.primary:hover {
+  background: #219653;
+}
+.vendor-details-grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* First row → 3 cards */
+.vendor-details-grid > .vendor-card:nth-child(-n+3) {
+  grid-column: span 4;
+}
+
+/* Second row → 4 cards */
+.vendor-details-grid {
+  grid-template-columns: repeat(12, 1fr);
+}
+/* ---- ROW 1 (3 cards) ---- */
+.vendor-details-grid > .vendor-card:nth-child(1),
+.vendor-details-grid > .vendor-card:nth-child(2),
+.vendor-details-grid > .vendor-card:nth-child(3) {
+  grid-column: span 4; /* 12 / 3 = 4 */
+}
+
+/* ---- ROW 2 (4 cards) ---- */
+.vendor-details-grid > .vendor-card:nth-child(4),
+.vendor-details-grid > .vendor-card:nth-child(5),
+.vendor-details-grid > .vendor-card:nth-child(6),
+.vendor-details-grid > .vendor-card:nth-child(7) {
+  grid-column: span 3; /* 12 / 4 = 3 */
+}
+
+.vendor-details-grid > .vendor-card:nth-child(n+4) {
+  min-height: 160px;
+}
+
+.vendor-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: 18px;
+  padding: 20px;
+  min-height: 180px;
+}
+
+.green {
+  color: #22c55e;
+}
+/* ===== Vendor Card Title ===== */
+.vendor-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #f9fafb;
+}
+
+/* ===== Info List ===== */
+.vendor-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vendor-info-list span {
+  font-size: 12px;
+  color: #22c55e; /* Figma green */
+}
+
+.vendor-info-list p {
+  font-size: 13px;
+  color: #e5e7eb;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Website link */
+.vendor-info-list .link {
+  color: #22c55e;
+  cursor: pointer;
+}
+.breadcrumb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  margin-bottom: 16px;
+  margin-left: 4px;
+   margin-top: 8px;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: #cbd5e1;
+}
+
+.crumb.active {
+  color: #ffffff;
+}
+
+.crumb-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.9;
+}
+
+.crumb-arrow {
+  font-size: 20px;
+  color: #9ca3af;
+}

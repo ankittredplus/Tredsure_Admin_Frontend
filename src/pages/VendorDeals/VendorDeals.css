@@ -1,0 +1,226 @@
+.vendor-deals-page {
+  padding: 0;
+  color: #e5e7eb;
+}
+.deals-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px;
+  font-size: 14px;
+}
+
+.pagination-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pages span {
+  cursor: pointer;
+  color: #9ca3af;
+  transition: 0.2s;
+}
+
+.pages span:hover {
+  color: #e5e7eb;
+}
+
+.pages .active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.icon-btn {
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: #e5e7eb;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pagination-right select {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  color: #e5e7eb;
+  outline: none;
+}
+
+.page-info {
+  background: rgba(255,255,255,0.08);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #e5e7eb;
+}
+/* Centered layout */
+.vendor-deals-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Header */
+.vendor-deals-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #22c55e;
+  color: #022c22;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.vendor-deals-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Card */
+.vendor-deals-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05) 0%,
+    rgba(255,255,255,0.03) 100%
+  );
+  border-radius: 22px;
+  padding: 18px 0;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+
+/* Scroll wrapper for mobile */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.deals-table {
+  min-width: 1100px;
+}
+
+/* Grid layout */
+.deals-table-header,
+.deals-table-row {
+  display: grid;
+  grid-template-columns:
+    80px
+    150px
+    2.5fr
+    1.8fr
+    1.2fr
+    1.2fr
+    1.2fr;
+  padding: 18px 28px;
+  align-items: center;
+}.table-inner {
+  padding: 0 16px;
+}.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.deals-table-header {
+  font-size: 12px;
+  color: #9ca3af;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  margin: 0 16px;
+}
+.deals-table-row {
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: 0.2s ease;
+}
+
+.deals-table-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Right aligned currency */
+.text-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 1024px) {
+  .vendor-deals-page {
+    padding: 32px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .vendor-deals-header h2 {
+    font-size: 18px;
+  }
+
+  .deals-pagination {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .page-info {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .vendor-deals-page {
+    padding: 24px 12px;
+  }
+}

@@ -1,0 +1,45 @@
+.calendar-search {
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.04);
+
+  border: 1px solid rgba(255,255,255,0.05);
+
+  min-width: 220px;
+}
+
+/* icon */
+
+.search-icon {
+  color: #9ca3af;
+  font-size: 16px;
+}
+
+/* input */
+
+.calendar-search input {
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 13px;
+
+  width: 100%;
+}
+
+.calendar-search input::placeholder {
+  color: #6b7280;
+}

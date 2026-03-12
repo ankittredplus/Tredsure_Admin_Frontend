@@ -1,0 +1,180 @@
+.referral-listing-page {
+  padding: 0
+}
+
+.referral-table-card {
+  background: rgba(255,255,255,0.02);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 14px;
+  font-size: 14px;
+  text-align: left;
+  color: #cbd5e1;
+  background: linear-gradient(
+    90deg,
+    rgba(30,41,59,0.5),
+    rgba(15,23,42,0.5)
+  );
+}
+
+tbody td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: #e2e8f0;
+  font-size: 14px;
+}
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.pagination-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-btn {
+  background: white;
+  color: #020617;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-number {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.page-number.active {
+  color: white;
+  font-weight: 600;
+}
+
+.page-select {
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.items-label {
+  color: #94a3b8;
+}
+
+.pagination-right {
+  background: #0b1220;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: #cbd5f5;
+}
+/* HEADER ALIGNMENT */
+.th-with-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+/* INFO WRAPPER */
+.info-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* INFO ICON */
+.info-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.info-icon:hover {
+  background: rgba(255,255,255,0.18);
+  color: white;
+}
+
+/* TOOLTIP */
+.tooltip-box {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: max-content;
+  max-width: 380px;   /* control max width */
+  min-width: 260px;
+
+  padding: 16px 20px;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(30,41,59,0.96),
+    rgba(15,23,42,0.96)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1.6;
+
+  white-space: normal;       /* 🔥 IMPORTANT */
+  word-break: break-word;    /* 🔥 IMPORTANT */
+
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 999;
+}
+/* SHOW ON HOVER */
+.info-wrapper:hover .tooltip-box {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .tooltip-box {
+    left: 0;
+    transform: none;
+    max-width: 240px;
+  }
+}
+thead th {
+  position: relative;   /* 🔥 required for absolute tooltip */
+  overflow: visible;    /* 🔥 prevents clipping */
+}
