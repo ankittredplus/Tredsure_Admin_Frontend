@@ -17,7 +17,7 @@ import DashboardIcon from "../../assets/images/dashboard.png";
 import ProfileIcon from "../../assets/images/profile.png";
 import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Search01BarIcon from "../../assets/images/Search01.png";
-
+import { FiMenu } from "react-icons/fi";
 
 const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
@@ -74,11 +74,9 @@ const Navbar = ({ setSidebarOpen }) => {
           ${isProfile ? "navbar-profile" : ""} 
           ${isBroadcastOrNotification ? "navbar-broadcast" : ""}`}
         >
-            <img
-                src={MenuIcon}
-                alt="menu"
-                className="mobile-menu-btn"
-                onClick={() => setSidebarOpen(true)}
+            <FiMenu
+              className="mobile-menu-btn"
+              onClick={() => setSidebarOpen(prev => !prev)}
             />
             {( currentPath === "/vendor-details"
                 || currentPath === "/vendor-details-deal"
@@ -513,7 +511,8 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
             {/* ===== ICON ROW ===== */}
             <div className="navbar-row">
-                <div className="nav-right desktop-only">
+                <div className="nav-right">
+                      <div className="nav-icons hide-mobile">
 
                     {(currentPath === "/vendor/assured-vendors"
                         || currentPath === "/vendor/unassured-vendors") &&
@@ -538,10 +537,10 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                             <img src={Notification} alt="notification" className="nav-img" />
                         </Link>
                     </div>
-
+                  </div>
                     <div className="profile-wrapper">
                         <div 
-  className="profile-box display-none"
+  className="profile-box"
   onClick={() => navigate("/profile")}
   style={{ cursor: "pointer" }}
 >

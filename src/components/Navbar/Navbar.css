@@ -3,7 +3,7 @@
   height: 88px;              /* slightly taller */
   display: flex;
   align-items: center;       /* vertical center */
-  justify-content: flex-start;
+  justify-content:space-between;
   gap: 20px;
   padding: 0 32px;           /* no vertical padding */
   background: transparent;
@@ -25,11 +25,19 @@
   align-items: center;
   gap: 16px;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.breadcrumb-pill{
+max-width:100%;
+overflow:hidden;
+text-overflow:ellipsis;
 }
 .navbar-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  flex-shrink: 0;
 }
 .nav-title {
   font-size: 24px;
@@ -171,12 +179,49 @@ background: #000 !important;  padding-left: 32px !important;
 }
 
 .mobile-menu-btn {
-    width: 28px;
-    height: 28px;
-    cursor: pointer;
-    display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  display: none;
+  margin-right:10px;
+}
+.nav-left{
+  min-width:0;  flex:1;
+  overflow:hidden;
+}
+.nav-icons{
+  display:flex;
+  gap:16px;
+}
+.nav-title{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.navbar-row{
+  flex-shrink:0;
+}
+@media (max-width: 1024px) {
+  .mobile-menu-btn {
+    display: block;
+  }
 }
 
+@media (max-width:768px){
+
+.profile-info{
+display:none;
+}
+
+.profile-box{
+padding:6px;
+min-width:auto;
+}
+
+.hide-mobile{
+  display:none;
+}
+
+}
 .profile-wrapper {
     position: relative;  margin-left: 14px;     /* space between icons and profile */
 
@@ -429,6 +474,9 @@ background: #000 !important;  padding-left: 32px !important;
 
   .profile-role {
     font-size: 11px;
+  }
+    .hide-mobile {
+    display: none;
   }
 }
 

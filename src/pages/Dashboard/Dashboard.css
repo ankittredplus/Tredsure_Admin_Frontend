@@ -1,12 +1,51 @@
 .dashboard-grid {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 24px; 
+    width: 100%; 
+    max-width: 100%;
+    overflow-x: hidden;
 }
+
 .dashboard-top-row {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-top-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-top-row {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 16px;
+  }
+
+  .card-sec {
+    padding: 16px;
+  }
+
+  .card-graph {
+    padding: 16px;
+  }
+
+  .value-box {
+    font-size: 13px;
+  }
+
+  .value-box strong {
+    font-size: 15px;
+  }
+}
+
+.card-graph {
+    width: 100%;
 }
 
 .card {
@@ -25,8 +64,15 @@
     background: linear-gradient(90deg, #070811 0%, #11121B 100%);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.03),
-        0 8px 25px rgba(0, 0, 0, 0.6);
+        0 8px 25px rgba(0, 0, 0, 0.6); 
     flex-shrink: 0;
+}
+
+.investor-section-box{
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(255,255,255,0.02);
 }
 
 .card-graph {
@@ -36,7 +82,7 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.03),
         0 8px 25px rgba(0, 0, 0, 0.6);
-    flex-shrink: 0;
+    flex-shrink: 0;min-width:0;
 }
 
 .card-title {
@@ -129,7 +175,8 @@
     font-size: 24px;
     font-weight: 700;
     letter-spacing: 0.4px;
-     word-break: break-all;
+      white-space: normal;
+
     overflow-wrap: break-word;
 }
 
@@ -235,14 +282,6 @@
         padding: 18px;
     }
 
-    .financial-card {
-        width: 430px;
-    }
-
-    .width-290 {
-        width: 245px;
-    }
-
     .month-popup-box {
         top: 500px;
         right: 370px;
@@ -264,9 +303,25 @@
 @media (max-width: 1200px) {}
 
 @media (max-width: 1024px) {
-    .financial-card , .width-290 , .res-w-100 {
+     .financial-card , .width-290 , .res-w-100 {
         width: 100%;
-    }
+    } 
+    .dashboard-grid{
+  grid-template-columns: repeat(2,1fr); 
+  gap:16px;
+}
+
+.card-title{
+  font-size:16px;
+}
+
+.card-sec-title{
+  font-size:14px;
+}
+
+.value-box{
+  font-size:14px;
+}
 }
 
 @media (max-width: 576px) {

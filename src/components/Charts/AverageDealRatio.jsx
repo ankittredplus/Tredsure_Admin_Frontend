@@ -8,7 +8,7 @@ const AverageDealRatio = ({ value }) => {
         { name: "remaining", value: 100 - percent },
     ];
 
-    const COLORS = ["#27AE60", "#1A1F2E"];
+    const COLORS = ["#22C55E", "#064E3B"];
 
     const listItems = [
         { name: "Dangote Cement", img: Ankit },
@@ -29,6 +29,7 @@ const AverageDealRatio = ({ value }) => {
                     outerRadius={120}
                     paddingAngle={0}
                     dataKey="value"
+                    stroke="none"
                 >
                     {data.map((_, i) => (
                         <Cell key={i} fill={COLORS[i]} />

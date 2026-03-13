@@ -27,9 +27,9 @@ return (
         <Navbar setSidebarOpen={setSidebarOpen} />
 
         {/* BELOW NAVBAR */}
-        <div className="flex">
+        <div className="flex w-full">
           {!hideSidebar && (
-            <div className="w-[260px] shrink-0">
+            <div className="xl:w-[260px] lg:shrink-0">
               <Sidebar
                 sidebarOpen={sidebarOpen}
                 setSidebarOpen={setSidebarOpen}
@@ -37,16 +37,21 @@ return (
             </div>
           )}
 
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-            <Outlet />
-          </main>
+          <main
+  className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8"
+  onClick={() => {
+    if (sidebarOpen) setSidebarOpen(false);
+  }}
+>
+  <Outlet />
+</main>
         </div>
       </>
     ) : (
       /* DEFAULT LAYOUT */
-      <div className="flex">
+      <div className="flex w-full">
         {!hideSidebar && (
-          <div className="w-[260px] shrink-0">
+          <div className="xl:w-[260px] lg:shrink-0">
             <Sidebar
               sidebarOpen={sidebarOpen}
               setSidebarOpen={setSidebarOpen}
@@ -55,11 +60,17 @@ return (
         )}
 
         <div className="flex flex-col flex-1">
-          <Navbar setSidebarOpen={setSidebarOpen} />
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-            <Outlet />
-          </main>
-        </div>
+  <Navbar setSidebarOpen={setSidebarOpen} />
+
+  <main
+    className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8"
+    onClick={() => {
+      if (sidebarOpen) setSidebarOpen(false);
+    }}
+  >
+    <Outlet />
+  </main>
+</div>
       </div>
     )}
 

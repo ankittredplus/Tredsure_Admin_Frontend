@@ -5,8 +5,9 @@ import ArrowUp from "../../assets/images/arrowup.png";
 import ArrowDown from "../../assets/images/arrowdown.png";
 import ArrowLine from "../../assets/images/arrowline.png";
 import ArrowLineGreen from "../../assets/images/arrowlinegreen.png";
-import Ankit from "../../assets/images/ankit.png";
-
+import Notification from "../../assets/images/dash_notification.png";
+import Calender from "../../assets/images/dash_calander.png";
+import Message from "../../assets/images/dash_msg.png";
 import "./Sidebar.css";
 import { SidebarData } from "./SidebarData";
 
@@ -53,7 +54,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
             </Link>
 
             {/* MOBILE PROFILE + ICONS */}
-            <div className="sidebar-mobile-user lg-hidden" ref={menuRef}>
+            {/* <div className="sidebar-mobile-user lg-hidden" ref={menuRef}>
                 <div className="mobile-profile" onClick={() => setOpen(!open)}>
                     <img src={Ankit} className="mobile-profile-img" />
 
@@ -76,11 +77,56 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                         </div>
                     </div>
                 )}
-            </div>
+            </div> */}
 
             <div className="sidebar-scroll">
                 {/* Menu */}
                 <ul className="sidebar-menu">
+                    {/* MOBILE NAVBAR ICONS */}
+<li className="mobile-only">
+  <div
+    className="menu-item"
+    onClick={() => {
+      navigate("/broadcast-center");
+      setSidebarOpen(false);
+    }}
+  >
+    <div className="menu-left">
+      <img src={Message} className="menu-icon" />
+      <span className="menu-label">Broadcast</span>
+    </div>
+  </div>
+</li>
+
+<li className="mobile-only">
+  <div
+    className="menu-item"
+    onClick={() => {
+      navigate("/calendar");
+      setSidebarOpen(false);
+    }}
+  >
+    <div className="menu-left">
+      <img src={Calender} className="menu-icon" />
+      <span className="menu-label">Calendar</span>
+    </div>
+  </div>
+</li>
+
+<li className="mobile-only">
+  <div
+    className="menu-item"
+    onClick={() => {
+      navigate("/notification");
+      setSidebarOpen(false);
+    }}
+  >
+    <div className="menu-left">
+      <img src={Notification} className="menu-icon" />
+      <span className="menu-label">Notification</span>
+    </div>
+  </div>
+</li>
                     {SidebarData.map((item, index) => {
                         const isActive =
                             location.pathname === item.path ||

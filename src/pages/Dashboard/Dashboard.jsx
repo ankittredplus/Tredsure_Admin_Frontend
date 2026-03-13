@@ -17,21 +17,21 @@ const dashboardData = {
   title: "Financial Snapshot",
   data: {
     "2024-2025": [
-      { label: "Invoiced Value", value: "₹ 35,00,00,000" },
-      { label: "Outstanding Invoices", value: "₹ 7,00,00,000" },
+      { label: "Invoiced Value", value: "₹ 35,00,00" },
+      { label: "Outstanding Invoices", value: "₹ 7,00,00,00" },
       { label: "Invoice Count", value: "110" },
-      { label: "Completed Payouts", value: "₹ 60,00,00,000" },
-      { label: "Pending Payouts", value: "₹ 40,00,00,000" },
-      { label: "Earned Platform Fees", value: "₹ 9,00,000" },
+      { label: "Completed Payouts", value: "₹ 60,00,00,00" },
+      { label: "Pending Payouts", value: "₹ 40,00,00" },
+      { label: "Earned Platform Fees", value: "₹ 9,00,00" },
     ],
 
     "2025-2026": [
-      { label: "Invoiced Value", value: "₹ 50,00,00,000" },
-      { label: "Outstanding Invoices", value: "₹ 10,00,00,000" },
+      { label: "Invoiced Value", value: "₹ 50,00,00" },
+      { label: "Outstanding Invoices", value: "₹ 10,00,00" },
       { label: "Invoice Count", value: "145" },
-      { label: "Completed Payouts", value: "₹ 90,00,00,000" },
-      { label: "Pending Payouts", value: "₹ 80,00,00,000" },
-      { label: "Earned Platform Fees", value: "₹ 15,00,000" },
+      { label: "Completed Payouts", value: "₹ 90,00,00" },
+      { label: "Pending Payouts", value: "₹ 80,00,00" },
+      { label: "Earned Platform Fees", value: "₹ 15,00,00" },
     ]
   }
 },
@@ -266,8 +266,8 @@ const financialYearOptions = [
 </div>
 
       {/* Business Growth Overview */}
-      <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 res-w-100">
-        <div className="xl:col-span-3 card-graph">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 res-w-100">
+        <div className="lg:col-span-3 card-graph">
           <div className="flex justify-between items-center card-title">
             <div className="flex items-center gap-2">
               <img src={BusinessIcon} alt="icon" className="dash-nav-icon" />
@@ -295,64 +295,61 @@ const financialYearOptions = [
           </div>
         </div>
 
-        {/* Register Investor */}
+{/* Register Investor */}
 
-        <div className="xl:col-span-2 card-sec">
-          <div className="card-title flex items-center gap-3">
-            <div className="dash-nav-img">
-              <img src={Invester} alt="icon" className="dash-nav-icon" />
-            </div>
-            <span>Registered Investors</span>
-          </div>
+<div className="lg:col-span-2 card-sec">
+  <div className="card-title flex items-center gap-3">
+    <div className="dash-nav-img">
+      <img src={Invester} alt="icon" className="dash-nav-icon" />
+    </div>
+    <span>Registered Investors</span>
+  </div>
 
-          <div className="mt-5">
-            <h3 className=" text-white card-sec-title">Master Investors</h3>
+  {/* Master Investors Box */}
+  <div className="mt-5 investor-section-box">
+    <h3 className="text-white card-sec-title">Master Investors</h3>
 
-            <div className="grid grid-cols-2 gap-4 value-box value-box-margin-top value-box-margin-bottom">
-
-              <div className="value-card">
-                <span>Individual Investors</span>
-                <strong>543</strong>
-              </div>
-
-              <div className="value-card">
-                <span>NRI Investors</span>
-                <strong>652</strong>
-              </div>
-
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <h3 className="text-white card-sec-title">Standard Investors</h3>
-
-            <div className="grid grid-cols-2 gap-4 value-box value-box-margin-top">
-
-              <div className="value-card">
-                <span>Company Investors</span>
-                <strong>587</strong>
-              </div>
-
-              <div className="value-card">
-                <span>Individual Investors</span>
-                <strong>482</strong>
-              </div>
-
-              <div className="value-card">
-                <span>NRI Investors</span>
-                <strong>2854</strong>
-              </div>
-
-              <div className="value-card">
-                <span>Referral Users</span>
-                <strong>200</strong>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
+    <div className="grid grid-cols-2 gap-4 value-box value-box-margin-top">
+      <div className="value-card">
+        <span>Individual Investors</span>
+        <strong>543</strong>
       </div>
+
+      <div className="value-card">
+        <span>NRI Investors</span>
+        <strong>652</strong>
+      </div>
+    </div>
+  </div>
+
+  {/* Standard Investors Box */}
+  <div className="mt-5 investor-section-box">
+    <h3 className="text-white card-sec-title">Standard Investors</h3>
+
+    <div className="grid grid-cols-2 gap-4 value-box value-box-margin-top">
+      <div className="value-card">
+        <span>Company Investors</span>
+        <strong>587</strong>
+      </div>
+
+      <div className="value-card">
+        <span>Individual Investors</span>
+        <strong>482</strong>
+      </div>
+
+      <div className="value-card">
+        <span>NRI Investors</span>
+        <strong>2854</strong>
+      </div>
+
+      <div className="value-card">
+        <span>Referral Users</span>
+        <strong>200</strong>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
 
 {/* Investor Acquisition + Average + Pending */}
 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full items-stretch">
@@ -385,7 +382,7 @@ const financialYearOptions = [
       <button className="date-tag">See All</button>
     </div>
 
-    <div className="overflow-hidden rounded-xl border border-white/5">
+    <div className="overflow-x-auto rounded-xl border border-white/5">
       <table className="w-full text-white/80">
         <thead className="text-left">
           <tr className="h-12">
@@ -412,7 +409,7 @@ const financialYearOptions = [
     </div>
   </div>
  </div>
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
 
         {/* Top Investor’s */}
         <div className="bg-[#0F111A] rounded-3xl p-6 card-sec">
