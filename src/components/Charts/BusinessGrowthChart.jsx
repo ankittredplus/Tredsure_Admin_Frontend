@@ -11,7 +11,7 @@ import {
 
 const BusinessGrowthChart = ({ data }) => {
   return (
-    <div className="h-[270px]">
+    <div className=" w-full h-[270px]">
   <ResponsiveContainer width="100%" height="100%">
     <LineChart
       data={data}
@@ -30,11 +30,14 @@ const BusinessGrowthChart = ({ data }) => {
       <YAxis
         yAxisId="left"
         stroke="#fff"
+        domain={[0, 100]}
+        ticks={[10,20,30,40,50,60,70,80,90,100]}
         label={{
-          value: "Investment (Cr)",
+          value: "Investment ( in L )",
           angle: -90,
           position: "insideLeft",
           fill: "#fff",
+          dy: 20,
         }}
       />
 
@@ -43,8 +46,10 @@ const BusinessGrowthChart = ({ data }) => {
         yAxisId="right"
         orientation="right"
         stroke="#fff"
+        domain={[0, 50]}
+        ticks={[5,10,15,20,25,30,35,40,45,50]}
         label={{
-          value: "Revenue (K)",
+          value: "Revenue ( in L )",
           angle: 90,
           position: "insideRight",
           fill: "#fff",

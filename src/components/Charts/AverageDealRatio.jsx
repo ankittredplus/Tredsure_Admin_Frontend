@@ -38,7 +38,7 @@ const AverageDealRatio = ({ value }) => {
 
             <div className="text-center -mt-10">
                 <h2 className="text-3xl font-bold text-white mb-2">{percent}%</h2>
-                <p className="text-green-400 text-sm">↑ 6.3% from last month</p>
+                <p className="text-white text-sm">↑ 6.3% from last month</p>
             </div>
 
             <h3 className="mt-2">Top Performance Deal</h3>
@@ -58,7 +58,7 @@ const AverageDealRatio = ({ value }) => {
                             <span className="font-size-18 text-white">{item.name}</span>
                         </div>
 
-                        <span className="text-green-400 font-size-16">↑ 20%</span>
+                        <span className="font-size-16 text-white ">↑ 20%</span>
                     </div>
                 ))}
             </div>

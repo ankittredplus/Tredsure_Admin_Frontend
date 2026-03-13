@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Dashboard.css";
 import Vandor from "../../assets/images/dash_van.png";
 import Deal from "../../assets/images/dash_deal.png";
@@ -14,16 +14,27 @@ import BusinessIcon from "../../assets/images/business.png";
 
 const dashboardData = {
   financialSnapshot: {
-    title: "Financial Snapshot",
-    items: [
-      { label: "Invoiced Value", value: "₹ 50,00,000,000" },
-      { label: "Outstanding Invoices", value: "₹ 10,00,000,000" },
-      { label: "Invoice Count", value: "145" },
-      { label: "Completed Payouts", value: "₹ 90,00,000,000" },
-      { label: "Pending Payouts", value: "₹ 80,000,000,000" },
-      { label: "Earned Platform Fees", value: "₹ 15,000,000" },
+  title: "Financial Snapshot",
+  data: {
+    "2024-2025": [
+      { label: "Invoiced Value", value: "₹ 35,00,00,000" },
+      { label: "Outstanding Invoices", value: "₹ 7,00,00,000" },
+      { label: "Invoice Count", value: "110" },
+      { label: "Completed Payouts", value: "₹ 60,00,00,000" },
+      { label: "Pending Payouts", value: "₹ 40,00,00,000" },
+      { label: "Earned Platform Fees", value: "₹ 9,00,000" },
     ],
-  },
+
+    "2025-2026": [
+      { label: "Invoiced Value", value: "₹ 50,00,00,000" },
+      { label: "Outstanding Invoices", value: "₹ 10,00,00,000" },
+      { label: "Invoice Count", value: "145" },
+      { label: "Completed Payouts", value: "₹ 90,00,00,000" },
+      { label: "Pending Payouts", value: "₹ 80,00,00,000" },
+      { label: "Earned Platform Fees", value: "₹ 15,00,000" },
+    ]
+  }
+},
   vendorOverview: {
     title: "Vendor Overview",
     items: [
@@ -66,18 +77,18 @@ const monthList = [
 ];
 
 const allGrowthData = [
-  { month: "January", investor: 40, investment: 0.8, revenue: 0.8 },
-  { month: "February", investor: 55, investment: 1.6, revenue: 1.6 },
-  { month: "March", investor: 70, investment: 2.4, revenue: 2.4 },
-  { month: "April", investor: 75, investment: 3.2, revenue: 3.2 },
-  { month: "May", investor: 85, investment: 4.0, revenue: 4.0 },
-  { month: "June", investor: 90, investment: 4.8, revenue: 4.8 },
-  { month: "July", investor: 120, investment: 5.6, revenue: 5.6 },
-  { month: "August", investor: 140, investment: 6.4, revenue: 6.4 },
-  { month: "September", investor: 110, investment: 7.2, revenue: 7.2 },
-  { month: "October", investor: 100, investment: 8.0, revenue: 8.0 },
-  { month: "November", investor: 130, investment: 8.8, revenue: 8.8 },
-  { month: "December", investor: 150, investment: 9.6, revenue: 9.6 },
+  { month: "January", investor: 40, investment: 6, revenue: 6 },
+  { month: "February", investor: 55, investment: 90, revenue: 25 },
+  { month: "March", investor: 70, investment: 50, revenue: 5 },
+  { month: "April", investor: 75, investment: 5, revenue: 50},
+  { month: "May", investor: 85, investment: 100, revenue: 10},
+  { month: "June", investor: 90, investment: 28, revenue: 35 },
+  { month: "July", investor: 120, investment: 40, revenue: 36},
+  { month: "August", investor: 140, investment: 55, revenue: 2 },
+  { month: "September", investor: 110, investment: 20, revenue: 24 },
+  { month: "October", investor: 100, investment: 3, revenue: 30 },
+  { month: "November", investor: 130, investment: 96, revenue: 38 },
+  { month: "December", investor: 150, investment: 2, revenue: 45 },
 ];
 
 const Dashboard = () => {
@@ -94,11 +105,23 @@ const Dashboard = () => {
   const [dealType, setDealType] = useState("Assured Deal");
 
 
-  const growthData = allGrowthData.filter((item) => {
+const growthData = allGrowthData
+  .filter((item) => {
     const monthIndex = monthList.indexOf(item.month);
     const startIndex = startMonth.getMonth();
     const endIndex = endMonth.getMonth();
-    return monthIndex >= startIndex && monthIndex <= endIndex;
+
+    if (startIndex <= endIndex) {
+      return monthIndex >= startIndex && monthIndex <= endIndex;
+    } else {
+      return monthIndex >= startIndex || monthIndex <= endIndex;
+    }
+  })
+  .sort((a, b) => {
+    const startIndex = startMonth.getMonth();
+    const indexA = (monthList.indexOf(a.month) - startIndex + 12) % 12;
+    const indexB = (monthList.indexOf(b.month) - startIndex + 12) % 12;
+    return indexA - indexB;
   });
 
   const investors = [
@@ -133,35 +156,62 @@ const Dashboard = () => {
     "July","August","September","October","November","December"
   ];
   const [selectedMonth, setSelectedMonth] = useState("April");
+const [financialYear, setFinancialYear] = useState("2025-2026");
+const financialYearOptions = [
+  "2024-2025",
+  "2025-2026"
+];  useEffect(() => {
+  if (growthRange === "April-July") {
+    setStartMonth(new Date("2025-04-01"));
+    setEndMonth(new Date("2025-07-01"));
+  }
+
+  if (growthRange === "Aug-Nov") {
+    setStartMonth(new Date("2025-08-01"));
+    setEndMonth(new Date("2025-11-01"));
+  }
+
+  if (growthRange === "Dec-March") {
+    setStartMonth(new Date("2025-12-01"));
+    setEndMonth(new Date("2026-03-01"));
+  }
+}, [growthRange]);
+
  return (
     <div className="dashboard-grid">
   <div className="dashboard-top-row">
 
       {/* Financial Snapshot */}
-      <div className="card financial-card">
-        <div className="card-title">
-          <div className="dash-nav-img">
-            <img src={Finacial} alt="icon" className="dash-nav-icon" />
-          </div>
-          <span>{dashboardData.financialSnapshot.title}</span>
+        <div className="card financial-card">
+<div className="card-title flex items-center justify-between">
 
-          <div
-            className="date-tag flex items-center gap-3 cursor-pointer"
-            onClick={() => setShowYearPicker(true)}
-          >
-            <img src={Calender} alt="calendar" />
-            {startYear.getFullYear()} - {endYear.getFullYear()}
-          </div>
-        </div>
+  {/* Left side */}
+  <div className="flex items-center gap-2">
+    <div className="dash-nav-img">
+      <img src={Finacial} alt="icon" className="dash-nav-icon" />
+    </div>
+    <span>{dashboardData.financialSnapshot.title}</span>
+  </div>
 
-        <div className="card-content">
-          {dashboardData.financialSnapshot.items.map((item, idx) => (
-            <div key={idx} className="value-box">
-              <span>{item.label}</span> <strong>{item.value}</strong>
-            </div>
-          ))}
+  {/* Right side */}
+  <FilterDropdown
+    icon={Calender}
+    options={financialYearOptions}
+    value={financialYear}
+    onChange={setFinancialYear}
+  />
+
+</div>
+
+          <div className="card-content">
+  {dashboardData.financialSnapshot.data[financialYear].map((item, idx) => (
+    <div key={idx} className="value-box">
+      <span>{item.label}</span>
+      <strong>{item.value}</strong>
+    </div>
+  ))}
+</div>
         </div>
-      </div>
 
       {/* Vendor Overview */}
       <div className="card">
@@ -191,7 +241,7 @@ const Dashboard = () => {
         <div className="card-content-block">
           {dashboardData.investorFunds.items.map((item, idx) => (
             <div key={idx} className="value-box">
-              <span>{item.label}</span> <strong>{item.value}</strong>
+              <span>{item.label}</span> <strong>₹ {item.value}</strong>
             </div>
           ))}
         </div>
@@ -216,7 +266,7 @@ const Dashboard = () => {
 </div>
 
       {/* Business Growth Overview */}
-      <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 res-w-100">
+      <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 res-w-100">
         <div className="xl:col-span-3 card-graph">
           <div className="flex justify-between items-center card-title">
             <div className="flex items-center gap-2">
@@ -231,7 +281,9 @@ const Dashboard = () => {
             />
           </div>
 
-          <BusinessGrowthChart data={growthData} />
+          <div className="mt-21">
+            <BusinessGrowthChart data={growthData} />
+          </div>
 
           <div className="flex gap-6 justify-center mt-4 text-sm">
             <div className="text-white flex items-center gap-2">
@@ -241,12 +293,11 @@ const Dashboard = () => {
               <span className="w-3 h-3 rounded-full bg-purple-500"></span> Revenue
             </div>
           </div>
-
         </div>
 
         {/* Register Investor */}
 
-        <div className="xl:col-span-1 card-sec">
+        <div className="xl:col-span-2 card-sec">
           <div className="card-title flex items-center gap-3">
             <div className="dash-nav-img">
               <img src={Invester} alt="icon" className="dash-nav-icon" />
@@ -255,7 +306,7 @@ const Dashboard = () => {
           </div>
 
           <div className="mt-5">
-            <h3 className="card-sec-title">Master Investors</h3>
+            <h3 className=" text-white card-sec-title">Master Investors</h3>
 
             <div className="grid grid-cols-2 gap-4 value-box value-box-margin-top value-box-margin-bottom">
 
@@ -273,7 +324,7 @@ const Dashboard = () => {
           </div>
 
           <div className="mt-4">
-            <h3 className="card-sec-title">Standard Investors</h3>
+            <h3 className="text-white card-sec-title">Standard Investors</h3>
 
             <div className="grid grid-cols-2 gap-4 value-box value-box-margin-top">
 
@@ -326,6 +377,7 @@ const Dashboard = () => {
     <AverageDealRatio value={45.7} />
   </div>
 
+
   {/* Pending Payout Details */}
   <div className="bg-[#0F111A] rounded-3xl p-6 card-sec">
     <div className="flex justify-between items-center card-title mb-4">
@@ -338,7 +390,7 @@ const Dashboard = () => {
         <thead className="text-left">
           <tr className="h-12">
             <th className="px-4">Name</th>
-            <th className="px-4">Role</th>
+            <th className="px-4">Type</th>
             <th className="px-4">Amount (₹)</th>
             <th className="px-4">Due Date</th>
           </tr>
@@ -424,12 +476,12 @@ const Dashboard = () => {
                 <div>
                   <p className="font-size-18 text-white">{item.name}</p>
                   <p className="font-size-16 text-gray-300">
-                    Deal amount: {item.amount}
+                    Deal amount:- {item.amount}
                   </p>
                 </div>
               </div>
 
-              <span className="text-xs text-gray-400">{item.date}</span>
+              <span className="text-xs text-white">{item.date}</span>
             </div>
           ))}
         </div>

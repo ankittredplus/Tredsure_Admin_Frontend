@@ -68,17 +68,18 @@ const InvestorAcquisition = () => {
             />
 
             <XAxis
-              dataKey="month"
-              axisLine={false}
-              tickLine={false}
-              tick={{ fill: "#9CA3AF", fontSize: 13 }}
-            />
+  dataKey="month"
+  stroke="#fff"
+  axisLine={{ stroke: "#fff" }}
+  tickLine={{ stroke: "#fff" }}
+  tick={{ fill: "#fff", fontSize: 13 }}
+/>
 
-            <YAxis
-              axisLine={false}
-              tickLine={false}
-              tick={{ fill: "#9CA3AF", fontSize: 13 }}
-            />
+<YAxis
+  axisLine={{ stroke: "#fff" }}
+  tickLine={{ stroke: "#fff" }}
+  tick={{ fill: "#fff", fontSize: 13 }}
+/>
 
             <Tooltip content={<CustomTooltip />} cursor={false} />
 

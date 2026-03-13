@@ -120,6 +120,7 @@
 
 .value-box span {
     opacity: 0.8;
+    white-space: nowrap;
 }
 
 .value-box strong {
