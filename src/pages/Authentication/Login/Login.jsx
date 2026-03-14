@@ -48,6 +48,7 @@ const Login = () => {
             <p className="login-subtitle">Login to your account</p>
             <div className="login-container">
                 <div className="login-card">
+                    <div className="login-form">
                     {errors.general && (
                         <p style={{ color: "red", marginBottom: "10px" }}>
                             {errors.general}
@@ -99,6 +100,7 @@ const Login = () => {
             <div className="login-content">
                 <img src={LoginUnder} alt="login" className="login" />
             </div>
+        </div>
         </div>
     );
 };

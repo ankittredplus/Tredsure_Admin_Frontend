@@ -1,22 +1,21 @@
 import "./Navbar.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import ScheduleIcon from "../../assets/images/Schedule.png";
 import Notification from "../../assets/images/dash_notification.png";
 import Calender from "../../assets/images/dash_calander.png";
 import Message from "../../assets/images/dash_msg.png";
-import MenuIcon from "../../assets/images/logo_icon.png";
 import Ankit from "../../assets/images/ankit.png";
 import Add from "../../assets/images/adddata.png";
 import Left from "../../assets/images/arrowleft.png";
 import VendorIcon from "../../assets/images/VendorIcon.png";
-import InvestorIcon from "../../assets/images/investoricon.png";
+import InvestorIcon from "../../assets/images/investorIcon.png";
 import DealIcon from "../../assets/images/dealicon.png";
 import { FiChevronLeft } from "react-icons/fi";
 import DashboardIcon from "../../assets/images/dashboard.png";
 import ProfileIcon from "../../assets/images/profile.png";
 import SearchBarIcon from "../../assets/images/Searchbar.png";
-import Search01BarIcon from "../../assets/images/Search01.png";
+import Search01BarIcon from "../../assets/images/search01.png";
 import { FiMenu } from "react-icons/fi";
 
 const Navbar = ({ setSidebarOpen }) => {

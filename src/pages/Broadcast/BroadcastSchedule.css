@@ -1,13 +1,27 @@
 .schedule-page{
-  padding:30px;
+  padding:clamp(14px,3vw,30px);
+  width:100%;
+  min-width:0;
 }
 
 .schedule-container{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+
+  width:100%;
+  min-width:0;
+}
+@media (max-width:420px){
+
+.schedule-container{
+  grid-template-columns:1fr;
 }
 
+}
+.card-content{
+  min-width:0;
+}
 .schedule-card{
   background:rgba(255,255,255,0.05);
   border-radius:16px;
@@ -16,14 +30,30 @@
   color:white;
   backdrop-filter:blur(10px);
   transition:0.2s;
+
+  width:100%;
+  min-width:0;
 }
 
+.main-layout,
+.content-area,
+.page-wrapper{
+  min-width:0;
+  width:100%;
+}
+
+.card-title,
+.card-recipient,
+.card-message{
+  word-break:break-word;
+  overflow-wrap:anywhere;
+}
 .schedule-card:hover{
   transform:translateY(-2px);
 }
 
 .card-number{
-  font-size:32px;
+  font-size:clamp(24px,3vw,32px);
   font-weight:700;
   opacity:0.35;
 }
@@ -31,6 +61,20 @@
 .card-title{
   font-size:16px;
   margin-bottom:4px;
+  word-break:break-word;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+img{
+  max-width:100%;
+  height:auto;
 }
 
 .card-role{
@@ -45,12 +89,18 @@
 
 .card-recipient{
   font-size:14px;
+  word-break:break-word;
 }
 
 .card-message{
   font-size:13px;
   margin-top:6px;
   color:#d1d1d1;
+
+  white-space:normal;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  line-height:1.4;
 }
 
 .card-menu{
@@ -61,15 +111,33 @@
   font-size:20px;
 }
 
+@media (max-width:480px){
+
+.schedule-card{
+padding:14px;
+}
+
+.card-number{
+font-size:26px;
+}
+
+}
+
+.main-content,
+.page-container{
+  min-width:0;
+}
+
 .menu-dropdown{
   position:absolute;
-  right:10px;
-  top:40px;
+  right:0;
+  top:38px;
   background:rgba(80,80,90,0.85);
   backdrop-filter:blur(8px);
   border-radius:14px;
   overflow:hidden;
-  width:130px;
+  min-width:120px;
+max-width:90vw;
   border:1px solid rgba(255,255,255,0.15);
 }
 

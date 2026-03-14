@@ -80,7 +80,7 @@ const BroadcastSchedule = () => {
     <div className="schedule-page">
       <div className="schedule-container">
         {historyData.map((item) => (
-          <div className="schedule-card" key={item.id} ref={menuRef}>
+          <div className="schedule-card" key={item.id}>
 
             <div className="card-number">{item.id}.</div>
 
@@ -96,7 +96,7 @@ const BroadcastSchedule = () => {
               </p>
 
               <p className="card-message">
-                {item.message.substring(0, 100)}...
+                {item.message}
               </p>
             </div>
 
@@ -107,11 +107,11 @@ const BroadcastSchedule = () => {
 
             {/* DROPDOWN */}
             {openMenu === item.id && (
-              <div className="menu-dropdown">
-                <div className="menu-item">Remove</div>
-                <div className="menu-item">Edit</div>
-              </div>
-            )}
+  <div className="menu-dropdown" ref={menuRef}>
+    <div className="menu-item">Remove</div>
+    <div className="menu-item">Edit</div>
+  </div>
+)}
 
           </div>
         ))}
