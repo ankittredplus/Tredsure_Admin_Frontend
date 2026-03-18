@@ -404,7 +404,7 @@ input[type="date"] {
 .dropdown-item {
   padding: 18px 20px;
   border-radius: 18px;
-    background: linear-gradient(145deg, #0b0b0b, #111111);
+  /* background: linear-gradient(145deg, #0b0b0b, #111111); */
   margin-bottom: 16px;
   display: flex;
   justify-content: space-between;
@@ -412,16 +412,6 @@ input[type="date"] {
   color: #e5e7eb;
   font-size: 16px;
   transition: all 0.25s ease;
-}
-
-/* Hover */
-.dropdown-item:hover {
-  background: #131c35;
-}
-
-/* Selected State */
-.dropdown-item.active {
-  box-shadow: 0 0 0 1px rgba(34,197,94,0.4);
 }
 
 /* Radio Circle */

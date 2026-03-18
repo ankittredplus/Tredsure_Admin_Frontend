@@ -35,7 +35,7 @@ export const SidebarData = [
         children: [
             { label: "Assured Vendors", path: "/vendor/assured-vendors" },
             { label: "Unassured Vendors", path: "/vendor/unassured-vendors" },
-             { label: "Blacklisted Vendors", path: "/vendor/blacklisted-vendors" },
+             { label: "Blacklisted", path: "/vendor/blacklisted-vendors" },
         ],
     },
     {

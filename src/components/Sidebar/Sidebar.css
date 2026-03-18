@@ -164,10 +164,6 @@ display:block;
   font-size: 14px;
   transition: all 0.2s ease;
 }
-.dropdown-item:hover {
-    font-weight: bold;
-}
-
 .menu-left {
   display: flex;
   align-items: center;
@@ -176,7 +172,6 @@ display:block;
 /* ACTIVE dropdown item */
 .dropdown-item.active {
     color: #27AE60;
-    font-weight: 600;
 }
 .sidebar-logo {
     flex-shrink: 0;

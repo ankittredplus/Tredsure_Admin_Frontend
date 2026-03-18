@@ -366,14 +366,6 @@ td:nth-child(8) {
   margin-left: 8px;
 }
 
-.dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.dropdown-item.active {
-  background: rgba(255, 255, 255, 0.25);
-}
-
 /* total investment dropdown */
 
 .investment-dropdown {

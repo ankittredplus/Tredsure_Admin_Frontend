@@ -271,10 +271,6 @@ display:none;
     transition: 0.2s;
 }
 
-.dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.05);
-    /* same as bg-white/5 in tailwind */
-}
 
 .logout {
     color: #ff4b4b !important;

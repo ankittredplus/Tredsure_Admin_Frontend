@@ -45,10 +45,6 @@
   cursor: pointer;
 }
 
-.dropdown-item:hover {
-  background: rgba(255,255,255,0.05);
-}
-
 .dot {
   width: 14px;
   height: 14px;
