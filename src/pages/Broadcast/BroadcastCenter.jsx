@@ -7,6 +7,7 @@ import ScheduleIcon from "../../assets/images/Schedule.png";
 import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Calender from "../../assets/images/dash_calander.png";
 import Clock from "../../assets/images/clock.png";  
+import AddressIcon from "../../assets/images/address.png";  
 const BroadcastCenter = () => {
   const [category, setCategory] = useState("Festival");
   const [salutation, setSalutation] = useState("Dear Sir/Ma'am");
@@ -93,10 +94,13 @@ const BroadcastCenter = () => {
             />
           </div>
 
-          <div className="form-group full">
-            <label>Message Content</label>
-            <textarea rows="5" placeholder="Type your message..." />
-          </div>
+<div className="form-group full input-with-icon">
+  <label>Message Content</label>
+
+  <img src={AddressIcon} className="textarea-icon" />
+
+  <textarea rows="5" placeholder="Type your message..." />
+</div>
 
         </div>
 

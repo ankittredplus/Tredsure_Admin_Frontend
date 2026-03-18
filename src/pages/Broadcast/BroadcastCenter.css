@@ -71,9 +71,19 @@
 }
 
 .form-group textarea {
-  resize: none;
+  padding-left: 40px;
+}
+.input-with-icon {
+  position: relative;
 }
 
+.textarea-icon {
+  position: absolute;
+  left: 12px;
+  top: px;   /* 👈 THIS moves icon down */
+  width: 18px;
+  height: 18px;
+}
 /* ===============================
    ACTION BUTTONS
 ================================ */

@@ -1,71 +1,133 @@
 /* =========================================
-   FINANCIAL YEAR MODAL (CENTERED OVERLAY)
+   FINANCIAL YEAR MODAL (ULTIMATE RESPONSIVE)
 ========================================= */
 
 .financial-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: transparent; /* clean UI */
   z-index: 9999;
 }
 
+/* 🔥 Core modal */
 .financial-modal {
-  width: 460px;
-  padding: 36px 40px;
-  border-radius: 28px;
+  position: fixed;
+
+  /* ✅ Fully responsive width */
+  width: clamp(280px, 90vw, 460px);
+
+  /* ✅ Prevent overflow on any screen */
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+
+  padding: clamp(16px, 2vw, 32px);
+  border-radius: clamp(16px, 2vw, 24px);
 
   background: linear-gradient(
     180deg,
-    rgba(255,255,255,0.12) 0%,
-    rgba(255,255,255,0.06) 100%
+    rgba(20, 20, 20, 0.96) 0%,
+    rgba(8, 8, 8, 0.96) 100%
   );
 
-  border: 1px solid rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.08);
 
   box-shadow:
-    0 30px 80px rgba(0,0,0,0.7),
-    inset 0 1px 0 rgba(255,255,255,0.2);
+    0 30px 100px rgba(0,0,0,0.9),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+
+  animation: modalSlideDown 0.22s ease;
 }
 
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes modalSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
 .financial-modal-title {
-  font-size: 24px;
-  font-weight: 600;
+  font-size: clamp(15x, 2vw, 17);
   color: #ffffff;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .financial-subtitle {
   color: #22c55e;
-  margin-top: 30px;
-  margin-bottom: 14px;
-  font-size: 14px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: clamp(15, 1.5vw, 17);
 }
+
+/* =========================================
+   YEAR LIST
+========================================= */
 
 .financial-year-list {
   display: flex;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .year-pill {
-  background: rgba(255,255,255,0.08);
-  padding: 10px 26px;
-  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  padding: 8px 18px;
+  border-radius: 14px;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
   color: #e5e7eb;
-  font-size: 14px;
+  font-size: clamp(11px, 1.4vw, 13px);
+  white-space: nowrap;
 }
 
 .year-pill:hover {
-  background: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.16);
+  transform: translateY(-2px);
 }
 
 .year-pill.active {
   background: linear-gradient(180deg, #34d399, #22c55e);
   color: #022c22;
-  font-weight: 600;
+}
+
+/* =========================================
+   SMALL MOBILE (STACK MODE)
+========================================= */
+
+@media (max-width: 480px) {
+  .year-pill {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   ULTRA SMALL DEVICES (<320px)
+========================================= */
+
+@media (max-width: 320px) {
+  .financial-modal {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   ULTRA LARGE SCREENS (4K+)
+========================================= */
+
+@media (min-width: 1800px) {
+  .financial-modal {
+    width: 520px;
+  }
 }

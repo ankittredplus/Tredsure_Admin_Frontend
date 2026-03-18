@@ -15,10 +15,8 @@ const FinancialFilesModal = ({ open, category, onClose }) => {
   if (!open) return null;
 
   return (
-    <div className="modal-overlay">
-
-      <div className="modal-card">
-
+<div className="modal-overlay" onClick={onClose}>
+<div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3>{category}</h3>
           <FiX className="close-icon" onClick={onClose} />

@@ -5,7 +5,7 @@ import VendorTable from "../../components/Vendor/VendorTable";
 const UnassuredVendors = () => {
   return (
     <div className="vendor-page">
-<VendorTable />
+      <VendorTable />
     </div>
   );
 };

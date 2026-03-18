@@ -58,55 +58,52 @@ const VendorFinancials = () => {
   return (
     <div className="vendor-financials-page">
 
-      <div className="financials-wrapper">
+<div className="financials-wrapper">
 
-        {/* SAME ROW: Table + Button */}
-        <div className="financials-row">
+  <div className="financials-row">
 
-          <div className="vendor-financials-table">
-
-            <div className="financials-table-header">
-              <span>Sr no.</span>
-              <span>Category</span>
-              <span>Files</span>
-              <span>Status</span>
-              <span>Updated date</span>
-              <span>Action</span>
-            </div>
-
-            {mockData.map((row) => (
-              <div key={row.id} className="financials-table-row">
-                <span>{String(row.id).padStart(2, "0")}</span>
-                <span>{row.category}</span>
-                <span>{row.files}</span>
-                <span>{row.status}</span>
-                <span>{row.updated}</span>
-
-                <span className="action-icons">
-                  <FiEye
-                    onClick={() => {
-                      setActiveCategory(row.category);
-                      setOpenFiles(true);
-                    }}
-                  />
-                  <img
-                    src={DownloadIcon}
-                    alt="download"
-                    className="download-icon"
-                  />
-                </span>
-              </div>
-            ))}
-
-          </div>
-
-          <button className="quick-note-btn">
-            Send a Quick Note
-          </button>
-
-        </div>
-
+    {/* TABLE (80%) */}
+    <div className="vendor-financials-table">
+      <div className="financials-table-header">
+        <span>Sr no.</span>
+        <span>Category</span>
+        <span>Files</span>
+        <span>Status</span>
+        <span>Updated date</span>
+        <span>Action</span>
       </div>
+
+      {mockData.map((row) => (
+        <div key={row.id} className="financials-table-row">
+          <span>{String(row.id).padStart(2, "0")}</span>
+          <span>{row.category}</span>
+          <span>{row.files}</span>
+          <span>{row.status}</span>
+          <span>{row.updated}</span>
+
+          <span className="action-icons">
+            <FiEye
+              onClick={() => {
+                setActiveCategory(row.category);
+                setOpenFiles(true);
+              }}
+            />
+            <img src={DownloadIcon} alt="download" className="download-icon" />
+          </span>
+        </div>
+      ))}
+    </div>
+
+    {/* BUTTON (20%) */}
+    <div className="quick-note-container">
+      <button className="quick-note-btn">
+        Send a Quick Note
+      </button>
+    </div>
+
+  </div>
+
+</div>
 
       <FinancialFilesModal
         open={openFiles}

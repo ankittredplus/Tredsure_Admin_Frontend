@@ -1,7 +1,8 @@
 import React from "react";
 import VendorActions from "./VendorActions";
 
-const VendorTableRow = ({ data, index}) => {
+const VendorTableRow = ({ data, index, onDelete}) => {
+  console.log(data);
   return (
     <div className="vendor-table-row">
       <span className="muted">{index + 1}</span>
@@ -12,7 +13,8 @@ const VendorTableRow = ({ data, index}) => {
       <span style={{ textAlign: "center" }}>{data.liveDeal}</span>
       <span style={{ textAlign: "center" }}>{data.totalDeal}</span>
       <VendorActions
-        vendorId={index + 1}
+        vendorId={data.vendorCode}
+        onDelete={onDelete}
       />
     </div>
   );

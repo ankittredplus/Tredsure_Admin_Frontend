@@ -1,54 +1,125 @@
 .create-vendor-container {
-  padding: 24px;
+  width: 100%;
+  max-width: 2100px;
+  margin: 0 auto;
+  padding: clamp(8px, 2vw, 16px);
+  box-sizing: border-box;
 }
-
+.vendor-form-card {
+  min-width: 0;
+  width: 100%;
+}
+.custom-select{
+  min-width:0;
+}
+.form-grid{
+  width:100%;
+  min-width:0;
+}
+@media (max-width: 900px) {
+  .vendor-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
 /* GRID */
 .form-grid {
   display: grid;
-  gap: 24px;
-  grid-template-columns: 1fr; /* Default Mobile */
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 2vw, 28px);
+  width: 100%;
+}
+.form-grid > * {
+  min-width: 0;
+}
+/* Tablet */
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* Tablet and Above */
-@media (min-width: 768px) {
+/* Laptop */
+@media (min-width: 1024px) {
   .form-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Desktop */
+@media (min-width: 1280px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large screens */
+@media (min-width: 1600px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Upload full width */
 .upload-full {
   grid-column: 1 / -1;
 }
+
+* {
+  box-sizing: border-box;
+}
+
 .button-row {
-  grid-column: 1 / -1;   /* Full width */
+  grid-column: 1 / -1;
   display: flex;
-  justify-content: flex-start;
-  gap: 20px;
-  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
 }
 
-/* Buttons */
-.cancel-btn {
-  padding: 12px 32px;
-  border-radius: 12px;
-  border: 1px solid #666;
-  background: #2a2a2a;
-  color: #fff;
-  cursor: pointer;
-}
-
+.cancel-btn,
 .submit-btn {
   padding: 12px 32px;
   border-radius: 12px;
+  font-size: clamp(14px, 1vw, 16px);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cancel-btn {
+  border: 1px solid #666;
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.submit-btn {
   border: none;
   background: #28a745;
-  color: white;
-  cursor: pointer;
+  color: #fff;
 }
 
 /* Mobile alignment */
 @media (max-width: 600px) {
+
   .button-row {
-    justify-content: center;
+    flex-direction: column;
+    width: 100%;
   }
+
+  .cancel-btn,
+  .submit-btn {
+    width: 100%;
+  }
+
+}html, body {
+  overflow-x: hidden;
+  width: 100%;
+}input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+}img {
+  max-width: 100%;
+  height: auto;
 }

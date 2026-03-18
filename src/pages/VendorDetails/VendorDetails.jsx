@@ -1,29 +1,54 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState, useRef } from "react";
 import FinancialYearModal from "../../components/Vendor/FinancialYearModal";
 import { useParams } from "react-router-dom";
 import "./VendorDetails.css";
 import { useNavigate } from "react-router-dom";
 import WithdrawalModal from "../../components/Vendor/WithdrawalModal";
+import InfoRow from "./InfoRow";
 const VendorDetails = () => {
     const navigate = useNavigate();
     const [openFinancialModal, setOpenFinancialModal] = useState(false);
     const [openWithdrawModal, setOpenWithdrawModal] = useState(false);
     const { vendorType, id } = useParams();
+    const btnRef = useRef();
+    console.log(openFinancialModal);
+
   return (
     <div className="vendor-details-page">
       {/* Header Card */}
       <div className="vendor-details-header">
         <div className="vendor-basic-info">
-          <div className="vendor-logo">LOGO</div>
-          <div>
-            <h2>Dinjan Infotech Private Limited</h2>
-            <p className="green">Business Category – Sole Proprietorship</p>
-            <p>Founded Date – 18/06/2023</p>
-            <p>Registered with Tredsure Date – 25/5/2025</p>
-            <p className="green">Tredsure Score – 08/10</p>
-          </div>
-        </div>
+  <div className="vendor-logo">LOGO</div>
+
+  <div>
+    <h2>Dinjan Infotech Private Limited</h2>
+
+    <p>
+      <span className="label">Vendor Wallet Balance  </span>
+      <span className="value">₹10,12,052.56</span>
+    </p>
+
+    <p>
+      <span className="label">Business Category  </span>
+      <span className="value">Sole Proprietorship</span>
+    </p>
+
+    <p>
+      <span className="label">Founded Date  </span>
+      <span className="value">18/06/2023</span>
+    </p>
+
+    <p>
+      <span className="label">Registered with Tredsure Date  </span>
+      <span className="value">25/5/2025</span>
+    </p>
+
+    <p>
+      <span className="label">Tredsure Score  </span>
+      <span className="value">08/10</span>
+    </p>
+  </div>
+</div>
 
         <div className="vendor-header-actions">
           <button
@@ -32,6 +57,7 @@ const VendorDetails = () => {
   List of Deals
 </button>
 <button
+  ref={btnRef}
   onClick={() => setOpenFinancialModal(true)}
 >
   Company Financial Details
@@ -39,12 +65,13 @@ const VendorDetails = () => {
 
 {openFinancialModal && (
   <FinancialYearModal
-  open={openFinancialModal}
-  onClose={() => setOpenFinancialModal(false)}
-  onSelectYear={(year) =>
-    navigate(`/vendor/${vendorType}/${id}/financials/${year}`)
-  }
-/>
+    open={openFinancialModal}
+    anchorRef={btnRef}
+    onClose={() => setOpenFinancialModal(false)}
+    onSelectYear={(year) =>
+      navigate(`/vendor/${vendorType}/${id}/financials/${year}`)
+    }
+  />
 )}
 <button
   className="vendor-btn primary"
@@ -61,224 +88,87 @@ const VendorDetails = () => {
   <h3 className="vendor-card-title">More Details about Company</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>Industry Type</span>
-      <p>Information Technology (IT)</p>
-    </div>
-
-    <div>
-      <span>City</span>
-      <p>Ahmedabad</p>
-    </div>
-
-    <div>
-      <span>State</span>
-      <p>Gujarat</p>
-    </div>
-
-    <div>
-      <span>Website</span>
-      <p className="link">www.dinjaninfotech.com</p>
-    </div>
-
-    <div>
-      <span>Pincode</span>
-      <p>380052</p>
-    </div>
-
-    <div>
-      <span>Address</span>
-      <p>
-        914, Maple Trade Ctr Rd, nr. Surdhara Circle,
-        Memnagar, Ahmedabad, Gujarat 380052
-      </p>
-    </div>
+    <InfoRow label="Industry Type" value="Information Technology (IT)" />
+    <InfoRow label="City" value="Ahmedabad" />
+    <InfoRow label="State" value="Gujarat" />
+    <InfoRow label="Website" value="www.dinjaninfotech.com" />
+    <InfoRow label="Pincode" value="380052" />
+    <InfoRow
+      label="Address"
+      value="914, Maple Trade Ctr Rd, nr. Surdhara Circle, Memnagar, Ahmedabad, Gujarat 380052"
+    />
   </div>
 </div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Author Person Details</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>Name</span>
-      <p>Hardik Radadiya</p>
-    </div>
-
-    <div>
-      <span>Mail ID</span>
-      <p>hardikradadiya45@gmail.com</p>
-    </div>
-
-    <div>
-      <span>Contact No.</span>
-      <p>1234567890</p>
-    </div>
-
-    <div>
-      <span>Designation</span>
-      <p>CEO</p>
-    </div>
-
-    <div>
-      <span>Address</span>
-      <p>
-        914, Maple Trade Ctr Rd, nr. Surdhara Circle,
-        Memnagar, Ahmedabad, Gujarat 380052
-      </p>
-    </div>
+    <InfoRow label="Name" value="Hardik Radadiya" />
+    <InfoRow label="Mail ID" value="hardikradadiya45@gmail.com" />
+    <InfoRow label="Contact No." value="1234567890" />
+    <InfoRow label="Designation" value="CEO" />
+    <InfoRow
+      label="Address"
+      value="914, Maple Trade Ctr Rd, nr. Surdhara Circle, Memnagar, Ahmedabad, Gujarat 380052"
+    />
   </div>
 </div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Authorized Details</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>Contact Person Name</span>
-      <p>William John Sharp</p>
-    </div>
-
-    <div>
-      <span>Mail ID</span>
-      <p>shanghaielectricindia@gmail.com</p>
-    </div>
-
-    <div>
-      <span>Contact No.</span>
-      <p>1234567890</p>
-    </div>
-
-    <div>
-      <span>Designation</span>
-      <p>ReactJS</p>
-    </div>
-
-    <div>
-      <span>Address</span>
-      <p>
-        914, Maple Trade Ctr Rd, nr. Surdhara Circle,
-        Memnagar, Ahmedabad, Gujarat 380052
-      </p>
-    </div>
+    <InfoRow label="Contact Person Name" value="William John Sharp" />
+    <InfoRow label="Mail ID" value="shanghaielectricindia@gmail.com" />
+    <InfoRow label="Contact No." value="1234567890" />
+    <InfoRow label="Designation" value="ReactJS" />
+    <InfoRow
+      label="Address"
+      value="914, Maple Trade Ctr Rd, nr. Surdhara Circle, Memnagar, Ahmedabad, Gujarat 380052"
+    />
   </div>
 </div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Legalize Document</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>GSTIN No.</span>
-      <p>27AAAAA0267HZ2N</p>
-    </div>
-
-    <div>
-      <span>CIN No.</span>
-      <p>L01631KA2010PTC096843</p>
-    </div>
-
-    <div>
-      <span>PAN No.</span>
-      <p>AACHA7027H</p>
-    </div>
-
-    <div>
-      <span>Udyam Registration No.</span>
-      <p>UDYAM-XX-00-0000000</p>
-    </div>
-
-    <div>
-      <span>DIN Registration No.</span>
-      <p>CBIC-YYYY-MM-ZZDR-NNNN</p>
-    </div>
+    <InfoRow label="GSTIN No." value="27AAAAA0267HZ2N" />
+    <InfoRow label="CIN No." value="L01631KA2010PTC096843" />
+    <InfoRow label="PAN No." value="AACHA7027H" />
+    <InfoRow label="Udyam Registration No." value="UDYAM-XX-00-0000000" />
+    <InfoRow label="DIN Registration No." value="CBIC-YYYY-MM-ZZDR-NNNN" />
   </div>
 </div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Escrow Bank Details</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>Bank Name</span>
-      <p>HDFC Bank</p>
-    </div>
-
-    <div>
-      <span>Branch Name</span>
-      <p>Memnagar Branch</p>
-    </div>
-
-    <div>
-      <span>Account Number</span>
-      <p>XXXXXXXXXXXX4589</p>
-    </div>
-
-    <div>
-      <span>IFSC Code</span>
-      <p>HDFC0001234</p>
-    </div>
-
-    <div>
-      <span>Account Type</span>
-      <p>Escrow Account</p>
-    </div>
+    <InfoRow label="Bank Name" value="HDFC Bank" />
+    <InfoRow label="Branch Name" value="Memnagar Branch" />
+    <InfoRow label="Account Number" value="XXXXXXXXXXXX4589" />
+    <InfoRow label="IFSC Code" value="HDFC0001234" />
+    <InfoRow label="Account Type" value="Escrow Account" />
   </div>
 </div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Primary Account Details</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>Bank Name</span>
-      <p>ICICI Bank</p>
-    </div>
-
-    <div>
-      <span>Branch Name</span>
-      <p>Satellite Branch</p>
-    </div>
-
-    <div>
-      <span>Account Number</span>
-      <p>XXXXXXXXXXXX8742</p>
-    </div>
-
-    <div>
-      <span>IFSC Code</span>
-      <p>ICIC0000785</p>
-    </div>
-
-    <div>
-      <span>Account Type</span>
-      <p>Current Account</p>
-    </div>
+    <InfoRow label="Bank Name" value="ICICI Bank" />
+    <InfoRow label="Branch Name" value="Satellite Branch" />
+    <InfoRow label="Account Number" value="XXXXXXXXXXXX8742" />
+    <InfoRow label="IFSC Code" value="ICIC0000785" />
+    <InfoRow label="Account Type" value="Current Account" />
   </div>
 </div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Secondary Account Details</h3>
 
   <div className="vendor-info-list">
-    <div>
-      <span>Bank Name</span>
-      <p>SBI Bank</p>
-    </div>
-
-    <div>
-      <span>Branch Name</span>
-      <p>Vastrapur Branch</p>
-    </div>
-
-    <div>
-      <span>Account Number</span>
-      <p>XXXXXXXXXXXX3321</p>
-    </div>
-
-    <div>
-      <span>IFSC Code</span>
-      <p>SBIN0004567</p>
-    </div>
-
-    <div>
-      <span>Account Type</span>
-      <p>Savings Account</p>
-    </div>
+    <InfoRow label="Bank Name" value="SBI Bank" />
+    <InfoRow label="Branch Name" value="Vastrapur Branch" />
+    <InfoRow label="Account Number" value="XXXXXXXXXXXX3321" />
+    <InfoRow label="IFSC Code" value="SBIN0004567" />
+    <InfoRow label="Account Type" value="Savings Account" />
   </div>
 </div>
       </div>

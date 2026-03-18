@@ -128,6 +128,7 @@ const mockData = [
 ];
 
 const VendorTable = ( ) => {
+  const [vendors, setVendors] = useState(mockData);
   const [filters, setFilters] = useState({
     vendorName: "",
     vendorCode: "",
@@ -139,11 +140,15 @@ const VendorTable = ( ) => {
     setFilters({ ...filters, [key]: value });
   };
 
-  const filteredData = mockData.filter((item) =>
+  const filteredData = vendors.filter((item) =>
     Object.keys(filters).every((key) =>
       item[key].toLowerCase().includes(filters[key].toLowerCase())
     )
   );
+
+  const handleDeleteVendor = (code) => {
+    setVendors(prev => prev.filter(v => v.vendorCode !== code));
+  };
 
 return (
   <div className="vendor-table-container">
@@ -155,10 +160,11 @@ return (
     <div className="vendor-table-body">
       {filteredData.map((row, index) => (
         <VendorTableRow
-  key={index}
-  data={row}
-  index={index}
-/>
+          key={row.vendorCode}
+          data={row}
+          index={index}
+          onDelete={handleDeleteVendor}
+        />
       ))}
     </div>
 

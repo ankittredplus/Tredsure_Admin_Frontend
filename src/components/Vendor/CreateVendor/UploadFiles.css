@@ -1,27 +1,94 @@
+/* ========================= */
+/* UPLOAD SECTION */
+/* ========================= */
+
 .upload-section {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
+/* BLOCK TITLE */
 .upload-block h4 {
   font-size: 14px;
   color: #22c55e;
   margin-bottom: 12px;
 }
 
+/* GRID */
 .upload-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 
+/* ========================= */
+/* UPLOAD ITEM */
+/* ========================= */
+
 .upload-item {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 16px;
+  border-radius: 14px;
+
+  background: linear-gradient(to right, #070811, #11121B);
+  border: 1px dashed rgba(255,255,255,0.15);
+
   font-size: 13px;
-  color: #e5e7eb;
+  color: #ffffff;
+
   cursor: pointer;
+  transition: all 0.25s ease;
+
+  min-width: 0; /* prevents overflow */
+}
+.required {
+  color: #ff4d4f; /* red */
+}
+/* ICON */
+.upload-item img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* TEXT */
+.upload-item span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* HOVER */
+.upload-item:hover {
+  border-color: #16F28A;
+  color: #16F28A;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .upload-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-item {
+    padding: 12px;
+    font-size: 12px;
+  }
 }

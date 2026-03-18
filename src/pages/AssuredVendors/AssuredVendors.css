@@ -175,6 +175,7 @@
   font-size: 16px;
   opacity: 0.75;
   transition: all 0.2s ease;
+  color:#ffffff;
 }
 
 .vendor-actions svg:hover {
@@ -196,6 +197,7 @@
 .vendor-pagination .pages span {
   margin: 0 6px;
   cursor: pointer;
+  color: #ffffff;
 }
 
 .vendor-pagination .pages .active {
@@ -203,7 +205,7 @@
   font-weight: 600;
 }
 .muted {
-  color: #9ca3af;
+  color: #ffffff;
   font-size: 13px;
 }
 
@@ -221,10 +223,12 @@
   cursor: pointer;
   transition: all 0.2s ease;
   background: rgba(255, 255, 255, 0.06);
+  color:#ffffff;
 }
 
 .action-btn svg {
   font-size: 15px;
+  color:#ffffff;
 }
 
 /* Hover effects */
@@ -257,6 +261,7 @@
   cursor: pointer;
   background: rgba(255, 255, 255, 0.05);
   transition: all 0.2s ease;
+  color: #ffffff;
 }
 
 .page:hover,

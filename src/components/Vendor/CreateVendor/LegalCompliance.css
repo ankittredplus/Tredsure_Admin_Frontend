@@ -1,2 +1,68 @@
 /* Uses shared vendor card styles */
 /* No custom overrides needed now */
+.vendor-form-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.vendor-form-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.input-with-icon {
+  position: relative;   /* 🔥 needed for absolute icon */
+}
+.input-with-icon img {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.vendor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #22c55e;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 10px 12px 10px 44px; 
+  color: #e5e7eb;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .vendor-form-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .vendor-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.input {
+    background: rgba(0, 0, 0, 0.35);
+}

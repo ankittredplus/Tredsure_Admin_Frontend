@@ -7,12 +7,14 @@ import { Outlet, useLocation } from "react-router-dom";
 const MainLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
-  const vendorDetailPage = /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+/;
+  const vendorDetailPage =
+  /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\w+(\/.*)?$/;
   const hideSidebar =
   location.pathname.includes("/investor/details") ||
   location.pathname.includes("/investor/submission") ||
   location.pathname.includes("/investor/referral-listing")||
   location.pathname.includes("/vendors/create")||
+  location.pathname.includes("/vendors/edit") ||   
   location.pathname.includes("/financials")||
   vendorDetailPage.test(location.pathname);
   const isProfile = location.pathname === "/profile";

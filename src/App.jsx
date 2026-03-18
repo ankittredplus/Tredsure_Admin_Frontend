@@ -55,6 +55,7 @@ function App() {
     <Route path="/vendor/:vendorType/:id/deals" element={<VendorDeals />} />
     <Route path="/vendor/:vendorType/:id/financials/:year" element={<VendorFinancials />} />
     <Route path="/vendors/create" element={<CreateVendor />} />
+    <Route path="/vendors/edit/:id" element={<CreateVendor />} />
     <Route path="/broadcast-center" element={<BroadcastCenter />} />
     <Route path="/notification" element={<NotificationPage />} />
     <Route path="/investor/standard" element={<StandardInvestor />} />

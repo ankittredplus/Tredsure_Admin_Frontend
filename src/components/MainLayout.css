@@ -1,7 +1,16 @@
-html, body {
+/* html, body {
   overflow-x: hidden;
+} */
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
 }
 
+html,body{
+  overflow-x:hidden;
+  width:100%;
+}
 .breadcrumb-pill{
 flex-wrap:nowrap;
 }

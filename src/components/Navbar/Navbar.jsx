@@ -9,6 +9,7 @@ import Ankit from "../../assets/images/ankit.png";
 import Add from "../../assets/images/adddata.png";
 import Left from "../../assets/images/arrowleft.png";
 import VendorIcon from "../../assets/images/VendorIcon.png";
+import EditIcon from "../../assets/images/edit.png";
 import InvestorIcon from "../../assets/images/investorIcon.png";
 import DealIcon from "../../assets/images/dealicon.png";
 import { FiChevronLeft } from "react-icons/fi";
@@ -22,10 +23,13 @@ const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const currentPath = location.pathname;
+const isVendorDetailsPage =
+  location.pathname.match(
+    /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/
+  );
     const isBroadcastOrNotification =
       location.pathname === "/broadcast-center" ||
       location.pathname === "/notification";
-
     const formatTitle = (path) => {
         const segments = path.split("/").filter(Boolean);
         if (segments.length === 0) return "Dashboard";
@@ -66,7 +70,7 @@ const Navbar = ({ setSidebarOpen }) => {
     const handleBackClick = () => navigate(getBackPath(location.pathname));
     const isProfile = location.pathname === "/profile";
     const [searchQuery, setSearchQuery] = useState("");
-
+console.log("PATH:", location.pathname);
     return (
         <nav
           className={`navbar 
@@ -109,7 +113,7 @@ const Navbar = ({ setSidebarOpen }) => {
                   </div>
                 )}
 
-                {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+\/deals$/) && (
+                {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/) && (
                   <div className="nav-deal-title">
                     <button
                       className="nav-back-square"
@@ -133,13 +137,13 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                         </div>
                         <span className="crumb-arrow">›</span>
                         <div className="crumb active">
-                            <img src={VendorIcon} className="crumb-icon" />
+                            <img src={EditIcon} className="crumb-icon" />
                             Create Vendor
                         </div>
                     </div>
                 )}
 
-                {/* {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+$/) && (
+                {/* {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/) && (
                     <div className="breadcrumb-pill">
                         <div className="crumb clickable" onClick={() => navigate("/vendor/assured-vendors")}>
                             <img src={VendorIcon} className="crumb-icon" />
@@ -153,8 +157,17 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                     </div>
                 )} */}
 
-                {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+$/) && (() => {
-  const vendorType = location.pathname.split("/")[2];
+{(
+  location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/) ||
+  location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
+) && (() => {
+
+  const vendorType = location.pathname.includes("/vendors/edit/")
+    ? "assured-vendors"
+    : location.pathname.split("/")[2];
+
+  const isEdit = location.pathname.includes("/vendors/edit/");
+
   const vendorLabel =
     vendorType === "assured-vendors"
       ? "Assured Vendors"
@@ -166,23 +179,27 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
   return (
     <div className="breadcrumb-pill">
+
       <div
         className="crumb clickable"
         onClick={() => navigate(vendorPath)}
       >
         <img src={VendorIcon} className="crumb-icon" />
         {vendorLabel}
-      </div>             
-      <span className="crumb-arrow">›</span>               
-      <div className="crumb active">
-        <img src={VendorIcon} className="crumb-icon" />
-        Vendor Details
       </div>
+
+      <span className="crumb-arrow">›</span>
+
+      <div className="crumb active">
+        <img src={EditIcon} className="crumb-icon" />
+        {isEdit ? "Edit Vendor" : "Vendor Details"}
+      </div>
+
     </div>
   );
 })()}
 
-                {location.pathname.match(/\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+\/financials\/\d{4}-\d{2}/) && (() => {
+                {location.pathname.match(/\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/financials\/\d{4}-\d{2}/) && (() => {
   const segments = location.pathname.split("/");
   const vendorType = segments[2];
   const id = segments[3];
@@ -296,7 +313,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   </div>
                 )}
 
-              {/* {location.pathname.match(/^\/vendor\/(assured-vendors|      unassured-vendors|blacklisted-vendors)\/\d+$/) && (() => {
+              {/* {location.pathname.match(/^\/vendor\/(assured-vendors|      unassured-vendors|blacklisted-vendors)\/[^/]+$/) && (() => {
                   const vendorType = location.pathname.split("/")[2];
                   const vendorLabel =
                     vendorType === "assured-vendors"
@@ -327,8 +344,10 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                 {location.pathname === "/investor/standard" ? (
                     <h2 className="nav-title">Standard Investor</h2>
                 ) : (
-                    !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+$/)
-                    && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\d+\/deals$/)
+                    !isVendorDetailsPage &&
+                    !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
+                    && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
+                    && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
                     && !location.pathname.includes("/financials")
                     && location.pathname !== "/vendors/create"
                     && location.pathname !== "/notification"
@@ -494,8 +513,9 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
             </div>
             
-            {location.pathname === "/notification" && (
-              <div className="navbar-search">
+        {location.pathname === "/notification" && (
+  <div className="navbar-search-wrapper">
+    <div className="navbar-search">
                 <img src={Search01BarIcon} className="search-icon" />
 
                 <input
@@ -506,6 +526,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   className="navbar-search-input"
                 />
               </div>
+               </div>
             )}
 
             {/* ===== ICON ROW ===== */}

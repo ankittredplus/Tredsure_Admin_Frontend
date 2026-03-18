@@ -198,15 +198,11 @@ display:block;
 .sidebar::-webkit-scrollbar-thumb:hover {
     background: #333;
 }
+
 .sidebar-profile {
-  height: calc(100vh - 88px);
-  margin-top: 88px;
-}
-@media (max-width: 768px) {
-  .sidebar-profile {
-    height: calc(100vh - 80px);
-    margin-top: 80px;
-  }
+  position: sticky;
+  top: 115px;
+  height: calc(100vh - 115px);
 }
 /* Overlay for mobile */
 .sidebar-overlay {

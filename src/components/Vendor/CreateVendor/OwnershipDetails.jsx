@@ -1,6 +1,14 @@
 import React, { useState, useRef } from "react";
 import "./OwnershipDetails.css";
-
+import OwnershipPhotoIcon from "../../../assets/images/upload.png";
+import PersonIcon from "../../../assets/images/person.png";
+import DesignationIcon from "../../../assets/images/designation.png";
+import PhoneIcon from "../../../assets/images/phone.png";
+import AlternatePhoneIcon from "../../../assets/images/phone.png";
+import ResidentialIcon from "../../../assets/images/residential.png"; 
+import UploadIcon from "../../../assets/images/upload.png";
+import EmailIcon from "../../../assets/images/email.png";
+import AddressIcon from "../../../assets/images/address.png";
 const RESIDENTIAL_PROOFS = [
   "Voter Id card",
   "Aadhaar Card",
@@ -8,9 +16,9 @@ const RESIDENTIAL_PROOFS = [
   "Passport",
 ];
 
-const OwnershipDetails = () => {
+const OwnershipDetails = ({ formData, setFormData }) => {
+
   const [proofOpen, setProofOpen] = useState(false);
-  const [selectedProof, setSelectedProof] = useState("");
   const dropdownRef = useRef(null);
 
   return (
@@ -19,123 +27,229 @@ const OwnershipDetails = () => {
 
       <div className="vendor-form-grid ownership-grid">
 
-        {/* Ownership Photo */}
-        <div className="form-group">
-          <label>
-            Ownership Photo <span className="required">*</span>
-          </label>
-          <div className="upload-box">
-            Drop photo here (JPG, PNG, PDF)
-          </div>
+{/* Ownership Photo */}
+<div className="form-group">
+  <span className="field-label">
+    Ownership Photo <span className="required">*</span>
+  </span>
+
+  <label className="upload-label">
+    <img src={OwnershipPhotoIcon} alt="icon" />
+    <span>Drop photo here</span>
+
+    <input
+      type="file"
+      hidden
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownershipPhoto: e.target.files[0]
+        })
+      }
+    />
+  </label>
+</div>
+
+{/* Authorized Person Name */}
+<div className="form-group">
+  <label>
+    Authorized Person Name <span className="required">*</span>
+  </label>
+
+  <div className="input-with-icon">
+    <img src={PersonIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter authorized person name here"
+      value={formData.ownerName || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerName: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
+
+{/* Designation */}
+<div className="form-group">
+  <label>
+    Designation <span className="required">*</span>
+  </label>
+
+  <div className="input-with-icon">
+    <img src={DesignationIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter designation here"
+      value={formData.ownerDesignation || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerDesignation: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
+
+{/* Contact */}
+<div className="form-group">
+  <label>
+    Contact No. <span className="required">*</span>
+  </label>
+
+  <div className="input-with-icon">
+    <img src={PhoneIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter contact number here"
+      value={formData.ownerContact || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerContact: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
+
+{/* Alternate */}
+<div className="form-group">
+  <label>Alternate No.</label>
+
+  <div className="input-with-icon">
+    <img src={AlternatePhoneIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter alternate number here"
+      value={formData.ownerAlternateContact || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerAlternateContact: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
+
+{/* Residential Proof */}
+<div className="form-group" ref={dropdownRef}>
+  <label>
+    Residential Proof <span className="required">*</span>
+  </label>
+
+  <div className="input-with-icon">
+    <img src={ResidentialIcon} alt="icon" />
+
+    <div
+      className="custom-select"
+      onClick={() => setProofOpen(!proofOpen)}
+    >
+      <span className={formData.ownerResidentialProof ? "selected" : "placeholder"}>
+        {formData.ownerResidentialProof || "Select residential proof"}
+      </span>
+
+      <i className={`chevron ${proofOpen ? "open" : ""}`} />
+    </div>
+  </div>
+
+  {proofOpen && (
+    <div className="custom-select-menu">
+      {RESIDENTIAL_PROOFS.map((item) => (
+        <div
+          key={item}
+          className="custom-option"
+          onClick={() => {
+            setFormData({
+              ...formData,
+              ownerResidentialProof: item
+            });
+            setProofOpen(false);
+          }}
+        >
+          {item}
         </div>
+      ))}
+    </div>
+  )}
+</div>
 
-        {/* Authorized Person Name */}
-        <div className="form-group">
-          <label>
-            Authorized Person Name <span className="required">*</span>
-          </label>
-          <input
-            type="text"
-            placeholder="Enter authorized person name here"
-          />
-        </div>
+{/* Upload ID Proof */}
+<div className="form-group">
+  <span className="field-label">
+    Upload ID Proof <span className="required">*</span>
+  </span>
 
-        {/* Designation */}
-        <div className="form-group">
-          <label>
-            Designation <span className="required">*</span>
-          </label>
-          <input
-            type="text"
-            placeholder="Enter designation here"
-          />
-        </div>
+  <label className="upload-label">
+    <img src={UploadIcon} alt="icon" />
+    <span>Drop document here</span>
 
-        {/* Contact */}
-        <div className="form-group">
-          <label>
-            Contact No. <span className="required">*</span>
-          </label>
-          <input
-            type="text"
-            placeholder="Enter contact number here"
-          />
-        </div>
+    <input
+      type="file"
+      hidden
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerIdProof: e.target.files[0]
+        })
+      }
+    />
+  </label>
+</div>
 
-        {/* Alternate */}
-        <div className="form-group">
-          <label>Alternate No.</label>
-          <input
-            type="text"
-            placeholder="Enter alternate number here"
-          />
-        </div>
+{/* Email */}
+<div className="form-group">
+  <label>
+    Email Address <span className="required">*</span>
+  </label>
 
-        {/* Residential Proof */}
-        <div className="form-group" ref={dropdownRef}>
-          <label>
-            Residential Proof <span className="required">*</span>
-          </label>
+  <div className="input-with-icon">
+    <img src={EmailIcon} alt="icon" />
 
-          <div
-            className="custom-select"
-            onClick={() => setProofOpen(!proofOpen)}
-          >
-            <span className={selectedProof ? "selected" : "placeholder"}>
-  {selectedProof || "Select residential proof"}
-</span>
-            <i className={`chevron ${proofOpen ? "open" : ""}`} />
-          </div>
+    <input
+      type="email"
+      placeholder="Enter email address here"
+      value={formData.ownerEmail || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerEmail: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
 
-          {proofOpen && (
-            <div className="custom-select-menu">
-              {RESIDENTIAL_PROOFS.map((item) => (
-                <div
-                  key={item}
-                  className="custom-option"
-                  onClick={() => {
-                    setSelectedProof(item);
-                    setProofOpen(false);
-                  }}
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+{/* Address */}
+<div className="form-group full">
+  <label>
+    Residential Address <span className="required">*</span>
+  </label>
 
-        {/* Upload ID Proof */}
-        <div className="form-group">
-          <label>
-            Upload ID Proof <span className="required">*</span>
-          </label>
-          <div className="upload-box">
-            Drop document here (JPG, PNG, PDF)
-          </div>
-        </div>
+  <div className="input-with-icon textarea">
+    <img src={AddressIcon} alt="icon" />
 
-        {/* Email */}
-        <div className="form-group">
-          <label>
-            Email Address <span className="required">*</span>
-          </label>
-          <input
-            type="email"
-            placeholder="Enter email address here"
-          />
-        </div>
-
-        {/* Address */}
-        <div className="form-group full">
-          <label>
-            Residential Address <span className="required">*</span>
-          </label>
-          <textarea
-            rows="3"
-            placeholder="Enter residential address here"
-          />
-        </div>
+    <textarea
+      rows="3"
+      placeholder="Enter residential address here"
+      value={formData.ownerAddress || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          ownerAddress: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
 
       </div>
     </div>

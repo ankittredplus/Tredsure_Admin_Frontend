@@ -19,7 +19,9 @@
   padding: 24px;
   color: #fff;
 }
-
+.vendor-form-grid > * {
+  min-width: 0;
+}
 .approval-table {
   margin-top: 16px;
 }

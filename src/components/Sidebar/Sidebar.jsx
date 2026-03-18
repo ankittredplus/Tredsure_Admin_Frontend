@@ -15,13 +15,17 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     const [openMenu, setOpenMenu] = useState(null);
     const navigate = useNavigate();
     const location = useLocation();
+    useEffect(() => {
+      if (location.pathname.startsWith("/vendor")) {
+        setOpenMenu("Vendor");
+      }
+    }, [location.pathname]);
     const [open, setOpen] = useState(false);
     const menuRef = useRef(null);
     const isProfile = location.pathname === "/profile";
     const handleToggle = (label) => {
         setOpenMenu(openMenu === label ? null : label);
     };
-
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (menuRef.current && !menuRef.current.contains(e.target)) {

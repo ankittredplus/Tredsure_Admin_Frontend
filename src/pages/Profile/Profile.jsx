@@ -15,6 +15,7 @@ const Profile = () => {
     const [postal, setPostal] = useState("");
     const [errors, setErrors] = useState({});
     const [activeTab, setActiveTab] = useState("personal");
+    const [emailVerified, setEmailVerified] = useState(false);
     const handleSubmit = () => {
       let newErrors = {};
     
@@ -117,14 +118,20 @@ const Profile = () => {
       {/* Mail */}
       <div className="form-group full">
         <label>Mail Id</label>
-        <div className="input-with-badge">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <span className="verified-badge">✔ Verified</span>
-        </div>
+<div className="input-with-badge">
+  <input
+    type="email"
+    value={email}
+    onChange={(e) => {
+      setEmail(e.target.value);
+      setEmailVerified(false);
+    }}
+  />
+
+  {emailVerified && (
+    <span className="verified-badge">✔ Verified</span>
+  )}
+</div>
         {errors.email && <span className="error">{errors.email}</span>}
       </div>
 

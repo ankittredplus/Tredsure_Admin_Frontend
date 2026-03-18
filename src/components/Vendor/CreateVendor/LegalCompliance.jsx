@@ -1,129 +1,149 @@
-import React, { useState, useRef, useEffect } from "react";
-import "./OwnershipDetails.css";
+import React from "react";
+import "./LegalCompliance.css";
+import PanIcon from "../../../assets/images/pan.png";
+import GstIcon from "../../../assets/images/gst.png";
+import CinIcon from "../../../assets/images/upload.png";
+import UdyamIcon from "../../../assets/images/upload.png";
+import DinIcon from "../../../assets/images/upload.png";
+import TinIcon from "../../../assets/images/upload.png";
 
-const RESIDENTIAL_PROOFS = [
-  "Voter Id card",
-  "Aadhaar Card",
-  "Pan Card",
-  "Passport",
-];
-
-const OwnershipDetails = () => {
-  const [proof, setProof] = useState("Voter Id card");
-  const [open, setOpen] = useState(false);
-  const dropdownRef = useRef(null);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handler = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
+const LegalCompliance = ({ formData, setFormData }) => {
 
   return (
     <div className="vendor-form-card">
-      <h3 className="vendor-form-title">Ownership Details</h3>
+      <h3 className="vendor-form-title">Legal Compliance</h3>
 
       <div className="vendor-form-grid">
-        {/* Ownership Photo */}
-        <div className="form-group">
-          <label>
-            Ownership Photo <span className="required">*</span>
-          </label>
-          <div className="upload-box">Drop Photo Here (JPG, PNG, PDF)</div>
-        </div>
 
-        <div className="form-group">
-          <label>
-            Authorized Person Name <span className="required">*</span>
-          </label>
-          <input type="text" defaultValue="William John Sharp" />
-        </div>
+{/* PAN Number */}
+<div className="form-group">
+  <label>PAN Number <span className="required">*</span></label>
 
-        <div className="form-group">
-          <label>
-            Designation <span className="required">*</span>
-          </label>
-          <input type="text" defaultValue="ReactJS" />
-        </div>
+  <div className="input-with-icon">
+    <img src={PanIcon} alt="icon" />
 
-        <div className="form-group">
-          <label>
-            Contact No. <span className="required">*</span>
-          </label>
-          <input type="text" defaultValue="+91 0123456789" />
-        </div>
+    <input
+      type="text"
+      placeholder="Enter PAN Number Here"
+      value={formData.panNumber || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          panNumber: e.target.value.toUpperCase().slice(0, 10)   // optional: auto uppercase
+        })
+      }
+    />
+  </div>
+</div>
 
-        <div className="form-group">
-          <label>Alternate No.</label>
-          <input type="text" defaultValue="+91 0123456789" />
-        </div>
+{/* GST Number */}
+<div className="form-group">
+  <label>GST Number <span className="required">*</span></label>
 
-        {/* Residential Proof Dropdown */}
-        <div className="form-group" ref={dropdownRef}>
-          <label>
-            Residential Proof <span className="required">*</span>
-          </label>
+  <div className="input-with-icon">
+    <img src={GstIcon} alt="icon" />
 
-          <div
-            className="custom-select"
-            onClick={() => setOpen(!open)}
-          >
-            <span>{proof}</span>
-            <span className={`arrow ${open ? "open" : ""}`}>⌄</span>
-          </div>
+    <input
+      type="text"
+      placeholder="Enter GST Number Here"
+      value={formData.gstNumber || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          gstNumber: e.target.value.toUpperCase().slice(0, 15)
+        })
+      }
+    />
+  </div>
+</div>
 
-          {open && (
-            <div className="custom-dropdown">
-              {RESIDENTIAL_PROOFS.map((item) => (
-                <div
-                  key={item}
-                  className={`dropdown-item ${
-                    proof === item ? "active" : ""
-                  }`}
-                  onClick={() => {
-                    setProof(item);
-                    setOpen(false);
-                  }}
-                >
-                  {item}
-                  {proof === item && <span className="dot" />}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+{/* CIN Number */}
+<div className="form-group">
+  <label>CIN Number <span className="required">*</span></label>
 
-        <div className="form-group">
-          <label>
-            Upload Id Proof <span className="required">*</span>
-          </label>
-          <div className="upload-box">Drop Your Document</div>
-        </div>
+  <div className="input-with-icon">
+    <img src={CinIcon} alt="icon" />
 
-        <div className="form-group">
-          <label>
-            Email Address <span className="required">*</span>
-          </label>
-          <input type="email" defaultValue="williamsharp4157@gmail.com" />
-        </div>
+    <input
+      type="text"
+      placeholder="Enter CIN Number Here"
+      value={formData.cinNumber || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          cinNumber: e.target.value.toUpperCase().slice(0, 15)
+        })
+      }
+    />
+  </div>
+</div>
 
-        <div className="form-group full">
-          <label>
-            Residential Address <span className="required">*</span>
-          </label>
-          <textarea
-            rows="3"
-            defaultValue="914, 9th Floor, Maple Trade Center, Sal Hospital Road, Nr Surdhara Circle, Thaltej, Ahmedabad-380052, Gujarat"
-          />
-        </div>
+{/* Udyam Registration Number */}
+<div className="form-group">
+  <label>Udyam Registration Number <span className="required">*</span></label>
+
+  <div className="input-with-icon">
+    <img src={UdyamIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter Udyam Registration Number Here"
+      value={formData.udyamNumber || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          udyamNumber: e.target.value.toUpperCase()
+        })
+      }
+    />
+  </div>
+</div>
+
+{/* DIN Number */}
+<div className="form-group">
+  <label>DIN Number <span className="required">*</span></label>
+
+  <div className="input-with-icon">
+    <img src={DinIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter DIN Number Here"
+      value={formData.dinNumber || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          dinNumber: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
+
+{/* TIN Number */}
+<div className="form-group">
+  <label>TIN Number <span className="required">*</span></label>
+
+  <div className="input-with-icon">
+    <img src={TinIcon} alt="icon" />
+
+    <input
+      type="text"
+      placeholder="Enter TIN Number Here"
+      value={formData.tinNumber || ""}
+      onChange={(e) =>
+        setFormData({
+          ...formData,
+          tinNumber: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
+
       </div>
     </div>
   );
 };
 
-export default OwnershipDetails;
+export default LegalCompliance;

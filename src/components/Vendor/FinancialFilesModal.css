@@ -1,97 +1,165 @@
-/* Overlay */
+/* ========================= */
+/* OVERLAY */
+/* ========================= */
 .modal-overlay {
   position: fixed;
   inset: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+
+  padding: 16px;
+  background: transparent;
+
+  z-index: 9999;
+
+  /* 👇 ensures overlay receives click */
+  cursor: pointer;
 }
-/* Card */
+
+
+/* ========================= */
+/* MODAL CARD */
+/* ========================= */
 .modal-card {
-  width: 520px;
-  max-height: 80vh;
-  overflow-y: auto;
-  padding: 28px;
-  border-radius: 24px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(20px);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
-}
-/* Hide scrollbar but keep scroll working */
 
-/* Chrome, Edge, Safari */
-.modal-card::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
+  /* 👇 prevents overlay click from triggering inside */
+  cursor: default;
 }
 
-/* Firefox */
-.modal-card {
-  scrollbar-width: none;
-}
 
-/* IE */
-.modal-card {
-  -ms-overflow-style: none;
-}
-/* Header */
+/* ========================= */
+/* HEADER */
+/* ========================= */
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  position: sticky;
+  top: 0;
+
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  z-index: 2;
 }
 
 .modal-header h3 {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: clamp(16px, 2vw, 20px);
+  margin: 0;
+  color: #fff;
 }
 
 .close-icon {
   font-size: 20px;
   cursor: pointer;
   opacity: 0.7;
+  color: #fff;
 }
 
 .close-icon:hover {
   opacity: 1;
 }
 
-/* File Rows */
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+.modal-body {
+  overflow-y: auto;
+  padding: 16px 20px;
+  flex: 1;
+}
+
+/* Scrollbar */
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.modal-body {
+  scrollbar-width: thin;
+}
+
+
+/* ========================= */
+/* FILE ROW */
+/* ========================= */
 .file-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 0;
+
+  gap: 12px;
+  padding: 12px 0;
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
 .file-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
 }
 
+
+/* ========================= */
+/* FILE ICON */
+/* ========================= */
 .file-icon {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+
   background: rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
+  border-radius: 10px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
 }
 
+
+/* ========================= */
+/* FILE TEXT */
+/* ========================= */
 .file-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .file-name {
   font-size: 14px;
-  margin: 0;
+  color: #fff;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .file-size {
@@ -99,34 +167,88 @@
   color: #9ca3af;
 }
 
+
+/* ========================= */
+/* DOWNLOAD BUTTON */
+/* ========================= */
 .download-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  border-radius: 10px;
   border: none;
+
   background: rgba(255, 255, 255, 0.12);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   cursor: pointer;
   transition: 0.2s;
-}
-
-.download-btn img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
 }
 
 .download-btn:hover {
   background: #22c55e;
 }
-/* Scrollbar */
-.modal-card::-webkit-scrollbar {
-  width: 6px;
+
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+@media (max-width: 480px) {
+  .modal-card {
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-body {
+    padding: 12px 16px;
+  }
+
+  .file-row {
+    align-items: flex-start;
+  }
+
+  .file-name {
+    font-size: 13px;
+  }
+
+  .file-size {
+    font-size: 11px;
+  }
+
+  .file-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .download-btn {
+    width: 34px;
+    height: 34px;
+  }
 }
 
-.modal-card::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+@media (max-width: 768px) {
+  .modal-card {
+    max-width: 95%;
+  }
+}
+
+
+/* ========================= */
+/* LARGE SCREEN */
+/* ========================= */
+@media (min-width: 1400px) {
+  .modal-card {
+    max-width: 600px;
+  }
 }

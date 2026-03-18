@@ -39,7 +39,7 @@
   padding: 10px 12px;
   border-radius: 10px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   color: #e5e7eb;
   cursor: pointer;
