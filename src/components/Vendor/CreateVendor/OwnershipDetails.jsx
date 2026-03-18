@@ -9,6 +9,7 @@ import ResidentialIcon from "../../../assets/images/residential.png";
 import UploadIcon from "../../../assets/images/upload.png";
 import EmailIcon from "../../../assets/images/email.png";
 import AddressIcon from "../../../assets/images/address.png";
+
 const RESIDENTIAL_PROOFS = [
   "Voter Id card",
   "Aadhaar Card",
@@ -16,7 +17,7 @@ const RESIDENTIAL_PROOFS = [
   "Passport",
 ];
 
-const OwnershipDetails = ({ formData, setFormData }) => {
+const OwnershipDetails = ({ formData, setFormData, errors, setErrors }) => {
 
   const [proofOpen, setProofOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -33,24 +34,35 @@ const OwnershipDetails = ({ formData, setFormData }) => {
     Ownership Photo <span className="required">*</span>
   </span>
 
-  <label className="upload-label">
+  <label className={`upload-label ${errors.ownershipPhoto ? "input-error" : ""}`}>
     <img src={OwnershipPhotoIcon} alt="icon" />
     <span>Drop photo here</span>
 
     <input
       type="file"
       hidden
-      onChange={(e) =>
+      onChange={(e) => {
+        const file = e.target.files[0];
+
         setFormData({
           ...formData,
-          ownershipPhoto: e.target.files[0]
-        })
-      }
+          ownershipPhoto: file
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          ownershipPhoto: ""
+        }));
+      }}
     />
   </label>
+
+  {errors.ownershipPhoto && (
+    <small className="error">{errors.ownershipPhoto}</small>
+  )}
 </div>
 
-{/* Authorized Person Name */}
+{/* Owner Name */}
 <div className="form-group">
   <label>
     Authorized Person Name <span className="required">*</span>
@@ -63,14 +75,22 @@ const OwnershipDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter authorized person name here"
       value={formData.ownerName || ""}
-      onChange={(e) =>
+      className={errors.ownerName ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           ownerName: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          ownerName: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.ownerName && <small className="error">{errors.ownerName}</small>}
 </div>
 
 {/* Designation */}
@@ -86,14 +106,24 @@ const OwnershipDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter designation here"
       value={formData.ownerDesignation || ""}
-      onChange={(e) =>
+      className={errors.ownerDesignation ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           ownerDesignation: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          ownerDesignation: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.ownerDesignation && (
+    <small className="error">{errors.ownerDesignation}</small>
+  )}
 </div>
 
 {/* Contact */}
@@ -109,14 +139,33 @@ const OwnershipDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter contact number here"
       value={formData.ownerContact || ""}
-      onChange={(e) =>
+      className={errors.ownerContact ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, "");
+
         setFormData({
           ...formData,
-          ownerContact: e.target.value
-        })
-      }
+          ownerContact: value
+        });
+
+        if (value.length < 10) {
+          setErrors((prev) => ({
+            ...prev,
+            ownerContact: "Enter valid 10 digit number"
+          }));
+        } else {
+          setErrors((prev) => ({
+            ...prev,
+            ownerContact: ""
+          }));
+        }
+      }}
     />
   </div>
+
+  {errors.ownerContact && (
+    <small className="error">{errors.ownerContact}</small>
+  )}
 </div>
 
 {/* Alternate */}
@@ -130,15 +179,35 @@ const OwnershipDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter alternate number here"
       value={formData.ownerAlternateContact || ""}
-      onChange={(e) =>
+      className={errors.ownerAlternateContact ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, "");
+
         setFormData({
           ...formData,
-          ownerAlternateContact: e.target.value
-        })
-      }
+          ownerAlternateContact: value
+        });
+
+        if (value && value.length < 10) {
+          setErrors((prev) => ({
+            ...prev,
+            ownerAlternateContact: "Enter valid number"
+          }));
+        } else {
+          setErrors((prev) => ({
+            ...prev,
+            ownerAlternateContact: ""
+          }));
+        }
+      }}
     />
   </div>
+
+  {errors.ownerAlternateContact && (
+    <small className="error">{errors.ownerAlternateContact}</small>
+  )}
 </div>
+
 
 {/* Residential Proof */}
 <div className="form-group" ref={dropdownRef}>
@@ -150,7 +219,7 @@ const OwnershipDetails = ({ formData, setFormData }) => {
     <img src={ResidentialIcon} alt="icon" />
 
     <div
-      className="custom-select"
+      className={`custom-select ${errors.ownerResidentialProof ? "input-error" : ""}`}
       onClick={() => setProofOpen(!proofOpen)}
     >
       <span className={formData.ownerResidentialProof ? "selected" : "placeholder"}>
@@ -172,6 +241,13 @@ const OwnershipDetails = ({ formData, setFormData }) => {
               ...formData,
               ownerResidentialProof: item
             });
+
+            // ✅ clear error
+            setErrors((prev) => ({
+              ...prev,
+              ownerResidentialProof: ""
+            }));
+
             setProofOpen(false);
           }}
         >
@@ -179,6 +255,11 @@ const OwnershipDetails = ({ formData, setFormData }) => {
         </div>
       ))}
     </div>
+  )}
+
+  {/* ✅ error below */}
+  {errors.ownerResidentialProof && (
+    <small className="error">{errors.ownerResidentialProof}</small>
   )}
 </div>
 
@@ -188,21 +269,32 @@ const OwnershipDetails = ({ formData, setFormData }) => {
     Upload ID Proof <span className="required">*</span>
   </span>
 
-  <label className="upload-label">
+  <label className={`upload-label ${errors.ownerIdProof ? "input-error" : ""}`}>
     <img src={UploadIcon} alt="icon" />
     <span>Drop document here</span>
 
     <input
       type="file"
       hidden
-      onChange={(e) =>
+      onChange={(e) => {
+        const file = e.target.files[0];
+
         setFormData({
           ...formData,
-          ownerIdProof: e.target.files[0]
-        })
-      }
+          ownerIdProof: file
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          ownerIdProof: ""
+        }));
+      }}
     />
   </label>
+
+  {errors.ownerIdProof && (
+    <small className="error">{errors.ownerIdProof}</small>
+  )}
 </div>
 
 {/* Email */}
@@ -218,14 +310,24 @@ const OwnershipDetails = ({ formData, setFormData }) => {
       type="email"
       placeholder="Enter email address here"
       value={formData.ownerEmail || ""}
-      onChange={(e) =>
+      className={errors.ownerEmail ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           ownerEmail: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          ownerEmail: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.ownerEmail && (
+    <small className="error">{errors.ownerEmail}</small>
+  )}
 </div>
 
 {/* Address */}
@@ -241,14 +343,24 @@ const OwnershipDetails = ({ formData, setFormData }) => {
       rows="3"
       placeholder="Enter residential address here"
       value={formData.ownerAddress || ""}
-      onChange={(e) =>
+      className={errors.ownerAddress ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           ownerAddress: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          ownerAddress: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.ownerAddress && (
+    <small className="error">{errors.ownerAddress}</small>
+  )}
 </div>
 
       </div>

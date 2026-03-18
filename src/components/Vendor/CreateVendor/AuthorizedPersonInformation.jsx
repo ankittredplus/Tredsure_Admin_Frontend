@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState} from "react";
 import "./AuthorizedPersonInformation.css";
 import PersonIcon from "../../../assets/images/person.png";
 import DesignationIcon from "../../../assets/images/designation.png";
@@ -9,7 +9,7 @@ import UploadIcon from "../../../assets/images/upload.png";
 import EmailIcon from "../../../assets/images/email.png";
 import AddressIcon from "../../../assets/images/address.png";
 import AuthorizedPhotoIcon from "../../../assets/images/upload.png";
-const AuthorizedPersonInformation = ({ formData, setFormData }) => {
+const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors }) => {
 
   return (
     <div className="vendor-form-card">
@@ -23,7 +23,8 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
     Authorized Person Photo <span className="required">*</span>
   </span>
 
-  <label className="upload-label">
+<label className={`upload-label ${errors.authorizedPersonPhoto ? "input-error" : ""}`}> 
+  
     <img src={AuthorizedPhotoIcon} alt="icon" />
     <span>Drop photo here</span>
     <input
@@ -37,6 +38,9 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
       }
     />
   </label>
+  {errors.authorizedPersonPhoto && (
+  <small className="error">{errors.authorizedPersonPhoto}</small>
+)}
 </div>
 
 {/* Authorized Person Name */}
@@ -48,16 +52,26 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
 
     <input
       type="text"
+        className={errors.authorizedPersonName ? "input-error" : ""}
       placeholder="Enter Authorized Person Name Here"
       value={formData.authorizedPersonName || ""}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          authorizedPersonName: e.target.value
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    authorizedPersonName: e.target.value
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    authorizedPersonName: ""
+  }));
+}}
     />
+    
   </div>
+  {errors.authorizedPersonName && (
+  <small className="error">{errors.authorizedPersonName}</small>
+)}
 </div>
 
 {/* Designation */}
@@ -69,16 +83,25 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
 
     <input
       type="text"
+      className={errors.authorizedDesignation ? "input-error" : ""}
       placeholder="Enter Designation Here"
       value={formData.authorizedDesignation || ""}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          authorizedDesignation: e.target.value
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    authorizedDesignation: e.target.value
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    authorizedDesignation: ""
+  }));
+}}
     />
-  </div>
+   
+  </div> {errors.authorizedDesignation && (
+  <small className="error">{errors.authorizedDesignation}</small>
+)}
 </div>
 
 {/* Contact Number */}
@@ -89,17 +112,26 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
     <img src={PhoneIcon} alt="icon" />
 
     <input
+    className={errors.authorizedContact ? "input-error" : ""}
       type="text"
       placeholder="Enter Contact No. Here"
       value={formData.authorizedContact || ""}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          authorizedContact: e.target.value
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    authorizedContact: e.target.value
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    authorizedContact: ""
+  }));
+}}
     />
-  </div>
+    
+  </div>{errors.authorizedContact && (
+  <small className="error">{errors.authorizedContact}</small>
+)}
 </div>
 
 {/* Alternate Number */}
@@ -113,14 +145,34 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter Alternate No. Here"
       value={formData.authorizedAlternateContact || ""}
-      onChange={(e) =>
+      className={errors.authorizedAlternateContact ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, ""); // only numbers
+
         setFormData({
           ...formData,
-          authorizedAlternateContact: e.target.value
-        })
-      }
+          authorizedAlternateContact: value
+        });
+
+        // ✅ validation
+        if (value && value.length < 10) {
+          setErrors((prev) => ({
+            ...prev,
+            authorizedAlternateContact: "Enter valid 10 digit number"
+          }));
+        } else {
+          setErrors((prev) => ({
+            ...prev,
+            authorizedAlternateContact: ""
+          }));
+        }
+      }}
     />
   </div>
+
+  {errors.authorizedAlternateContact && (
+    <small className="error">{errors.authorizedAlternateContact}</small>
+  )}
 </div>
 
 {/* Residential Proof */}
@@ -131,20 +183,28 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
     <img src={IdCardIcon} alt="icon" />
 
     <select
+    className={errors.residentialProof ? "input-error" : ""}
       value={formData.residentialProof || ""}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          residentialProof: e.target.value
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    residentialProof: e.target.value
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    residentialProof: ""
+  }));
+}}
     >
       <option value="">Select proof</option>
       <option value="Voter Id card">Voter Id card</option>
       <option value="Aadhaar Card">Aadhaar Card</option>
       <option value="Passport">Passport</option>
     </select>
-  </div>
+  </div>{errors.residentialProof && (
+  <small className="error">{errors.residentialProof}</small>
+)}
 </div>
 
 {/* Upload ID Proof */}
@@ -153,7 +213,7 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
     Upload Id Proof <span className="required">*</span>
   </span>
 
-  <label className="upload-label">
+  <label className={`upload-label ${errors.authorizedIdProof ? "input-error" : ""}`}>
     <img src={UploadIcon} alt="icon" />
     <span>Drop document here</span>
     <input
@@ -167,6 +227,9 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
       }
     />
   </label>
+  {errors.authorizedIdProof && (
+  <small className="error">{errors.authorizedIdProof}</small>
+)}
 </div>
 
 {/* Email */}
@@ -177,17 +240,26 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
     <img src={EmailIcon} alt="icon" />
 
     <input
+    className={errors.authorizedEmail ? "input-error" : ""}
       type="email"
       placeholder="Enter Email Address Here"
       value={formData.authorizedEmail || ""}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          authorizedEmail: e.target.value
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    authorizedEmail: e.target.value
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    authorizedEmail: ""
+  }));
+}}
     />
-  </div>
+    
+  </div>{errors.authorizedEmail && (
+  <small className="error">{errors.authorizedEmail}</small>
+)}
 </div>
 
 {/* Residential Address */}
@@ -198,17 +270,26 @@ const AuthorizedPersonInformation = ({ formData, setFormData }) => {
     <img src={AddressIcon} alt="icon" />
 
     <textarea
+    className={errors.authorizedAddress ? "input-error" : ""}
       rows="3"
       placeholder="Enter Residential Address Here"
       value={formData.authorizedAddress || ""}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          authorizedAddress: e.target.value
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    authorizedAddress: e.target.value
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    authorizedAddress: ""
+  }));
+}}
     />
-  </div>
+    
+  </div>{errors.authorizedAddress && (
+  <small className="error">{errors.authorizedAddress}</small>
+)}
 </div>
 
       </div>

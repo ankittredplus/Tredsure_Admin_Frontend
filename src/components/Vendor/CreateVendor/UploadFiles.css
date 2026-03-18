@@ -1,7 +1,31 @@
 /* ========================= */
 /* UPLOAD SECTION */
 /* ========================= */
+/* keep upload same height */
+.upload-item {
+  height: 52px !important;
+  align-items: center !important;
+  display: flex;
+}
 
+/* prevent text shifting */
+.upload-item span,
+.upload-item {
+  line-height: 1;
+}
+
+/* fix inner spacing */
+.upload-item img {
+  margin-right: 8px;
+}
+
+/* ensure form-group does not stretch label */
+.form-group .upload-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #ffffff;
+}
 .upload-section {
   display: flex;
   flex-direction: column;

@@ -7,7 +7,7 @@ import UdyamIcon from "../../../assets/images/upload.png";
 import DinIcon from "../../../assets/images/upload.png";
 import TinIcon from "../../../assets/images/upload.png";
 
-const LegalCompliance = ({ formData, setFormData }) => {
+const LegalCompliance = ({ formData, setFormData, errors, setErrors }) => {
 
   return (
     <div className="vendor-form-card">
@@ -26,14 +26,30 @@ const LegalCompliance = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter PAN Number Here"
       value={formData.panNumber || ""}
-      onChange={(e) =>
+      className={errors.panNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.toUpperCase().slice(0, 10);
+
         setFormData({
           ...formData,
-          panNumber: e.target.value.toUpperCase().slice(0, 10)   // optional: auto uppercase
-        })
-      }
+          panNumber: value
+        });
+
+        // PAN validation
+        const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+
+        setErrors((prev) => ({
+          ...prev,
+          panNumber:
+            value.length === 10 && !panRegex.test(value)
+              ? "Enter valid PAN number"
+              : ""
+        }));
+      }}
     />
   </div>
+
+  {errors.panNumber && <small className="error">{errors.panNumber}</small>}
 </div>
 
 {/* GST Number */}
@@ -47,14 +63,29 @@ const LegalCompliance = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter GST Number Here"
       value={formData.gstNumber || ""}
-      onChange={(e) =>
+      className={errors.gstNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.toUpperCase().slice(0, 15);
+
         setFormData({
           ...formData,
-          gstNumber: e.target.value.toUpperCase().slice(0, 15)
-        })
-      }
+          gstNumber: value
+        });
+
+        const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+
+        setErrors((prev) => ({
+          ...prev,
+          gstNumber:
+            value.length === 15 && !gstRegex.test(value)
+              ? "Enter valid GST number"
+              : ""
+        }));
+      }}
     />
   </div>
+
+  {errors.gstNumber && <small className="error">{errors.gstNumber}</small>}
 </div>
 
 {/* CIN Number */}
@@ -68,14 +99,24 @@ const LegalCompliance = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter CIN Number Here"
       value={formData.cinNumber || ""}
-      onChange={(e) =>
+      className={errors.cinNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.toUpperCase().slice(0, 21);
+
         setFormData({
           ...formData,
-          cinNumber: e.target.value.toUpperCase().slice(0, 15)
-        })
-      }
+          cinNumber: value
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          cinNumber: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.cinNumber && <small className="error">{errors.cinNumber}</small>}
 </div>
 
 {/* Udyam Registration Number */}
@@ -88,15 +129,27 @@ const LegalCompliance = ({ formData, setFormData }) => {
     <input
       type="text"
       placeholder="Enter Udyam Registration Number Here"
-      value={formData.udyamNumber || ""}
-      onChange={(e) =>
+      value={formData.udyamRegistrationNumber || ""}
+      className={errors.udyamRegistrationNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.toUpperCase();
+
         setFormData({
           ...formData,
-          udyamNumber: e.target.value.toUpperCase()
-        })
-      }
+          udyamRegistrationNumber: value
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          udyamRegistrationNumber: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.udyamRegistrationNumber && (
+    <small className="error">{errors.udyamRegistrationNumber}</small>
+  )}
 </div>
 
 {/* DIN Number */}
@@ -110,14 +163,25 @@ const LegalCompliance = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter DIN Number Here"
       value={formData.dinNumber || ""}
-      onChange={(e) =>
+      className={errors.dinNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, "").slice(0, 8);
+
         setFormData({
           ...formData,
-          dinNumber: e.target.value
-        })
-      }
+          dinNumber: value
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          dinNumber:
+            value.length !== 8 ? "DIN must be 8 digits" : ""
+        }));
+      }}
     />
   </div>
+
+  {errors.dinNumber && <small className="error">{errors.dinNumber}</small>}
 </div>
 
 {/* TIN Number */}
@@ -131,14 +195,24 @@ const LegalCompliance = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter TIN Number Here"
       value={formData.tinNumber || ""}
-      onChange={(e) =>
+      className={errors.tinNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value;
+
         setFormData({
           ...formData,
-          tinNumber: e.target.value
-        })
-      }
+          tinNumber: value
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          tinNumber: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.tinNumber && <small className="error">{errors.tinNumber}</small>}
 </div>
 
       </div>

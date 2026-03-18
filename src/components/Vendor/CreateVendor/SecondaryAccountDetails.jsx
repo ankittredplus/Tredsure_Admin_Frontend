@@ -5,7 +5,7 @@ import AccountNumberIcon from "../../../assets/images/state.png";
 import IfscIcon from "../../../assets/images/state.png";
 import BranchIcon from "../../../assets/images/state.png";
 
-const SecondaryAccountDetails = ({ formData, setFormData }) => {
+const SecondaryAccountDetails = ({ formData, setFormData, errors, setErrors }) => {
   return (
     <div className="vendor-form-card">
       <h3 className="vendor-form-title">Secondary Account Details</h3>
@@ -23,14 +23,24 @@ const SecondaryAccountDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter Bank Name Here"
       value={formData.secondaryBankName || ""}
-      onChange={(e) =>
+      className={errors.secondaryBankName ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           secondaryBankName: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          secondaryBankName: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.secondaryBankName && (
+    <small className="error">{errors.secondaryBankName}</small>
+  )}
 </div>
 
 {/* Account Holder Name */}
@@ -44,14 +54,24 @@ const SecondaryAccountDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter Account Holder Name Here"
       value={formData.secondaryAccountHolder || ""}
-      onChange={(e) =>
+      className={errors.secondaryAccountHolder ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           secondaryAccountHolder: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          secondaryAccountHolder: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.secondaryAccountHolder && (
+    <small className="error">{errors.secondaryAccountHolder}</small>
+  )}
 </div>
 
 {/* Account Number */}
@@ -65,14 +85,27 @@ const SecondaryAccountDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter Bank Account Number Here"
       value={formData.secondaryAccountNumber || ""}
-      onChange={(e) =>
+      className={errors.secondaryAccountNumber ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, "").slice(0, 18);
+
         setFormData({
           ...formData,
-          secondaryAccountNumber: e.target.value.replace(/\D/g, "").slice(0, 18)
-        })
-      }
+          secondaryAccountNumber: value
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          secondaryAccountNumber:
+            value.length < 9 ? "Enter valid account number" : ""
+        }));
+      }}
     />
   </div>
+
+  {errors.secondaryAccountNumber && (
+    <small className="error">{errors.secondaryAccountNumber}</small>
+  )}
 </div>
 
 {/* IFSC Code */}
@@ -86,14 +119,31 @@ const SecondaryAccountDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter IFSC Code Here"
       value={formData.secondaryIFSC || ""}
-      onChange={(e) =>
+      className={errors.secondaryIFSC ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.toUpperCase().slice(0, 11);
+
         setFormData({
           ...formData,
-          secondaryIFSC: e.target.value.toUpperCase().slice(0, 11)
-        })
-      }
+          secondaryIFSC: value
+        });
+
+        const ifscRegex = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+
+        setErrors((prev) => ({
+          ...prev,
+          secondaryIFSC:
+            value.length === 11 && !ifscRegex.test(value)
+              ? "Enter valid IFSC code"
+              : ""
+        }));
+      }}
     />
   </div>
+
+  {errors.secondaryIFSC && (
+    <small className="error">{errors.secondaryIFSC}</small>
+  )}
 </div>
 
 {/* Branch */}
@@ -107,14 +157,24 @@ const SecondaryAccountDetails = ({ formData, setFormData }) => {
       type="text"
       placeholder="Enter Branch Here"
       value={formData.secondaryBranch || ""}
-      onChange={(e) =>
+      className={errors.secondaryBranch ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           secondaryBranch: e.target.value
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          secondaryBranch: ""
+        }));
+      }}
     />
   </div>
+
+  {errors.secondaryBranch && (
+    <small className="error">{errors.secondaryBranch}</small>
+  )}
 </div>
 
       </div>

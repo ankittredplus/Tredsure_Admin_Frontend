@@ -1,7 +1,7 @@
 import React from "react";
 import "./DocumentApprovalModal.css";
 
-const DocumentApprovalModal = ({ open, onClose }) => {
+const DocumentApprovalModal = ({ open, onClose, errors, setErrors }) => {
   if (!open) return null;
 
   return (

@@ -27,40 +27,47 @@ const BUSINESS_TYPES = [
   "One Person Company (OPC)",
 ];
 
-const BusinessInformation = () => { 
-  const [errors, setErrors] = useState({});
+const BusinessInformation = ({ formData, setFormData, errors, setErrors }) => {  // const [errors, setErrors] = useState({});
   const [openIndustry, setOpenIndustry] = useState(false);
-  const [formData, setFormData] = useState({
-  businessName: "",
-  industry: "",
-  businessType: "",
-  foundedOn: "",
-  city: "",
-  state: "",
-  website: "",
-  pincode: "",
-  score: "",
-  address: "",
-});
-  const validateLogo = (file) => {
-    if (!file) return;
-    const allowedTypes = ["image/png", "image/jpeg", "application/pdf"];
-    if (!allowedTypes.includes(file.type)) {
-      setErrors((p) => ({ ...p, logo: "Only JPG, PNG or PDF allowed" }));
-      return;
-    }
-    if (file.size > 2 * 1024 * 1024) {
-      setErrors((p) => ({ ...p, logo: "Max size 2MB" }));
-      return;
-    }
-    setErrors((p) => ({ ...p, logo: "" }));
-  };
+const validateLogo = (file) => {
+  if (!file) {
+    setErrors((p) => ({
+      ...p,
+      businessLogo: "Logo is required"
+    }));
+    return;
+  }
+
+  const allowedTypes = ["image/png", "image/jpeg", "application/pdf"];
+
+  if (!allowedTypes.includes(file.type)) {
+    setErrors((p) => ({
+      ...p,
+      businessLogo: "Only JPG, PNG or PDF allowed"
+    }));
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    setErrors((p) => ({
+      ...p,
+      businessLogo: "Max size 2MB"
+    }));
+    return;
+  }
+
+  // ✅ ADD THIS (very important)
+  setErrors((p) => ({
+    ...p,
+    businessLogo: ""
+  }));
+};
 
   const validateName = (value) => {
     const regex = /^[a-zA-Z\s.&]+$/;
     setErrors((p) => ({
       ...p,
-      name: regex.test(value) ? "" : "Only letters allowed",
+      businessName: regex.test(value) ? "" : "Only letters allowed",
     }));
   };
 
@@ -75,17 +82,29 @@ const BusinessInformation = () => {
     Business Logo <span className="required">*</span>
   </span>
 
-<label className="upload-label">
-  <img src={UploadIcon} alt="upload" />
-  <span>Drop logo here</span>
-  <input
-    type="file"
-    hidden
-    onChange={(e) => validateLogo(e.target.files[0])}
-  />
-</label>
+  <label
+    className={`upload-label ${errors.businessLogo  ? "input-error" : ""}`}
+  >
+    <img src={UploadIcon} alt="upload" />
+    <span>Drop logo here</span>
 
-  {errors.logo && <small className="error">{errors.logo}</small>}
+    <input
+      type="file"
+      hidden
+      onChange={(e) => {
+        const file = e.target.files[0];
+        setFormData({
+          ...formData,
+          businessLogo: file
+        });
+        validateLogo(file);
+      }}
+    />
+  </label>
+
+  {errors.businessLogo && (
+    <small className="error">{errors.businessLogo}</small>
+  )}
 </div>
 
         {/* Business Name */}
@@ -96,6 +115,7 @@ const BusinessInformation = () => {
 <div className="input-with-icon">
   <img src={BusinessNameIcon} alt="icon" />
   <input
+  className={errors.businessName ? "input-error" : ""}
     type="text"
     placeholder="Enter business name here"
     value={formData.businessName}
@@ -108,7 +128,9 @@ const BusinessInformation = () => {
     }}
   />
 </div>
-          {errors.name && <small className="error">{errors.name}</small>}
+{errors.businessName && (
+  <small className="error">{errors.businessName}</small>
+)}
         </div>
 
 
@@ -121,10 +143,21 @@ const BusinessInformation = () => {
   <div className="custom-select">
     <div className="input-with-icon">
       <img src={IndustryTypeIcon} alt="icon" />
-
       <div
-        className="select-box"
-        onClick={() => setOpenIndustry(!openIndustry)}
+       className={`select-box ${errors.industry ? "input-error" : ""}`}
+        onClick={() => {
+  setFormData({
+    ...formData,
+    industry: opt,
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    industry: ""
+  }));
+
+  setOpenIndustry(false);
+}}
       >
         {formData.industry || "Select industry type"}
         <span className="arrow">⌄</span>
@@ -154,6 +187,9 @@ const BusinessInformation = () => {
       </div>
     )}
   </div>
+  {errors.industry && (
+  <small className="error">{errors.industry}</small>
+)}
 </div>
 
         {/* Business Type */}
@@ -166,13 +202,19 @@ const BusinessInformation = () => {
     <img src={BusinessTypeIcon} alt="icon" />
 
     <select
+      className={errors.businessType ? "input-error" : ""}
       value={formData.businessType}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          businessType: e.target.value,
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    businessType: e.target.value,
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    businessType: ""
+  }));
+}}
     >
       <option value="" disabled>
         Select business type
@@ -184,6 +226,9 @@ const BusinessInformation = () => {
       ))}
     </select>
   </div>
+  {errors.businessType && (
+  <small className="error">{errors.businessType}</small>
+)}
 </div>
 
         {/* Founded On */}
@@ -195,17 +240,37 @@ const BusinessInformation = () => {
   <div className="input-with-icon">
     <img src={CalendarIcon} alt="icon" />
 
-    <input
-      type="date"
-      value={formData.foundedOn}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          foundedOn: e.target.value,
-        })
-      }
-    />
+<input
+  type="date"
+  className={errors.foundedOn ? "input-error" : ""}
+  value={formData.foundedOn || ""}
+
+  onChange={(e) => {
+    setFormData({
+      ...formData,
+      foundedOn: e.target.value,
+    });
+
+    setErrors((prev) => ({
+      ...prev,
+      foundedOn: "",
+    }));
+  }}
+
+  onBlur={(e) => {
+    if (!e.target.value) {
+      setErrors((prev) => ({
+        ...prev,
+        foundedOn: "This field is Required",
+      }));
+    }
+  }}
+/>
   </div>
+
+  {errors.foundedOn && (
+    <small className="error">{errors.foundedOn}</small>
+  )}
 </div>
 
         {/* City */}
@@ -217,18 +282,24 @@ const BusinessInformation = () => {
   <div className="input-with-icon">
     <img src={CityIcon} alt="icon" />
 
-    <input
-      type="text"
-      placeholder="Enter city name"
-      value={formData.city}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          city: e.target.value,
-        })
-      }
-    />
-  </div>
+   <input
+  className={errors.city ? "input-error" : ""}
+  type="text"
+  placeholder="Enter city name"
+  value={formData.city}
+  onChange={(e) => {
+    setFormData({
+      ...formData,
+      city: e.target.value,
+    });
+
+    setErrors((prev) => ({
+      ...prev,
+      city: "",
+    }));
+  }}
+/>
+  </div>{errors.city && <small className="error">{errors.city}</small>}
 </div>
 
         {/* State */}
@@ -243,15 +314,25 @@ const BusinessInformation = () => {
     <input
       type="text"
       placeholder="Enter state name"
-      value={formData.state}
-      onChange={(e) =>
+      value={formData.state || ""}
+      className={errors.state ? "input-error" : ""}
+      onChange={(e) => {
         setFormData({
           ...formData,
           state: e.target.value,
-        })
-      }
+        });
+
+        setErrors((prev) => ({
+          ...prev,
+          state: "",
+        }));
+      }}
     />
   </div>
+
+  {errors.state && (
+    <small className="error">{errors.state}</small>
+  )}
 </div>
 
         {/* Website */}
@@ -266,15 +347,32 @@ const BusinessInformation = () => {
     <input
       type="url"
       placeholder="Enter official website URL"
-      value={formData.website}
-      onChange={(e) =>
+      value={formData.website || ""}
+      className={errors.website ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value;
+
         setFormData({
           ...formData,
-          website: e.target.value,
-        })
-      }
+          website: value,
+        });
+
+        // ✅ simple URL validation (optional but recommended)
+        const isValid =
+          value === "" ||
+          /^(https?:\/\/)?([\w.-]+)\.([a-z]{2,})(\/.*)?$/i.test(value);
+
+        setErrors((prev) => ({
+          ...prev,
+          website: isValid ? "" : "Enter valid website URL",
+        }));
+      }}
     />
   </div>
+
+  {errors.website && (
+    <small className="error">{errors.website}</small>
+  )}
 </div>
 
         {/* Pincode */}
@@ -290,16 +388,35 @@ const BusinessInformation = () => {
       type="text"
       maxLength={6}
       placeholder="Enter pincode"
-      value={formData.pincode}
-onChange={(e) => {
-  const value = e.target.value.replace(/\D/g, "");
-  setFormData({
-    ...formData,
-    pincode: value,
-  });
-}}
+      value={formData.pincode || ""}
+      className={errors.pincode ? "input-error" : ""}
+      onChange={(e) => {
+        const value = e.target.value.replace(/\D/g, ""); // only numbers
+
+        setFormData({
+          ...formData,
+          pincode: value,
+        });
+
+        // ✅ validation
+        if (value.length < 6) {
+          setErrors((prev) => ({
+            ...prev,
+            pincode: "Enter valid 6 digit pincode",
+          }));
+        } else {
+          setErrors((prev) => ({
+            ...prev,
+            pincode: "",
+          }));
+        }
+      }}
     />
   </div>
+
+  {errors.pincode && (
+    <small className="error">{errors.pincode}</small>
+  )}
 </div>
 
         {/* Tredsure Score */}
@@ -311,24 +428,62 @@ onChange={(e) => {
   <div className="input-with-icon">
     <img src={ScoreIcon} alt="icon" />
 
-    <input
-      type="number"
-      min="0"
-      max="10"
-      placeholder="Enter score (0-10)"
-      value={formData.score}
-onChange={(e) => {
-  let value = e.target.value;
-  if (value > 10) value = 10;
-  if (value < 0) value = 0;
+<input
+  type="number"
+  min="0"
+  max="10"
+  placeholder="Enter score (0-10)"
+value={formData.score ?? ""}
+  className={errors.score ? "input-error" : ""}
 
-  setFormData({
-    ...formData,
-    score: value,
-  });
+  onChange={(e) => {
+    const value = e.target.value;
+
+    if (value === "") {
+      setFormData({ ...formData, score: "" });
+      setErrors((prev) => ({
+        ...prev,
+        score: "This field is Required",
+      }));
+      return;
+    }
+
+    const num = Number(value);
+
+    if (num < 0 || num > 10) {
+      setErrors((prev) => ({
+        ...prev,
+        score: "Score must be between 0 and 10",
+      }));
+    } else {
+      setErrors((prev) => ({
+        ...prev,
+        score: "",
+      }));
+    }
+
+    setFormData({
+      ...formData,
+      score: num,
+    });
+  }}
+
+onBlur={(e) => {
+  const value = e.target.value;
+
+  if (value === "") {
+    setErrors((prev) => ({
+      ...prev,
+      score: "This field is Required",
+    }));
+  }
 }}
-    />
+/>
   </div>
+
+  {errors.score && (
+    <small className="error">{errors.score}</small>
+  )}
 </div>
 
         {/* Address */}
@@ -337,20 +492,29 @@ onChange={(e) => {
     Registered Business Address <span className="required">*</span>
   </label>
 
-  <div className="input-with-icon textarea">.
+  <div className="input-with-icon textarea">
     <img src={AddressIcon} alt="icon" className="input-icon"/>
     <textarea
+    className={errors.address ? "input-error" : ""}
       rows="2"
       placeholder="Enter your registered business address here"
       value={formData.address}
-      onChange={(e) =>
-        setFormData({
-          ...formData,
-          address: e.target.value,
-        })
-      }
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    address: e.target.value,
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    address: "",
+  }));
+}}
     />
   </div>
+  {errors.address && (
+  <small className="error">{errors.address}</small>
+)}
 </div>
       </div>
     </div>

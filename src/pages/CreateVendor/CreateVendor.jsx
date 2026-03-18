@@ -14,19 +14,22 @@ const CreateVendor = () => {
 const isEdit = Boolean(id);
 const [formData, setFormData] = useState({
 
-  // BUSINESS INFORMATION
-  businessName: "",
-  businessType: "",
-  industry: "",
-  website: "",
-  businessEmail: "",
-  businessPhone: "",
-  address: "",
-  city: "",
-  state: "",
-  pincode: "",
+// BUSINESS INFORMATION
+businessLogo:"",
+businessName: "",
+businessType: "",
+industry: "",
+website: "",
+foundedOn:"", 
+businessEmail: "",
+businessPhone: "",
+address: "",
+city: "",
+state: "",
+pincode: "",
+score: "",
 
-  // OWNERSHIP DETAILS
+// OWNERSHIP DETAILS
 ownerName: "",
 ownerDesignation: "",
 ownerContact: "",
@@ -37,7 +40,7 @@ ownerAddress: "",
 ownershipPhoto: null,
 ownerIdProof: null,
 
-  // AUTHORIZED PERSON
+// AUTHORIZED PERSON
 authorizedPersonName: "",
 authorizedDesignation: "",
 authorizedContact: "",
@@ -56,14 +59,14 @@ tinNumber: "",
 dinNumber: "",
 udyamRegistrationNumber: "",
 
-  // PRIMARY ACCOUNT
+// PRIMARY ACCOUNT
 primaryBankName: "",
 primaryAccountHolder: "",
 primaryAccountNumber: "",
 primaryIFSC: "",
 primaryBranch: "",
 
-  // SECONDARY ACCOUNT
+// SECONDARY ACCOUNT
 secondaryBankName: "",
 secondaryAccountHolder: "",
 secondaryAccountNumber: "",
@@ -71,7 +74,6 @@ secondaryIFSC: "",
 secondaryBranch: "",
 
 // FILE UPLOADS
-
 companyPhotos: null,
 authorizedPersonPhoto: null,
 productCatalogues: null,
@@ -99,6 +101,110 @@ sanctionLetters: null,
 futureProjections: null,
 
 });
+const [errors, setErrors] = useState({});
+const requiredFields = [
+// BUSINESS INFORMATION
+"businessLogo",
+"businessName",
+"businessType",
+"industry",
+"website",
+"foundedOn",
+"businessEmail",
+"businessPhone",
+"address",
+"city",
+"state",
+"pincode",
+"score",
+
+// OWNERSHIP DETAILS
+"ownerName",
+"ownerDesignation",
+"ownerContact",
+"ownerAlternateContact",
+"ownerResidentialProof",
+"ownerEmail",
+"ownerAddress",
+"ownershipPhoto",
+"ownerIdProof",
+
+// AUTHORIZED PERSON
+"authorizedPersonName",
+"authorizedDesignation",
+"authorizedContact",
+"authorizedAlternateContact",
+"authorizedEmail",
+"authorizedAddress",
+"residentialProof",
+"authorizedPersonPhoto",
+"authorizedIdProof",
+
+// LEGAL COMPLIANCE
+"panNumber",
+"gstNumber",
+"cinNumber",
+"tinNumber",
+"dinNumber",
+"udyamRegistrationNumber",
+
+// PRIMARY ACCOUNT
+"primaryBankName",
+"primaryAccountHolder",
+"primaryAccountNumber",
+"primaryIFSC",
+"primaryBranch",
+
+// SECONDARY ACCOUNT
+"secondaryBankName",
+"secondaryAccountHolder",
+"secondaryAccountNumber",
+"secondaryIFSC",
+"secondaryBranch",
+
+// FILE UPLOADS
+"companyPhotos",
+"authorizedPersonPhoto",
+"productCatalogues",
+"certificateOfIncorporation",
+"directorPanCards",
+"shareholdingDetails",
+
+"panCard",
+"udyamCertificate",
+"cinCertificate",
+"passports",
+"dinCertificate",
+"gstCertificate",
+
+"mouCertificates",
+"cancelledCheques",
+"businessLicenses",
+"cibilScores",
+
+"plStatements",
+"balanceSheets",
+"itrDocuments",
+"bankStatements",
+"sanctionLetters",
+"futureProjections",
+];
+const validateForm = () => {
+  let newErrors = {};
+
+  requiredFields.forEach((field) => {
+    if (!formData[field]) {
+      newErrors[field] = "This field is Required";
+    }
+  });
+
+  setErrors(newErrors);
+  return Object.keys(newErrors).length === 0;
+};
+const handleCreate = () => {
+  const isValid = validateForm();
+  if (!isValid) return;
+};
 useEffect(() => {
   if (isEdit) {
     fetch(`/api/vendors/${id}`)
@@ -114,46 +220,53 @@ useEffect(() => {
 
 <BusinessInformation
   formData={formData}
-  setFormData={setFormData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
 />
 
 <OwnershipDetails
   formData={formData}
-  setFormData={setFormData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
 />
 
 <AuthorizedPersonInformation
   formData={formData}
-  setFormData={setFormData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
 />
 
 <LegalCompliance
   formData={formData}
-  setFormData={setFormData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
 />
 
 <PrimaryAccountDetails
   formData={formData}
-  setFormData={setFormData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
 />
 
 <SecondaryAccountDetails
   formData={formData}
-  setFormData={setFormData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
 />
 
         <div className="upload-full">
           <UploadFiles
             formData={formData}
-            setFormData={setFormData}
+            setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
           />
         </div>
 
-        <div className="button-row">
+<div className="button-row">
   <button className="cancel-btn">Cancel</button>
-  <button className="submit-btn">
-  {isEdit ? "Update Vendor" : "Create Vendor"}
-</button>
+  <button className="submit-btn" onClick={handleCreate}>
+    {isEdit ? "Update Vendor" : "Create Vendor"}
+  </button>
 </div>
       </div>
     </div>
