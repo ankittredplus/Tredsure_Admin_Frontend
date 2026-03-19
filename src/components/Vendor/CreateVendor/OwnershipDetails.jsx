@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import "./OwnershipDetails.css";
 import OwnershipPhotoIcon from "../../../assets/images/upload.png";
 import PersonIcon from "../../../assets/images/person.png";
@@ -6,22 +6,18 @@ import DesignationIcon from "../../../assets/images/designation.png";
 import PhoneIcon from "../../../assets/images/phone.png";
 import AlternatePhoneIcon from "../../../assets/images/phone.png";
 import ResidentialIcon from "../../../assets/images/residential.png"; 
-import UploadIcon from "../../../assets/images/upload.png";
 import EmailIcon from "../../../assets/images/email.png";
 import AddressIcon from "../../../assets/images/address.png";
-
-const RESIDENTIAL_PROOFS = [
-  "Voter Id card",
-  "Aadhaar Card",
-  "Pan Card",
-  "Passport",
-];
+import UploadIcon from "../../../assets/images/upload.png";
+import ReusableDropdown from "../../../components/common/ReusableDropdown/ReusableDropdown";
 
 const OwnershipDetails = ({ formData, setFormData, errors, setErrors }) => {
-
-  const [proofOpen, setProofOpen] = useState(false);
-  const dropdownRef = useRef(null);
-
+const [residentialProofOptions, setResidentialProofOptions] = useState([
+  { label: "Voter Id Card", value: "Voter Id Card" },
+  { label: "Aadhar Card", value: "Aadhar Card" },
+  { label: "Pan Card", value: "Pan Card" },
+  { label: "Passport", value: "Passport" },
+]);
   return (
     <div className="vendor-form-card ownership-card">
       <h3 className="vendor-form-title">Ownership Details</h3>
@@ -208,9 +204,8 @@ const OwnershipDetails = ({ formData, setFormData, errors, setErrors }) => {
   )}
 </div>
 
-
 {/* Residential Proof */}
-<div className="form-group" ref={dropdownRef}>
+<div className="form-group">
   <label>
     Residential Proof <span className="required">*</span>
   </label>
@@ -218,46 +213,42 @@ const OwnershipDetails = ({ formData, setFormData, errors, setErrors }) => {
   <div className="input-with-icon">
     <img src={ResidentialIcon} alt="icon" />
 
-    <div
-      className={`custom-select ${errors.ownerResidentialProof ? "input-error" : ""}`}
-      onClick={() => setProofOpen(!proofOpen)}
-    >
-      <span className={formData.ownerResidentialProof ? "selected" : "placeholder"}>
-        {formData.ownerResidentialProof || "Select residential proof"}
-      </span>
+    <ReusableDropdown
+      value={formData.ownerResidentialProof}
+      options={residentialProofOptions}
+      placeholder="Select residential proof"
+      onChange={(val) => {
+        setFormData({
+          ...formData,
+          ownerResidentialProof: val,
+        });
 
-      <i className={`chevron ${proofOpen ? "open" : ""}`} />
-    </div>
+        setErrors((prev) => ({
+          ...prev,
+          ownerResidentialProof: "",
+        }));
+      }}
+      className={errors.ownerResidentialProof ? "rd-error" : ""}
+      addOptionLabel="Add Proof"
+      onAddOptionClick={(newVal) => {
+        const exists = residentialProofOptions.some(
+          (opt) => opt.value.toLowerCase() === newVal.toLowerCase()
+        );
+
+        if (exists) return;
+
+        const newOption = { label: newVal, value: newVal };
+
+        setResidentialProofOptions((prev) => [...prev, newOption]);
+
+        setFormData({
+          ...formData,
+          ownerResidentialProof: newVal,
+        });
+      }}
+    />
   </div>
 
-  {proofOpen && (
-    <div className="custom-select-menu">
-      {RESIDENTIAL_PROOFS.map((item) => (
-        <div
-          key={item}
-          className="custom-option"
-          onClick={() => {
-            setFormData({
-              ...formData,
-              ownerResidentialProof: item
-            });
-
-            // ✅ clear error
-            setErrors((prev) => ({
-              ...prev,
-              ownerResidentialProof: ""
-            }));
-
-            setProofOpen(false);
-          }}
-        >
-          {item}
-        </div>
-      ))}
-    </div>
-  )}
-
-  {/* ✅ error below */}
   {errors.ownerResidentialProof && (
     <small className="error">{errors.ownerResidentialProof}</small>
   )}

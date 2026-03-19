@@ -26,7 +26,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.companyPhotos ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Company/Factory Photographs
+        {formData.companyPhotos?.name || "Drop Company/Factory Photographs here"}
         <input
           type="file"
           hidden
@@ -42,7 +42,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.authorizedPersonPhoto ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Authorized Person Photo
+  {formData.authorizedPersonPhoto?.name || " Drop Authorized Person Photo here"}
         <input
           type="file"
           hidden
@@ -58,7 +58,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.productCatalogues ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Product catalogues
+{formData.productCatalogues?.name || "Drop Product catalogues here"}
         <input
           type="file"
           hidden
@@ -74,7 +74,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.certificateOfIncorporation ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Certificate of Incorporation
+       {formData.certificateOfIncorporation?.name || "Drop Certificate of Incorporation here"}
         <input
           type="file"
           hidden
@@ -90,7 +90,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.directorPanCards ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        PAN Cards of Director
+        {formData.directorPanCards?.name || "Drop PAN Cards of Director here"}
         <input
           type="file"
           hidden
@@ -106,7 +106,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.shareholdingDetails ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Director & Shareholding Details
+        {formData.shareholdingDetails?.name || "Drop Director & Shareholding Details here"}
         <input
           type="file"
           hidden
@@ -133,7 +133,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.panCard ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Pan card
+        {formData.panCard?.name || "Drop PAN Card here"}
         <input
           type="file"
           hidden
@@ -149,7 +149,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.udyamCertificate ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Udyam Certificate
+        {formData.udyamCertificate?.name || "Drop Udyam Certificate here"}
         <input
           type="file"
           hidden
@@ -165,7 +165,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.cinCertificate ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        CIN Certificate
+        {formData.cinCertificate?.name || "Drop CIN Certificate here"}
         <input
           type="file"
           hidden
@@ -181,7 +181,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.passports ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Passports
+        {formData.passports?.name || "Drop Passports here"}
         <input
           type="file"
           hidden
@@ -197,7 +197,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.dinCertificate ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        DIN Certificate
+        {formData.dinCertificate?.name || "Drop DIN Certificate here"}
         <input
           type="file"
           hidden
@@ -213,7 +213,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.gstCertificate ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        GST Certificate
+        {formData.gstCertificate?.name || "Drop GST Certificate here"}
         <input
           type="file"
           hidden
@@ -240,7 +240,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.mouCertificates ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        MOU Certificates
+        {formData.mouCertificates?.name || "Drop MOU Certificates here"}
         <input
           type="file"
           hidden
@@ -256,7 +256,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.cancelledCheques ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Cancelled cheques
+        {formData.cancelledCheques?.name || "Drop Cancelled Cheques here"}
         <input
           type="file"
           hidden
@@ -272,7 +272,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.businessLicenses ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Business licenses
+        {formData.businessLicenses?.name || "Drop Business Licenses here"}
         <input
           type="file"
           hidden
@@ -288,7 +288,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.cibilScores ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        CIBIL Scores
+        {formData.cibilScores?.name || "Drop CIBIL Scores here"}
         <input
           type="file"
           hidden
@@ -315,7 +315,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.plStatements ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        3 Years P&L statements
+        {formData.plStatements?.name || "Drop 3 Years P&L Statements here"}
         <input
           type="file"
           hidden
@@ -331,7 +331,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.balanceSheets ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        3 Years Balance sheets
+        {formData.balanceSheets?.name || "Drop 3 Years Balance Sheets here"}
         <input
           type="file"
           hidden
@@ -347,7 +347,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.itrDocuments ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        3 Years ITR
+        {formData.itrDocuments?.name || "Drop 3 Years ITR here"}
         <input
           type="file"
           hidden
@@ -363,7 +363,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.bankStatements ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        6 Month Bank Statements
+        {formData.bankStatements?.name || "Drop 6 Month Bank Statements here"}
         <input
           type="file"
           hidden
@@ -379,7 +379,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.sanctionLetters ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Sanction Letters
+        {formData.sanctionLetters?.name || "Drop Sanction Letters here"}
         <input
           type="file"
           hidden
@@ -395,7 +395,7 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
     <div className="form-group">
       <label className={`upload-item ${errors.futureProjections ? "input-error" : ""}`}>
         <img src={UploadIcon} alt="upload" />
-        Upcoming 2-Year Projection
+        {formData.projections?.name || "Drop Upcoming 2-Year Projection here"}
         <input
           type="file"
           hidden

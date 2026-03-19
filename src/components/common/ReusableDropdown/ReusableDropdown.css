@@ -1,0 +1,159 @@
+/* Container */
+.rd-container {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+}
+
+/* Selected box */
+.rd-selected {
+  height: 52px;
+  padding: 0 clamp(12px, 1.5vw, 16px);
+  padding-right: clamp(32px, 4vw, 40px);
+  border-radius: 16px;
+  background: linear-gradient(to right, #070811, #11121B);
+  border: 1px solid rgba(255,255,255,0.08);
+
+  display: flex;
+  align-items: center;
+ gap:8px;
+
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Dropdown menu */
+.rd-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+
+  padding: 14px;
+
+  border-radius: 20px;
+
+  background: rgba(20, 20, 25, 0.6);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* =========================
+   ITEMS → PILL STYLE
+   ========================= */
+.rd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 16px;
+  margin-bottom: 10px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(to right, #070811, #11121B);
+
+  color: #eaeaea;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* hover */
+.rd-item:hover {
+  background: linear-gradient(to right, #0b0d18, #151726);
+}
+
+/* =========================
+   RADIO CIRCLE
+   ========================= */
+.rd-item::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+
+  border-radius: 50%;
+  border: 2px solid #00e091;
+
+  display: inline-block;
+}
+
+/* selected state */
+.rd-item.active {
+  box-shadow: 0 0 0 1px rgba(0,224,145,0.4);
+}
+
+.rd-item.active::after {
+  background: #00e091;
+  box-shadow: 0 0 8px #00e091;
+}
+
+/* =========================
+   ADD INPUT (BOTTOM)
+   ========================= */
+.rd-add-inline {
+  margin-top: 8px;
+}
+
+/* Placeholder style */
+.rd-add-inline input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* Focus effect */
+.rd-add-inline input:focus {
+  border-bottom: 1px solid #4da3ff;
+}
+
+.rd-container.rd-error .rd-selected {
+  border: 1px solid red;
+}
+
+.input-with-icon .rd-selected {
+  padding-left: clamp(36px, 4vw, 44px);
+}
+.rd-arrow {
+  width: clamp(10px, 1.5vw, 14px);
+  height: clamp(10px, 1.5vw, 14px);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;  
+}
+.rd-arrow.open {
+  transform: rotate(180deg);
+}
+.rd-text {
+  flex: 1;           
+  min-width: 0;     
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.input-with-icon > img {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.rd-arrow {
+  position: absolute;
+  right: clamp(12px, 1.5vw, 16px);
+
+  top: 18%; /* 🔥 little up (was 50%) */
+  transform: translateY(-50%) scaleX(2); /* 🔥 stretch horizontally */
+
+  font-size: clamp(16px, 1.8vw, 20px); /* 🔥 slightly bigger */
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.7);
+  transition: none;
+}
+.rd-arrow.open {
+  transform: translateY(-50%) scaleX(1.6);
+}

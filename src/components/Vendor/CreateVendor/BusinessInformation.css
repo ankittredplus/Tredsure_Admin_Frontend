@@ -180,11 +180,20 @@ input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #0b0b0b inset !important;
   -webkit-text-fill-color: #fff !important;
 }
+/* Hide calendar icon */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
 
+/* Optional: remove inner spin buttons */
+input[type="date"]::-webkit-inner-spin-button {
+  display: none;
+}
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  background: linear-gradient(145deg, #0b0b0b, #111111);
+  background: linear-gradient(to right, #070811, #11121B);
   outline: none;
   border-color: #22c55e;
   box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);

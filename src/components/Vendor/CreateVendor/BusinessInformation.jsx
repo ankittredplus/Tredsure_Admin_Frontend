@@ -11,24 +11,23 @@ import WebsiteIcon from "../../../assets/images/website.png";
 import PincodeIcon from "../../../assets/images/pincode.png";
 import ScoreIcon from "../../../assets/images/score.png";
 import AddressIcon from "../../../assets/images/address.png";
+import ReusableDropdown from "../../../components/common/ReusableDropdown/ReusableDropdown";
 
-const INDUSTRY_OPTIONS = [
-  "Information Technology (IT)",
-  "FinTech",
-  "Logistics & Transportation",
-  "Healthcare & Pharmaceuticals",
+const industryOptions = [
+  { label: "Information Technology (IT)", value: "Information Technology (IT)" },
+  { label: "FinTech", value: "FinTech" },
+  { label: "Logistics & Transportation", value: "Logistics & Transportation" },
+  { label: "Healthcare & Pharmaceuticals", value: "Healthcare & Pharmaceuticals" },
 ];
-
-const BUSINESS_TYPES = [
-  "Sole Proprietorship",
-  "Partnership Firm",
-  "Public Limited Company",
-  "Limited Liability Partnership (LLP)",
-  "One Person Company (OPC)",
+const businessTypeOptions = [
+  { label: "Sole Proprietorship", value: "Sole Proprietorship" },
+  { label: "Partnership Firm", value: "Partnership Firm" },
+  { label: "Public Limited Company", value: "Public Limited Company" },
+  { label: "Limited Liability Partnership (LLP)", value: "Limited Liability Partnership (LLP)" },
+  { label: "One Person Company (OPC)", value: "One Person Company (OPC)" },
 ];
 
 const BusinessInformation = ({ formData, setFormData, errors, setErrors }) => {  // const [errors, setErrors] = useState({});
-  const [openIndustry, setOpenIndustry] = useState(false);
 const validateLogo = (file) => {
   if (!file) {
     setErrors((p) => ({
@@ -62,15 +61,31 @@ const validateLogo = (file) => {
     businessLogo: ""
   }));
 };
-
-  const validateName = (value) => {
+const validateName = (value) => {
     const regex = /^[a-zA-Z\s.&]+$/;
     setErrors((p) => ({
       ...p,
       businessName: regex.test(value) ? "" : "Only letters allowed",
     }));
-  };
+};
 
+const [cityOptions, setCityOptions] = useState([
+  { label: "Surat", value: "Surat" },
+  { label: "Mumbai", value: "Mumbai" },
+  { label: "Delhi", value: "Delhi" },
+  { label: "Bangalore", value: "Bangalore" },
+  { label: "Ahmedabad", value: "Ahmedabad" },
+]);
+const [industryOptionsState, setIndustryOptionsState] = useState(industryOptions);
+const [businessTypeOptionsState, setBusinessTypeOptionsState] = useState(businessTypeOptions);
+const [stateOptions, setStateOptions] = useState([
+  { label: "Gujarat", value: "Gujarat" },
+  { label: "Maharashtra", value: "Maharashtra" },
+  { label: "Delhi", value: "Delhi" },
+  { label: "Karnataka", value: "Karnataka" },
+  { label: "Tamil Nadu", value: "Tamil Nadu" },
+]);
+const [newValue, setNewValue] = useState("");
   return (
     <div className="vendor-form-card">
       <h3 className="vendor-form-title">Business Information</h3>
@@ -140,53 +155,37 @@ const validateLogo = (file) => {
     Industry Type <span className="required">*</span>
   </label>
 
-  <div className="custom-select">
-    <div className="input-with-icon">
-      <img src={IndustryTypeIcon} alt="icon" />
-      <div
-       className={`select-box ${errors.industry ? "input-error" : ""}`}
-        onClick={() => {
-  setFormData({
-    ...formData,
-    industry: opt,
-  });
+<div className="input-with-icon">
+  <img src={IndustryTypeIcon} alt="icon" />
 
-  setErrors((prev) => ({
-    ...prev,
-    industry: ""
-  }));
+  <ReusableDropdown
+    value={formData.industry}
+    options={industryOptionsState}
+    placeholder="Select industry type"
+    onChange={(val) => {
+      setFormData({
+        ...formData,
+        industry: val,
+      });
 
-  setOpenIndustry(false);
-}}
-      >
-        {formData.industry || "Select industry type"}
-        <span className="arrow">⌄</span>
-      </div>
-    </div>
+      setErrors((prev) => ({
+        ...prev,
+        industry: "",
+      }));
+    }}
+    className={errors.industry ? "rd-error" : ""}
+    addOptionLabel="Add Industry"
+    onAddOptionClick={(newVal) => {
+    const newOption = { label: newVal, value: newVal };
 
-    {openIndustry && (
-      <div className="dropdown-menu">
-        {INDUSTRY_OPTIONS.map((opt) => (
-          <div
-            key={opt}
-            className={`dropdown-item ${
-              formData.industry === opt ? "active" : ""
-            }`}
-            onClick={() => {
-              setFormData({
-                ...formData,
-                industry: opt,
-              });
-              setOpenIndustry(false);
-            }}
-          >
-            {opt}
-            <span className="radio" />
-          </div>
-        ))}
-      </div>
-    )}
-  </div>
+setIndustryOptionsState((prev) => [...prev, newOption]);
+    setFormData({
+      ...formData,
+      industry: newVal,
+    });
+  }}
+  />
+</div>
   {errors.industry && (
   <small className="error">{errors.industry}</small>
 )}
@@ -200,31 +199,34 @@ const validateLogo = (file) => {
 
   <div className="input-with-icon">
     <img src={BusinessTypeIcon} alt="icon" />
+<ReusableDropdown
+  value={formData.businessType}
+  options={businessTypeOptionsState}
+  placeholder="Select business type"
+  onChange={(val) => {
+    setFormData({
+      ...formData,
+      businessType: val,
+    });
 
-    <select
-      className={errors.businessType ? "input-error" : ""}
-      value={formData.businessType}
-      onChange={(e) => {
-  setFormData({
-    ...formData,
-    businessType: e.target.value,
-  });
+    setErrors((prev) => ({
+      ...prev,
+      businessType: "",
+    }));
+  }}
+  className={errors.businessType ? "rd-error" : ""}
+  addOptionLabel="Add Business"
+  onAddOptionClick={(newVal) => {
+    const newOption = { label: newVal, value: newVal };
 
-  setErrors((prev) => ({
-    ...prev,
-    businessType: ""
-  }));
-}}
-    >
-      <option value="" disabled>
-        Select business type
-      </option>
-      {BUSINESS_TYPES.map((opt) => (
-        <option key={opt} value={opt}>
-          {opt}
-        </option>
-      ))}
-    </select>
+    setBusinessTypeOptionsState((prev) => [...prev, newOption]);
+
+    setFormData({
+      ...formData,
+      businessType: newVal,
+    });
+  }}
+/>
   </div>
   {errors.businessType && (
   <small className="error">{errors.businessType}</small>
@@ -281,16 +283,14 @@ const validateLogo = (file) => {
 
   <div className="input-with-icon">
     <img src={CityIcon} alt="icon" />
-
-   <input
-  className={errors.city ? "input-error" : ""}
-  type="text"
-  placeholder="Enter city name"
+<ReusableDropdown
   value={formData.city}
-  onChange={(e) => {
+  options={cityOptions}
+  placeholder="Select or add city"
+  onChange={(val) => {
     setFormData({
       ...formData,
-      city: e.target.value,
+      city: val,
     });
 
     setErrors((prev) => ({
@@ -298,6 +298,24 @@ const validateLogo = (file) => {
       city: "",
     }));
   }}
+  className={errors.city ? "rd-error" : ""}
+  addOptionLabel="Add City"
+  onAddOptionClick={(newVal) => {
+  const exists = cityOptions.some(
+    (opt) => opt.value.toLowerCase() === newVal.toLowerCase()
+  );
+
+  if (exists) return;
+
+  const newOption = { label: newVal, value: newVal };
+
+  setCityOptions((prev) => [...prev, newOption]);
+
+  setFormData({
+    ...formData,
+    city: newVal,
+  });
+}}
 />
   </div>{errors.city && <small className="error">{errors.city}</small>}
 </div>
@@ -311,23 +329,40 @@ const validateLogo = (file) => {
   <div className="input-with-icon">
     <img src={StateIcon} alt="icon" />
 
-    <input
-      type="text"
-      placeholder="Enter state name"
-      value={formData.state || ""}
-      className={errors.state ? "input-error" : ""}
-      onChange={(e) => {
-        setFormData({
-          ...formData,
-          state: e.target.value,
-        });
+<ReusableDropdown
+  value={formData.state}
+  options={stateOptions}
+  placeholder="Select or add state"
+  onChange={(val) => {
+    setFormData({
+      ...formData,
+      state: val,
+    });
 
-        setErrors((prev) => ({
-          ...prev,
-          state: "",
-        }));
-      }}
-    />
+    setErrors((prev) => ({
+      ...prev,
+      state: "",
+    }));
+  }}
+  className={errors.state ? "rd-error" : ""}
+  addOptionLabel="Add State"
+  onAddOptionClick={(newVal) => {
+    const exists = stateOptions.some(
+      (opt) => opt.value.toLowerCase() === newVal.toLowerCase()
+    );
+
+    if (exists) return;
+
+    const newOption = { label: newVal, value: newVal };
+
+    setStateOptions((prev) => [...prev, newOption]);
+
+    setFormData({
+      ...formData,
+      state: newVal,
+    });
+  }}
+/>
   </div>
 
   {errors.state && (

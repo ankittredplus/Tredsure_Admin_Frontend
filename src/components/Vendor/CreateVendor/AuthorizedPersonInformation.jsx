@@ -9,8 +9,15 @@ import UploadIcon from "../../../assets/images/upload.png";
 import EmailIcon from "../../../assets/images/email.png";
 import AddressIcon from "../../../assets/images/address.png";
 import AuthorizedPhotoIcon from "../../../assets/images/upload.png";
-const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors }) => {
+import ReusableDropdown from "../../../components/common/ReusableDropdown/ReusableDropdown";
 
+const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors }) => {
+  const [residentialProofOptions, setResidentialProofOptions] = useState([
+  { label: "Voter Id Card", value: "Voter Id Card" },
+  { label: "Aadhar Card", value: "Aadhar Card" },
+  { label: "Pan Card", value: "Pan Card" },
+  { label: "Passport", value: "Passport" },
+]);
   return (
     <div className="vendor-form-card">
       <h3 className="vendor-form-title">Authorized Person’s Information</h3>
@@ -177,34 +184,52 @@ const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors 
 
 {/* Residential Proof */}
 <div className="form-group">
-  <label>Residential Proof <span className="required">*</span></label>
+  <label>
+    Residential Proof <span className="required">*</span>
+  </label>
 
   <div className="input-with-icon">
     <img src={IdCardIcon} alt="icon" />
 
-    <select
-    className={errors.residentialProof ? "input-error" : ""}
-      value={formData.residentialProof || ""}
-      onChange={(e) => {
-  setFormData({
-    ...formData,
-    residentialProof: e.target.value
-  });
+    <ReusableDropdown
+      value={formData.residentialProof}
+      options={residentialProofOptions}
+      placeholder="Select proof"
+      onChange={(val) => {
+        setFormData({
+          ...formData,
+          residentialProof: val,
+        });
 
-  setErrors((prev) => ({
-    ...prev,
-    residentialProof: ""
-  }));
-}}
-    >
-      <option value="">Select proof</option>
-      <option value="Voter Id card">Voter Id card</option>
-      <option value="Aadhaar Card">Aadhaar Card</option>
-      <option value="Passport">Passport</option>
-    </select>
-  </div>{errors.residentialProof && (
-  <small className="error">{errors.residentialProof}</small>
-)}
+        setErrors((prev) => ({
+          ...prev,
+          residentialProof: "",
+        }));
+      }}
+      className={errors.residentialProof ? "rd-error" : ""}
+      addOptionLabel="Add Proof"
+      onAddOptionClick={(newVal) => {
+        const exists = residentialProofOptions.some(
+          (opt) => opt.value.toLowerCase() === newVal.toLowerCase()
+        );
+
+        if (exists) return;
+
+        const newOption = { label: newVal, value: newVal };
+
+        setResidentialProofOptions((prev) => [...prev, newOption]);
+
+        setFormData({
+          ...formData,
+          residentialProof: newVal,
+        });
+      }}
+    />
+  </div>
+
+  {errors.residentialProof && (
+    <small className="error">{errors.residentialProof}</small>
+  )}
 </div>
 
 {/* Upload ID Proof */}

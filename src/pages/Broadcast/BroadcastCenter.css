@@ -63,7 +63,7 @@
 .form-group input,
 .form-group select,
 .form-group textarea {
-  background: rgba(0, 0, 0, 0.35);
+  background: linear-gradient(to right, #070811, #11121B);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   padding: 12px;
