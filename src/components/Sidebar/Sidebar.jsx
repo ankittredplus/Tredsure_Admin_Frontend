@@ -57,32 +57,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                 </div>
             </Link>
 
-            {/* MOBILE PROFILE + ICONS */}
-            {/* <div className="sidebar-mobile-user lg-hidden" ref={menuRef}>
-                <div className="mobile-profile" onClick={() => setOpen(!open)}>
-                    <img src={Ankit} className="mobile-profile-img" />
-
-                    <div className="mobile-profile-text">
-                        <p className="profile-name">Ankit Mishra</p>
-                        <p className="profile-role">Super Admin</p>
-                    </div>
-
-                    <img src={ArrowDown} alt="arrow" className={`arrow-img ${open ? "rotate" : ""}`} />
-
-                </div>
-
-                {open && (
-                    <div className="profile-dropdown">
-                        <div className="items-center justify-between cursor-pointer rounded-xl transition">
-                            <Link to="/profile">
-                                <p className="dropdown-item">View Profile</p>
-                            </Link>
-                            <p className="dropdown-item logout">Logout</p>
-                        </div>
-                    </div>
-                )}
-            </div> */}
-
             <div className="sidebar-scroll">
                 {/* Menu */}
                 <ul className="sidebar-menu">

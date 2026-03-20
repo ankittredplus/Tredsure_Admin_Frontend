@@ -332,7 +332,7 @@ const handleSecondarySave = () => {
         </div>
 
       </div>
-      {showReferralModal && (
+{showReferralModal && (
   <div className="referral-overlay">
     <div className="referral-modal">
 

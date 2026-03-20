@@ -133,7 +133,8 @@
 }
 
 .profile-name {
-  font-weight: 600;
+  font-weight: 400;
+  font-size: 18px;
 }
 
 .info-row {
@@ -317,8 +318,8 @@
 
 /* Edit Icon */
 .small-edit-icon {
-  width: 18px;
-  height: 18px;
+  width: 6px;
+  height: 6px;
   cursor: pointer;
 }
 
@@ -454,8 +455,8 @@
   box-shadow: none !important; 
 }
 .modal-input::placeholder {
-  color: #6b7280;          /* gray but visible */
-  opacity: 1;              /* important (default is low opacity) */
+  color: #6b7280;      
+  opacity: 1;            
 }
 /* BUTTON */
 .btn-primary {
@@ -463,7 +464,7 @@
   padding: 7px 14px;
   border-radius: 12px;
   border: none;
-  background: #2EA85C; /* green from image */
+  background: #1f2937; 
   color: white;
   font-size: 18px;
   font-weight: 500;

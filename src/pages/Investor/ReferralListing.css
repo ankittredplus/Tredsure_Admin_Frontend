@@ -16,8 +16,8 @@ table {
 thead th {
   padding: 14px;
   font-size: 14px;
-  text-align: left;
-  color: #cbd5e1;
+  text-align: center;
+  color: #ffffff;
   background: linear-gradient(
     90deg,
     rgba(30,41,59,0.5),
@@ -28,7 +28,7 @@ thead th {
 tbody td {
   padding: 14px;
   border-bottom: 1px solid rgba(255,255,255,0.05);
-  color: #e2e8f0;
+  color: #ffffff;
   font-size: 14px;
 }
 .pagination {
@@ -148,7 +148,7 @@ tbody td {
   border: 1px solid rgba(255,255,255,0.08);
   box-shadow: 0 12px 30px rgba(0,0,0,0.45);
 
-  color: #e2e8f0;
+  color: #ffffff;
   font-size: 14px;
   line-height: 1.6;
 

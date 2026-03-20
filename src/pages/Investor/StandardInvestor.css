@@ -72,7 +72,6 @@
   outline: none;
 }
 .date-input {
-  /* background: #FFFFFF24; */
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
   border: 1px solid rgba(255,255,255,0.08);
   outline: none;
@@ -150,9 +149,13 @@ thead th {
   border-right: 1px solid rgba(255,255,255,0.04)!important;
   padding: clamp(12px, 1.4vw, 16px);
 }
+
 tbody td {
   font-size: clamp(12px, 0.9vw, 14px);
   color: rgba(255,255,255,0.9);
+
+  text-align: center;       /* ✅ horizontal center */
+  vertical-align: middle;   /* ✅ vertical center */
 }
 /* subtle divider between columns */
 thead th:not(:last-child) {
@@ -160,14 +163,29 @@ thead th:not(:last-child) {
 }
 
 thead th span {
+    display: flex;
+  align-items: center;
+  justify-content: center;  /* ✅ center everything */
+  gap: 6px;
+
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.8);
   white-space: nowrap;
 }
 
 .th-content {
-  display: grid;
-  grid-template-rows: auto clamp(36px, 3.5vw, 40px); /* title + control */
-  align-items: start;
+  display: flex;
+  flex-direction: column; /* keeps filter below */
   gap: 6px;
+}
+
+.th-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 /* FILTER INPUT */
@@ -175,7 +193,9 @@ thead th span {
   display: flex;
   align-items: center;
   gap: 6px;
-
+ display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0 clamp(12px, 1vw, 16px);
 
   border-radius: 20px;
@@ -209,12 +229,7 @@ tbody tr:hover {
   width: clamp(12px, 1vw, 14px);
   opacity: 0.7;
 }
-td:last-child {
-  display: flex;
-  gap: clamp(8px, 1vw, 12px);
-  align-items: center;
-  justify-content: center;
-}
+
 .table-filter {
   width: 100%;
   height: 100%;
@@ -232,10 +247,9 @@ td:last-child {
 }
 /* SORT ICON */
 .sort-img {
-  width: clamp(10px, 1vw, 12px);
-  margin-left: 6px;
-  opacity: 0.7;
-  transition: transform 0.2s ease;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
 }
 
 .sort-img.desc {
@@ -244,13 +258,6 @@ td:last-child {
 
 .sortable {
   cursor: pointer;
-}
-
-/* ALIGNMENT */
-td:nth-child(4),
-td:nth-child(5),
-td:nth-child(8) {
-  text-align: right;
 }
 
 /* LINK */
@@ -480,7 +487,11 @@ td:nth-child(8) {
   transition: all 0.3s ease;
 }
 .column-title {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* ✅ center everything */
+  gap: 6px;
+
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 8px;

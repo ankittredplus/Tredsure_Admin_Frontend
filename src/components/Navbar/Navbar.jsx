@@ -245,7 +245,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   </div>
                 )}
 
-                {location.pathname.match(/^\/investor\/details\/(individual|company)$/) && (
+                {location.pathname.match(/^\/investor\/details\/(individual|company|nri)$/) && (
                   <div className="breadcrumb-pill">
                   
                     <div
