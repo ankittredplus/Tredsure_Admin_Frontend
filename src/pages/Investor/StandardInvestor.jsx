@@ -4,56 +4,48 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CalendarIcon from "../../assets/images/dash_calander.png";
 import SearchIcon from "../../assets/images/search.png";
 import SortIcon from "../../assets/images/sort.png";
-import SwapIcon from "../../assets/images/swap.png";
+import EditIcon from "../../assets/images/edit.png";
 
 const StandardInvestor = () => {
   const navigate = useNavigate();
-  
   const [fromDate, setFromDate] = useState(new Date(2025, 10, 1));
   const [toDate, setToDate] = useState(new Date(2025, 10, 30));
   const [sortOrder, setSortOrder] = useState("asc");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(250);
-  
   const toggleSort = () => {
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
-  
   const [nameFilter, setNameFilter] = useState("");
   const [panFilter, setPanFilter] = useState("");
   const [userTypeFilter, setUserTypeFilter] = useState("");
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  
   const [investmentDropdownOpen, setInvestmentDropdownOpen] = useState(false);
   const [selectedInvestmentRange, setSelectedInvestmentRange] = useState("");
   const [referralDropdownOpen, setReferralDropdownOpen] = useState(false);
   const [selectedReferralRange, setSelectedReferralRange] = useState("");
-
-  /* ------------------- DATA ------------------- */
-  
   const investors = [
-    { srNo: "01", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "Individual", referralEarnings: "5,00,00,000" },
-    { srNo: "02", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "NRI",        referralEarnings: "5,00,00,000" },
-    { srNo: "03", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.00", panCard: "LMGPS9618P", typeOfUser: "Company",    referralEarnings: "5,00,00,000" },
-    { srNo: "04", name: "Ankit Nimesh Rajindrabhai",    joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618M", typeOfUser: "NRI",        referralEarnings: "5,00,00,000" },
-    { srNo: "05", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "Company",    referralEarnings: "5,00,00,000" },
-    { srNo: "06", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "Individual", referralEarnings: "5,00,00,000" },
-    { srNo: "07", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "Individual", referralEarnings: "5,00,00,000" },
-    { srNo: "08", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "Company",    referralEarnings: "5,00,00,000" },
-    { srNo: "09", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "NRI",        referralEarnings: "5,00,00,000" },
-    { srNo: "10", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "Individual", referralEarnings: "5,00,00,000" },
-    { srNo: "11", name: "Solanki Nimesh Rajindrabhai", joiningDate: "03/11/2025", dealsInvested: 200, totalInvestment: "₹10,12,052.56", panCard: "LMGPS9618P", typeOfUser: "NRI",        referralEarnings: "5,00,00,000" },
+    { srNo: "01", name: "Amit Sharma",        joiningDate: "12/01/2025", dealsInvested: 120, totalInvestment: "₹5,45,000.00",  panCard: "ABTPS1234A", typeOfUser: "Individual", referralEarnings: "1,20,000" },
+    { srNo: "02", name: "Neha Patel",         joiningDate: "25/02/2025", dealsInvested: 85,  totalInvestment: "₹3,20,500.50",  panCard: "BNKPP5678B", typeOfUser: "NRI",        referralEarnings: "90,000" },
+    { srNo: "03", name: "Rajesh Verma",       joiningDate: "10/03/2025", dealsInvested: 200, totalInvestment: "₹10,00,000.00", panCard: "CRTPV9012C", typeOfUser: "Company",    referralEarnings: "5,00,000" },
+    { srNo: "04", name: "Priya Mehta",        joiningDate: "18/04/2025", dealsInvested: 60,  totalInvestment: "₹2,75,300.75",  panCard: "DMTPM3456D", typeOfUser: "Individual", referralEarnings: "75,000" },
+    { srNo: "05", name: "Karan Singh",        joiningDate: "05/05/2025", dealsInvested: 140, totalInvestment: "₹6,80,250.25",  panCard: "ESTPS7890E", typeOfUser: "NRI",        referralEarnings: "2,10,000" },
+    { srNo: "06", name: "Sneha Iyer",         joiningDate: "22/06/2025", dealsInvested: 95,  totalInvestment: "₹4,10,100.00",  panCard: "FRTPI1122F", typeOfUser: "Company",    referralEarnings: "1,50,000" },
+    { srNo: "07", name: "Vikram Desai",       joiningDate: "30/07/2025", dealsInvested: 180, totalInvestment: "₹8,90,000.00",  panCard: "GHTPD3344G", typeOfUser: "Individual", referralEarnings: "3,25,000" },
+    { srNo: "08", name: "Anjali Kapoor",      joiningDate: "14/08/2025", dealsInvested: 70,  totalInvestment: "₹3,60,450.90",  panCard: "HJKPK5566H", typeOfUser: "Company",    referralEarnings: "1,10,000" },
+    { srNo: "09", name: "Rohit Gupta",        joiningDate: "01/09/2025", dealsInvested: 110, totalInvestment: "₹5,75,800.80",  panCard: "IKLPG7788I", typeOfUser: "NRI",        referralEarnings: "2,00,000" },
+    { srNo: "10", name: "Pooja Nair",         joiningDate: "19/09/2025", dealsInvested: 50,  totalInvestment: "₹2,20,000.00",  panCard: "JMNPN9900J", typeOfUser: "Individual", referralEarnings: "60,000" },
+    { srNo: "11", name: "Arjun Reddy",        joiningDate: "07/10/2025", dealsInvested: 160, totalInvestment: "₹7,40,600.60",  panCard: "KOPPR2233K", typeOfUser: "Company",    referralEarnings: "2,80,000" },
+    { srNo: "12", name: "Meera Joshi",        joiningDate: "21/10/2025", dealsInvested: 130, totalInvestment: "₹6,25,700.70",  panCard: "LQRPM4455L", typeOfUser: "Individual", referralEarnings: "2,30,000" },
+    { srNo: "13", name: "Suresh Yadav",       joiningDate: "02/11/2025", dealsInvested: 90,  totalInvestment: "₹4,50,900.90",  panCard: "MSTPY6677M", typeOfUser: "NRI",        referralEarnings: "1,75,000" },
+    { srNo: "14", name: "Kavita Shah",        joiningDate: "15/11/2025", dealsInvested: 75,  totalInvestment: "₹3,10,300.30",  panCard: "NTUPK8899N", typeOfUser: "Company",    referralEarnings: "1,20,000" },
+    { srNo: "15", name: "Deepak Choudhary",   joiningDate: "28/11/2025", dealsInvested: 145, totalInvestment: "₹6,95,450.45",  panCard: "OPVPC0011O", typeOfUser: "Individual", referralEarnings: "2,50,000" },
   ];
-
-/* ------------------- HELPER FUNCTIONS ------------------- */
-
   const getNumericValue = (value) => {
     return parseFloat(value.replace(/[₹,]/g, ""));
   };
-
   const matchInvestmentRange = (amount) => {
     if (!selectedInvestmentRange) return true;
 
@@ -82,70 +74,58 @@ const StandardInvestor = () => {
         return true;
     }
   };
-    const matchReferralRange = (amount) => {
-  if (!selectedReferralRange) return true;
+  const matchReferralRange = (amount) => {
+    if (!selectedReferralRange) return true;
 
-  const value = parseFloat(amount.replace(/,/g, ""));
+    const value = parseFloat(amount.replace(/,/g, ""));
 
-  switch (selectedReferralRange) {
-    case "₹0 - ₹1,000":
-      return value <= 1000;
+    switch (selectedReferralRange) {
+      case "₹0 - ₹1,000":
+        return value <= 1000;
 
-    case "₹1,001 - ₹5,000":
-      return value > 1000 && value <= 5000;
+      case "₹1,001 - ₹5,000":
+        return value > 1000 && value <= 5000;
 
-    case "₹5,001 - ₹10,000":
-      return value > 5000 && value <= 10000;
+      case "₹5,001 - ₹10,000":
+        return value > 5000 && value <= 10000;
 
-    case "₹10,001 - ₹25,000":
-      return value > 10000 && value <= 25000;
+      case "₹10,001 - ₹25,000":
+        return value > 10000 && value <= 25000;
 
-    case "₹25,001 - ₹50,000":
-      return value > 25000 && value <= 50000;
+      case "₹25,001 - ₹50,000":
+        return value > 25000 && value <= 50000;
 
-    case "₹50,001 & Above":
-      return value > 50000;
+      case "₹50,001 & Above":
+        return value > 50000;
 
-    default:
-      return true;
-  }
-};
-
-/* ------------------- FILTERING ------------------- */
-
-const filteredInvestors = investors.filter((inv) =>
-    inv.name.toLowerCase().includes(nameFilter.toLowerCase()) &&
-    matchInvestmentRange(inv.totalInvestment) &&
-    inv.panCard.toLowerCase().includes(panFilter.toLowerCase()) &&
-    (!userTypeFilter || inv.typeOfUser === userTypeFilter) &&
-    matchReferralRange(inv.referralEarnings)
-  );
+      default:
+        return true;
+    }
+  };
+  const filteredInvestors = investors.filter((inv) =>
+      inv.name.toLowerCase().includes(nameFilter.toLowerCase()) &&
+      matchInvestmentRange(inv.totalInvestment) &&
+      inv.panCard.toLowerCase().includes(panFilter.toLowerCase()) &&
+      (!userTypeFilter || inv.typeOfUser === userTypeFilter) &&
+      matchReferralRange(inv.referralEarnings)
+    );
   const referralRanges = [
-   "₹0 - ₹1,000",
-   "₹1,001 - ₹5,000",
-   "₹5,001 - ₹10,000",
-   "₹10,001 - ₹25,000",
-   "₹25,001 - ₹50,000",
-   "₹50,001 & Above"
+     "₹0 - ₹1,000",
+     "₹1,001 - ₹5,000",
+     "₹5,001 - ₹10,000",
+     "₹10,001 - ₹25,000",
+     "₹25,001 - ₹50,000",
+     "₹50,001 & Above"
   ];
-
-/* ------------------- SORTING ------------------- */
-
   const sortedInvestors = [...filteredInvestors].sort((a, b) => {
     const d1 = new Date(a.joiningDate.split("/").reverse().join("-"));
     const d2 = new Date(b.joiningDate.split("/").reverse().join("-"));
     return sortOrder === "asc" ? d1 - d2 : d2 - d1;
   });
-
-  /* ------------------- PAGINATION ------------------- */
-
   const totalItems = sortedInvestors.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
   const paginatedInvestors = sortedInvestors.slice(startIndex, endIndex);
-
-  /* ------------------- RANGES ------------------- */
-
   const investmentRanges = [
     "₹0 - ₹1 Lakh",
     "₹1 Lakh - ₹5 Lakh",
@@ -154,7 +134,6 @@ const filteredInvestors = investors.filter((inv) =>
     "₹1 Crore - ₹10 Crore",
     "₹10 Crore & Above"
   ];
-
 
   return (
     <div className="standard-investor-page">
@@ -168,37 +147,40 @@ const filteredInvestors = investors.filter((inv) =>
         </div>
 
         {/* DATE FILTERS */}
-        <div className="si-date-filters">
-          <div className="date-box">
-            <span>From</span>
-            <div className="date-input-wrapper">
-              <img src={CalendarIcon} className="date-icon" alt="Calendar" />
-              <DatePicker
-                selected={fromDate}
-                onChange={(date) => setFromDate(date)}
-                dateFormat="dd/MM/yyyy"
-                className="date-input"
-              />
-            </div>
-          </div>
+<div className="si-date-filters">
 
-          <div className="swap">
-            <img src={SwapIcon} className="swap-icon" alt="Swap" />
-          </div>
+  {/* Row 1 */}
+  <div className="date-title">Select Date</div>
 
-          <div className="date-box">
-            <span>To</span>
-            <div className="date-input-wrapper">
-              <img src={CalendarIcon} className="date-icon" alt="Calendar" />
-              <DatePicker
-                selected={toDate}
-                onChange={(date) => setToDate(date)}
-                dateFormat="dd/MM/yyyy"
-                className="date-input"
-              />
-            </div>
-          </div>
-        </div>
+  {/* Row 2 */}
+  <div className="date-row">
+    
+    <div className="date-field">
+      <span className="date-label">From</span>
+      <div className="date-input-wrapper">
+        <DatePicker
+          selected={fromDate}
+          onChange={(date) => setFromDate(date)}
+          dateFormat="dd MMMM, yyyy"
+          className="date-input"
+        />
+      </div>
+    </div>
+
+    <div className="date-field">
+      <span className="date-label">To</span>
+      <div className="date-input-wrapper">
+        <DatePicker
+          selected={toDate}
+          onChange={(date) => setToDate(date)}
+          dateFormat="dd MMMM, yyyy"
+          className="date-input"
+        />
+      </div>
+    </div>
+
+  </div>
+</div>
       </div>
 
       {/* TABLE */}
@@ -254,7 +236,7 @@ const filteredInvestors = investors.filter((inv) =>
                     >
                       {selectedInvestmentRange || "Select Range"}
                       <span className={`arrow ${investmentDropdownOpen ? "rotate" : ""}`}>
-                        ▼
+                        ⌄
                       </span>
                     </div>
                     
@@ -304,7 +286,7 @@ const filteredInvestors = investors.filter((inv) =>
       >
       {userTypeFilter || "Select"}
         <span className={`arrow ${userDropdownOpen ? "rotate" : ""}`}>
-          ▼
+         ⌄
         </span>
       </div>
 
@@ -342,7 +324,7 @@ const filteredInvestors = investors.filter((inv) =>
       >
         {selectedReferralRange || "Select Range"}
         <span className={`arrow ${referralDropdownOpen ? "rotate" : ""}`}>
-          ▼
+         ⌄
         </span>
       </div>
 
@@ -391,7 +373,28 @@ const filteredInvestors = investors.filter((inv) =>
                 <td>{item.panCard}</td>
                 <td>{item.typeOfUser}</td>
                 <td>{item.referralEarnings}</td>
-                <td>👁</td>
+                <td className="action-cell">
+<img
+  src={EditIcon}
+  alt="edit"
+  className="action-icon"
+  onClick={() =>
+    navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
+      state: { mode: "edit", investor: item }
+    })
+  }
+/> 
+<span
+  className="view-icon"
+  onClick={() =>
+    navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
+      state: { mode: "view", investor: item }
+    })
+  }
+>
+  👁
+</span>
+</td>
               </tr>
             ))}
           </tbody>

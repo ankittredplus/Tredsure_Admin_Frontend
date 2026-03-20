@@ -23,10 +23,10 @@ const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const currentPath = location.pathname;
-const isVendorDetailsPage =
-  location.pathname.match(
-    /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/
-  );
+    const isVendorDetailsPage =
+     location.pathname.match(
+      /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/
+    );
     const isBroadcastOrNotification =
       location.pathname === "/broadcast-center" ||
       location.pathname === "/notification";
@@ -39,38 +39,22 @@ const isVendorDetailsPage =
 
         return lastSegment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     };
-
-    const getBreadcrumbs = () => {
-      const segments = location.pathname.split("/").filter(Boolean);
-
-      return segments.map((seg, index) => {
-        const path = "/" + segments.slice(0, index + 1).join("/");
-
-        return {
-          label: seg.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
-          path
-        };
-      });
-    };
-
     const getAddPath = (path) => {
         if (path.includes("vendor")) return "/vendors/create";
         if (path.includes("deal")) return "/add-deal";
         if (path.includes("investor")) return "/add-investor";
         return "/add-data";
     };
-
     const getBackPath = (path) => {
         if (path.includes("vendor")) return "/vendor/assured-vendors";
         if (path.includes("vendor-details-deal")) return "/vendor-details";
         return "/add-data";
     };
-
     const handleAddClick = () => navigate(getAddPath(location.pathname));
     const handleBackClick = () => navigate(getBackPath(location.pathname));
     const isProfile = location.pathname === "/profile";
     const [searchQuery, setSearchQuery] = useState("");
-console.log("PATH:", location.pathname);
+    const isInvestorPage = location.pathname.startsWith("/investor");
     return (
         <nav
           className={`navbar 
@@ -142,20 +126,6 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                         </div>
                     </div>
                 )}
-
-                {/* {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/) && (
-                    <div className="breadcrumb-pill">
-                        <div className="crumb clickable" onClick={() => navigate("/vendor/assured-vendors")}>
-                            <img src={VendorIcon} className="crumb-icon" />
-                            Assured Vendors
-                        </div>
-                        <span className="crumb-arrow">›</span>
-                        <div className="crumb active">
-                            <img src={VendorIcon} className="crumb-icon" />
-                            Vendor Details
-                        </div>
-                    </div>
-                )} */}
 
 {(
   location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/) ||
@@ -246,29 +216,56 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
                 {location.pathname.includes("/investor/details/deals") && (
                   <div className="breadcrumb-pill">
+                  
                     <div
                       className="crumb clickable"
                       onClick={() => navigate("/investor/standard")}
                     >
-                      <img src={VendorIcon} className="crumb-icon" />
-                      Assured Vendors
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor
                     </div>                               
+                
                     <span className="crumb-arrow">›</span>
+                
                     <div
                       className="crumb clickable"
                       onClick={() => navigate("/investor/details/individual")}
                     >
-                      <img src={VendorIcon} className="crumb-icon" />
-                      Vendor Details
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor Details
                     </div>
+                
                     <span className="crumb-arrow">›</span>
+                
                     <div className="crumb active">
                       <img src={DealIcon} className="crumb-icon" />
                       List of Deals
                     </div>
+                
                   </div>
                 )}
 
+                {location.pathname.match(/^\/investor\/details\/(individual|company)$/) && (
+                  <div className="breadcrumb-pill">
+                  
+                    <div
+                      className="crumb clickable"
+                      onClick={() => navigate("/investor/standard")}
+                    >
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor
+                    </div>
+                
+                    <span className="crumb-arrow">›</span>
+                
+                    <div className="crumb active">
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor Details
+                    </div>
+                
+                  </div>
+                )}
+                
                 {location.pathname === "/investor/submission" && (
                   <div className="breadcrumb-pill">
                     <div className="crumb clickable" onClick={() => navigate("/investor/standard")}>
@@ -311,56 +308,26 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                       Referral Listing
                     </div>
                   </div>
-                )}
-
-              {/* {location.pathname.match(/^\/vendor\/(assured-vendors|      unassured-vendors|blacklisted-vendors)\/[^/]+$/) && (() => {
-                  const vendorType = location.pathname.split("/")[2];
-                  const vendorLabel =
-                    vendorType === "assured-vendors"
-                      ? "Assured Vendors"
-                      : vendorType === "unassured-vendors"
-                      ? "Unassured Vendors"
-                      : "Blacklisted Vendors";
-                
-                  const vendorPath = `/vendor/${vendorType}`;
-                  return (
-                    <div className="breadcrumb-pill">
-                      <div
-                        className="crumb clickable"
-                        onClick={() => navigate(vendorPath)}
-                      >
-                        <img src={VendorIcon} className="crumb-icon" />
-                        {vendorLabel}
-                      </div>             
-                      <span className="crumb-arrow">›</span>               
-                      <div className="crumb active">
-                        <img src={VendorIcon} className="crumb-icon" />
-                        Vendor Details
-                      </div>
-                    </div>
-                  );
-                })()} */}
+                )}   
 
                 {location.pathname === "/investor/standard" ? (
-                    <h2 className="nav-title">Standard Investor</h2>
+                  <h2 className="nav-title">Standard Investor</h2>
                 ) : (
-                    !isVendorDetailsPage &&
-                    !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
-                    && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
-                    && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
-                    && !location.pathname.includes("/financials")
-                    && location.pathname !== "/vendors/create"
-                    && location.pathname !== "/notification"
-                    && !location.pathname.includes("/investor/details")
-                    && !location.pathname.includes("/investor/submission")
-                    && !location.pathname.includes("/investor/referral-listing")
-                    && location.pathname !== "/profile"
-                    &&  location.pathname !== "/broadcast-center"
-                    &&  location.pathname !== "/broadcast-history"
-                    &&  location.pathname !== "/broadcast-schedule"
-                    &&  location.pathname !== "/broadcast-add-category"
-                    && location.pathname !== "/calendar"
-                    && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
+                  !isInvestorPage &&  
+                  !isVendorDetailsPage &&
+                  !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
+                  && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
+                  && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
+                  && !location.pathname.includes("/financials")
+                  && location.pathname !== "/vendors/create"
+                  && location.pathname !== "/notification"
+                  && location.pathname !== "/profile"
+                  && location.pathname !== "/broadcast-center"
+                  && location.pathname !== "/broadcast-history"
+                  && location.pathname !== "/broadcast-schedule"
+                  && location.pathname !== "/broadcast-add-category"
+                  && location.pathname !== "/calendar"
+                  && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
                 )}
 
                 {location.pathname === "/notification" && (
@@ -513,21 +480,20 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
             </div>
             
-        {location.pathname === "/notification" && (
-  <div className="navbar-search-wrapper">
-    <div className="navbar-search">
-                <img src={Search01BarIcon} className="search-icon" />
-
-                <input
-                  type="text"
-                  placeholder="Search here...."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="navbar-search-input"
-                />
-              </div>
-               </div>
-            )}
+                {location.pathname === "/notification" && (
+                  <div className="navbar-search-wrapper">
+                   <div className="navbar-search">
+                    <img src={Search01BarIcon} className="search-icon" />           
+                    <input
+                      type="text"
+                      placeholder="Search here...."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="navbar-search-input"
+                    />
+                  </div>
+                   </div>
+                )}
 
             {/* ===== ICON ROW ===== */}
             <div className="navbar-row">
