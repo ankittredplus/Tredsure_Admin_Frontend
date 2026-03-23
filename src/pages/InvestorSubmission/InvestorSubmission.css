@@ -3,10 +3,10 @@
   display: flex;
   justify-content: center;
 }
+
 /* CARD */
 .submission-card {
   width: 100%;
-  max-width: 1100px;   /* adjust if you want wider */
   background: rgba(255, 255, 255, 0.02);
   border-radius: 18px;
   padding: 18px;
@@ -23,11 +23,11 @@
 
 /* HEADER */
 .submission-card thead th {
-  text-align: left;
+  text-align: center;
   padding: 14px 16px;
   font-size: 14px;
   font-weight: 500;
-  color: #cbd5e1;
+  color: #ffffff;
   background: linear-gradient(
     90deg,
     rgba(30, 41, 59, 0.5),
@@ -48,9 +48,11 @@
 
 /* BODY */
 .submission-card tbody td {
+  align-items: center;
+  justify-content: center;
   padding: 14px 16px;
   font-size: 14px;
-  color: #e2e8f0;
+  color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -155,8 +157,7 @@ th:nth-child(5) {
 .rejection-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.7);
-  backdrop-filter: blur(6px);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;

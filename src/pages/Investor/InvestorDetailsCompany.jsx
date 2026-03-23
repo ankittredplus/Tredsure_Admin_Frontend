@@ -5,6 +5,7 @@ import VerifiedIcon from "../../assets/images/verified.png";
 import EmailIcon from "../../assets/images/emailblack.png"; 
 import CallCallingIcon from "../../assets/images/callcalling.png"; 
 import EditIcon from "../../assets/images/edit.png";
+import WithdrawalModal from "../../components/WithdrawalModal/WithdrawalModal";
 
 const InvestorDetailsCompany = () => {
 const navigate = useNavigate();
@@ -120,7 +121,7 @@ const handleOtpPaste = (e) => {
 
   setOtp(paste.split(""));
 };
-
+const [open, setOpen] = useState(false);
   return (
     <div className="investor-details-page">
 
@@ -138,7 +139,10 @@ const handleOtpPaste = (e) => {
         </div>
 
         <div className="profile-actions">
-          <button className="btn-secondary">
+          <button 
+          className="btn-secondary"
+          onClick={() => navigate("/investor/details/deals")}
+          >
             List of Deals
           </button>
           <button
@@ -155,10 +159,14 @@ const handleOtpPaste = (e) => {
           </button>
           <button
             className="btn-success"
-            onClick={() => navigate("/investor/withdrawal")}
+            onClick={() => setOpen((prev) => !prev)} 
           >
             Withdrawal
-          </button>
+          </button>           
+          <WithdrawalModal
+            isOpen={open}
+            onClose={() => setOpen(false)}
+          />
         </div>
       </div>
 

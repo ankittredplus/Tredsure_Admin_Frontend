@@ -259,15 +259,14 @@ const [open, setOpen] = useState(false);
             <p><span className="label">Product Invested In</span>  Invoice Discounting, Mutual Funds</p>
           </div>
         </div>
-
-        <div className="profile-actions">
+<div className="profile-actions">
 <button
   className="btn-secondary"
   onClick={() => navigate("/investor/details/deals")}
 >
   List of Deals
 </button>
-          <button
+<button
   className="btn-secondary"
   onClick={() => navigate("/investor/referral-listing")}
 >

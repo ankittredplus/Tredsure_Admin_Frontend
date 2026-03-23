@@ -270,13 +270,13 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                 {location.pathname === "/investor/submission" && (
                   <div className="breadcrumb-pill">
                     <div className="crumb clickable" onClick={() => navigate("/investor/standard")}>
-                      <img src={VendorIcon} className="crumb-icon" />
-                      Assured Vendors
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor
                     </div>                               
                     <span className="crumb-arrow">›</span>
                     <div className="crumb clickable" onClick={() => navigate("/investor/details/company")}>
-                      <img src={VendorIcon} className="crumb-icon" />
-                      Vendor Details
+                      <img src={InvestorIcon} className="crumb-icon" />
+                      Investor Details
                     </div>
                     <span className="crumb-arrow">›</span>
                     <div className="crumb active">
