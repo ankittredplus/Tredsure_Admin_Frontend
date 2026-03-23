@@ -1,6 +1,6 @@
 import "./Navbar.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect, useRef} from "react";
 import ScheduleIcon from "../../assets/images/Schedule.png";
 import Notification from "../../assets/images/dash_notification.png";
 import Calender from "../../assets/images/dash_calander.png";
@@ -22,6 +22,7 @@ import { FiMenu } from "react-icons/fi";
 const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
     const navigate = useNavigate();
+    const addBtnRef = useRef(null);
     const currentPath = location.pathname;
     const isVendorDetailsPage =
      location.pathname.match(
@@ -50,12 +51,25 @@ const Navbar = ({ setSidebarOpen }) => {
         if (path.includes("vendor-details-deal")) return "/vendor-details";
         return "/add-data";
     };
-    const handleAddClick = () => navigate(getAddPath(location.pathname));
+    const handleAddClick = () => {
+      if (currentPath.startsWith("/investor/master")) {
+        const rect = addBtnRef.current.getBoundingClientRect();
+      
+        window.dispatchEvent(
+          new CustomEvent("openMasterModal", {
+            detail: rect,
+          })
+        );
+      } else {
+        navigate(getAddPath(location.pathname));
+      }
+    };
     const handleBackClick = () => navigate(getBackPath(location.pathname));
     const isProfile = location.pathname === "/profile";
     const [searchQuery, setSearchQuery] = useState("");
     const isInvestorPage = location.pathname.startsWith("/investor");
     const refereeData = location.state;
+    const [position, setPosition] = useState({ top: 0, left: 0 });
     return (
         <nav
           className={`navbar 
@@ -354,6 +368,8 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
                 {location.pathname === "/investor/standard" ? (
                   <h2 className="nav-title">Standard Investor</h2>
+                ) : location.pathname === "/investor/master" ? (
+                  <h2 className="nav-title">Master Investor</h2>
                 ) : (
                   !isInvestorPage &&
                    !location.pathname.includes("referee") &&
@@ -544,8 +560,9 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                       <div className="nav-icons hide-mobile">
 
                     {(currentPath === "/vendor/assured-vendors"
-                        || currentPath === "/vendor/unassured-vendors") &&
-                        <div className="nav-icon nav-icon-add" onClick={handleAddClick}>
+                        || currentPath === "/vendor/unassured-vendors"
+                        || currentPath === "/investor/master") &&
+                        <div ref={addBtnRef} className="nav-icon nav-icon-add" onClick={handleAddClick}>
                             <img src={Add} alt="add" className="nav-img" />
                         </div>
                     }

@@ -70,7 +70,7 @@
 
 /* Sortable icon alignment */
 .sortable {
-  display: flex;
+  /* display: flex; */
   align-items: center;
   gap: 6px;
 }
@@ -262,7 +262,7 @@
 ========================================= */
 
 .sortable {
-  display: flex;
+  /* display: flex; */
   align-items: center;
   gap: 12px; /* space between text and arrows */
 }
