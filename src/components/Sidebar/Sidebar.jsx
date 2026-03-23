@@ -16,8 +16,14 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     const navigate = useNavigate();
     const location = useLocation();
     useEffect(() => {
-      if (location.pathname.startsWith("/vendor")) {
-        setOpenMenu("Vendor");
+      const activeMenu = SidebarData.find((item) =>
+        item.children?.some((child) =>
+          location.pathname.startsWith(child.path)
+        )
+      );
+  
+      if (activeMenu) {
+        setOpenMenu(activeMenu.label);
       }
     }, [location.pathname]);
     const [open, setOpen] = useState(false);
@@ -135,7 +141,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                                         <span className="arrow">
                                             <img
                                                 src={openMenu === item.label ? ArrowUp : ArrowDown}
-                                                className="menu-icon"
+                                                className="arrow-icon"
                                             />
                                         </span>
                                     )}

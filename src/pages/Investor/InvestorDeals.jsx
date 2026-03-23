@@ -1,9 +1,10 @@
+import React, {useState} from "react";
 import "./InvestorDeals.css";
 import PrevDouble from "../../assets/images/prev-double.png";
 import PrevIcon from "../../assets/images/prev.png";
 import NextIcon from "../../assets/images/next.png";
 import NextDouble from "../../assets/images/next-double.png";
-
+import FilterIcon from "../../assets/images/filter.png";
 
 const InvestorDeals = () => {
 const deals = [
@@ -188,6 +189,27 @@ const deals = [
     tds: "₹1,520.00",
   },
 ];
+const [sortOrder, setSortOrder] = useState("asc");
+const [filteredDeal, setFilteredDeal] = useState(deals);
+
+const toggleFilter = () => {
+  const sorted = [...filteredDeal].sort((a, b) => {
+    const parseDate = (str) => {
+      const [day, month, year] = str.split("/");
+      return new Date(`${year}-${month}-${day}`); // correct format
+    };
+
+    const dateA = parseDate(a.date);
+    const dateB = parseDate(b.date);
+
+    return sortOrder === "asc"
+      ? dateA - dateB
+      : dateB - dateA;
+  });
+
+  setFilteredDeal(sorted);
+  setSortOrder(sortOrder === "asc" ? "desc" : "asc");
+};
 
   return (
     <div className="investor-deals-page">
@@ -197,7 +219,15 @@ const deals = [
           <thead>
             <tr>
               <th>Sr no.</th>
-              <th>Date of Invested</th>
+              <th className="th-with-filter">
+                Date of Invested
+                <img
+                  src={FilterIcon}
+                  alt="filter"
+                  className="filter-icon"
+                  onClick={toggleFilter}
+                />
+              </th>
               <th>Invoice raised by</th>
               <th>Invoice No.</th>
               <th>Repayment Date</th>
@@ -208,7 +238,7 @@ const deals = [
           </thead>
 
           <tbody>
-            {deals.map((item, i) => (
+            {filteredDeal.map((item, i) => (
               <tr key={i}>
                 <td>{String(i + 1).padStart(2, "0")}</td>
                 <td>{item.date}</td>

@@ -13,6 +13,7 @@ const MainLayout = () => {
   location.pathname.includes("/investor/details") ||
   location.pathname.includes("/investor/submission") ||
   location.pathname.includes("/investor/referral-listing")||
+  location.pathname.includes("/referee")||
   location.pathname.includes("/vendors/create")||
   location.pathname.includes("/vendors/edit") ||   
   location.pathname.includes("/financials")||

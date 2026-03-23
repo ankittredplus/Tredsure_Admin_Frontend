@@ -31,6 +31,7 @@ tbody td {
   color: #ffffff;
   font-size: 14px;
 }
+
 .pagination {
   display: flex;
   justify-content: space-between;
@@ -40,9 +41,11 @@ tbody td {
 
 .pagination-left {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
 }
+
 .page-btn {
   background: white;
   color: #020617;
@@ -56,6 +59,7 @@ tbody td {
   align-items: center;
   justify-content: center;
 }
+
 .page-number {
   background: transparent;
   border: none;
@@ -84,11 +88,13 @@ tbody td {
   background: #0b1220;
   padding: 6px 10px;
   border-radius: 10px;
-  color: #cbd5f5;
+  color: #ffffff;
 }
+
 /* HEADER ALIGNMENT */
 .th-with-info {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 6px;
   position: relative;
@@ -108,8 +114,7 @@ tbody td {
   border-radius: 50%;
   background: rgba(255,255,255,0.08);
   color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,7 +179,52 @@ tbody td {
     max-width: 240px;
   }
 }
+
 thead th {
   position: relative;   /* 🔥 required for absolute tooltip */
   overflow: visible;    /* 🔥 prevents clipping */
+}
+
+.th-with-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.filter-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.2s;
+}
+
+.filter-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.action-cell {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.action-icon {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #ffffff;
+}
+
+.action-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.action-icon.delete:hover {
+  filter: brightness(0.8) saturate(2);
 }

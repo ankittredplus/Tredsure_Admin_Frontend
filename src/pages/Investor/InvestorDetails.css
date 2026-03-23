@@ -148,21 +148,10 @@
   width: 25px;
   height: 25px;
 }
-/* OVERLAY */
-.referral-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 6, 23, 0.25);   /* lighter overlay */
-  backdrop-filter: blur(0px);        /* subtle blur like Figma */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-}
+
 .radio-filled {
   background: #22c55e;
 }
-
 
 /* MODAL */
 .referral-modal {
@@ -177,6 +166,7 @@
   border: 1px solid rgba(255,255,255,0.08);
   backdrop-filter: blur(20px);
   box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+  max-width: 90vw;
 }
 
 .modal-subtitle {
@@ -482,6 +472,7 @@
   padding: 7px 14px;
   border-radius: 12px;
   color: white;
+  cursor: pointer;
 }
 
 /* CANCEL TEXT */

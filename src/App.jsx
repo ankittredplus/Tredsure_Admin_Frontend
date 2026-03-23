@@ -25,6 +25,7 @@ import BroadcastAddCategory from "./pages/Broadcast/BroadcastAddCategory";
 import CalendarPage from "./pages/Calendar/CalendarPage";
 import UnassuredVendors from "./pages/UnassuredVendors/UnassuredVendors";
 import BlacklistedVendors from "./pages/BlacklistedVendors/BlacklistedVendors";
+import Referee from "./pages/Investor/Referee";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -74,6 +75,7 @@ function App() {
     <Route path="/Calendar" element={<CalendarPage />} />      
     <Route path="/vendor/unassured-vendors" element={<UnassuredVendors />} />
     <Route path="/vendor/blacklisted-vendors" element={<BlacklistedVendors />} />
+    <Route path="/investor/referee" element={<Referee />} />
   </Route>
 </Routes>
 

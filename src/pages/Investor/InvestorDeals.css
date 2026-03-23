@@ -106,3 +106,24 @@ tbody td {
   border: 1px solid #263659;
 }
 
+.th-with-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.filter-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.2s;
+}
+
+.filter-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}

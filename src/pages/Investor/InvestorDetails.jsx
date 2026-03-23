@@ -1,13 +1,14 @@
 import "./InvestorDetails.css";
 import VerifiedIcon from "../../assets/images/verified.png";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useRef, useEffect, useState} from "react";
 import EditIcon from "../../assets/images/edit.png";
 import EmailIcon from "../../assets/images/emailblack.png"; 
-import CallCallingIcon from "../../assets/images/callcalling.png"; 
+import CallCallingIcon from "../../assets/images/callcalling.png";
+import WithdrawalModal from "../../components/WithdrawalModal/WithdrawalModal";
 
 const InvestorDetails = () => {
-
+const anchorRef = useRef(null);
 const navigate = useNavigate();
 const location = useLocation();
 const mode = location.state?.mode || "view"; 
@@ -181,7 +182,58 @@ const handleSecondarySave = () => {
 
   setShowSecondaryModal(false);
 };
+const popoverRef = useRef(null);
 
+const [position, setPosition] = useState({
+  top: 0,
+  left: 0,
+});
+
+useEffect(() => {
+  const updatePosition = () => {
+  if (anchorRef?.current) {
+    const rect = anchorRef.current.getBoundingClientRect();
+    const modalWidth = 420;
+    let left =
+      rect.left + rect.width / 2 - modalWidth / 2 - 60; 
+    if (left + modalWidth > window.innerWidth) {
+      left = window.innerWidth - modalWidth - 8;
+    }
+    left = Math.max(8, left);
+    let top = rect.bottom + 20;
+    if (top + 320 > window.innerHeight) {
+      top = rect.top - 320;
+    }
+    setPosition({
+      top,
+      left,
+    });
+  }
+};
+
+  if (showReferralModal) updatePosition();
+
+  window.addEventListener("resize", updatePosition);
+  return () => window.removeEventListener("resize", updatePosition);
+}, [showReferralModal]);
+
+useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (
+      popoverRef.current &&
+      !popoverRef.current.contains(event.target) &&
+      anchorRef.current &&
+      !anchorRef.current.contains(event.target)
+    ) {
+      setShowReferralModal(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+  return () =>
+    document.removeEventListener("mousedown", handleClickOutside);
+}, []);
+const [open, setOpen] = useState(false);
   return (
     <div className="investor-details-page">
 
@@ -222,19 +274,24 @@ const handleSecondarySave = () => {
   Referral Listing
 </button>
 <button
+  ref={anchorRef}
   className="btn-primary"
-  onClick={() => setShowReferralModal(true)}
+  onClick={() => setShowReferralModal((prev) => !prev)}
 >
   Add Referral
 </button>
 <button
   className="btn-success"
-  onClick={() => navigate("/investor/withdrawal")}
+  onClick={() => setOpen((prev) => !prev)} // ✅ toggle
 >
   Withdrawal
 </button>
-        </div>
-      </div>
+  <WithdrawalModal
+    isOpen={open}
+    onClose={() => setOpen(false)}
+  />
+  </div>
+</div>
 
       {/* Cards Grid */}
       <div className="details-grid">
@@ -333,9 +390,16 @@ const handleSecondarySave = () => {
 
       </div>
 {showReferralModal && (
-  <div className="referral-overlay">
-    <div className="referral-modal">
-
+  <div
+    ref={popoverRef}
+    className="referral-modal"
+    style={{
+      position: "fixed",
+      top: position.top,
+      left: position.left,
+      zIndex: 2000,
+    }}
+  >
       <h3>Add Referral</h3>
       <p className="modal-subtitle">Select Recipient</p>
 
@@ -383,7 +447,6 @@ const handleSecondarySave = () => {
       </div>
 
     </div>
-  </div>
 )}
 {showEmailAddModal && (
   <div className="modal-overlay">

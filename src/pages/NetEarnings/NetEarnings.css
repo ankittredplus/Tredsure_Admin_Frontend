@@ -113,9 +113,12 @@
   padding: 6px 14px;
   border-radius: 10px;
   color: rgba(255,255,255,0.7);
-}.pagination-left span {
+}
+
+.pagination-left span {
   color: white;   /* Make page numbers white */
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .pagination-left span:hover {

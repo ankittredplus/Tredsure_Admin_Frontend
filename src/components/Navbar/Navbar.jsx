@@ -55,6 +55,7 @@ const Navbar = ({ setSidebarOpen }) => {
     const isProfile = location.pathname === "/profile";
     const [searchQuery, setSearchQuery] = useState("");
     const isInvestorPage = location.pathname.startsWith("/investor");
+    const refereeData = location.state;
     return (
         <nav
           className={`navbar 
@@ -310,10 +311,52 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   </div>
                 )}   
 
+                {location.pathname.includes("referee") && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/standard")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Investor
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/details/individual")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Investor Details
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/referral-listing")}
+    >
+      <img src={DealIcon} className="crumb-icon" />
+      Referral Listing
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={InvestorIcon} className="crumb-icon" />
+      {location.state?.name || "Referee"}
+    </div>
+
+  </div>
+)}
+
                 {location.pathname === "/investor/standard" ? (
                   <h2 className="nav-title">Standard Investor</h2>
                 ) : (
-                  !isInvestorPage &&  
+                  !isInvestorPage &&
+                   !location.pathname.includes("referee") &&
                   !isVendorDetailsPage &&
                   !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
                   && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
