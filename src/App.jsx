@@ -76,6 +76,7 @@ function App() {
     <Route path="/vendor/unassured-vendors" element={<UnassuredVendors />} />
     <Route path="/vendor/blacklisted-vendors" element={<BlacklistedVendors />} />
     <Route path="/investor/referee" element={<Referee />} />
+    <Route path="/investor/details/master" element={<InvestorDetails />} />
   </Route>
 </Routes>
 

@@ -11,8 +11,11 @@ const InvestorDetails = () => {
 const anchorRef = useRef(null);
 const navigate = useNavigate();
 const location = useLocation();
-const mode = location.state?.mode || "view"; 
+const { mode, investor, type } = location.state || {};
 const investorData = location.state?.investor;
+const isMaster = type === "master";
+const isEdit = mode === "edit";
+const isView = mode === "view";
 const [showReferralModal, setShowReferralModal] = useState(false);
 const [selectedPerson, setSelectedPerson] = useState(null);
 const [search, setSearch] = useState("");
@@ -234,6 +237,8 @@ useEffect(() => {
     document.removeEventListener("mousedown", handleClickOutside);
 }, []);
 const [open, setOpen] = useState(false);
+const [showPersonal, setShowPersonal] = useState(true);
+const [showNetwork, setShowNetwork] = useState(true);
   return (
     <div className="investor-details-page">
 
@@ -250,7 +255,7 @@ const [open, setOpen] = useState(false);
               {investorData?.name || "NITISH SINHA"}
             </h2>
             <p className="user-type">
-              {investorData?.typeOfUser || "Individual"}
+              {isMaster ? "Master Investor" : (investorData?.typeOfUser || "Individual")}
             </p>
             <p><span className="label">Referred by</span>  Ananya Venkateshwari Iyer</p>
             <p><span className="label">Occupation</span>  Self-Employed</p>
@@ -259,78 +264,128 @@ const [open, setOpen] = useState(false);
             <p><span className="label">Product Invested In</span>  Invoice Discounting, Mutual Funds</p>
           </div>
         </div>
-<div className="profile-actions">
-<button
-  className="btn-secondary"
-  onClick={() => navigate("/investor/details/deals")}
->
-  List of Deals
-</button>
-<button
-  className="btn-secondary"
-  onClick={() => navigate("/investor/referral-listing")}
->
-  Referral Listing
-</button>
-<button
-  ref={anchorRef}
-  className="btn-primary"
-  onClick={() => setShowReferralModal((prev) => !prev)}
->
-  Add Referral
-</button>
-<button
-  className="btn-success"
-  onClick={() => setOpen((prev) => !prev)} // ✅ toggle
->
-  Withdrawal
-</button>
-  <WithdrawalModal
-    isOpen={open}
-    onClose={() => setOpen(false)}
-  />
-  </div>
-</div>
+       <div className="profile-actions">
+        {isMaster ? (
+          <>
+            <button className="btn-primary" onClick={() => navigate("/investor/details/deals")} >
+              List of Deals
+            </button>
+        
+            <button className="btn-primary">
+              Investor Listing
+            </button>
+        
+            <button className="btn-primary">
+              Add Investor
+            </button>
+        
+          </>
 
-      {/* Cards Grid */}
-      <div className="details-grid">
+         ) : (
+        
+          <>
+            <button
+              className="btn-primary"
+              onClick={() => navigate("/investor/details/deals")}
+            >
+              List of Deals
+            </button>
+        
+            <button
+              className="btn-primary"
+              onClick={() => navigate("/investor/referral-listing")}
+            >
+              Referral Listing
+            </button>
+        
+            <button
+              ref={anchorRef}
+              className="btn-primary"
+              onClick={() => setShowReferralModal((prev) => !prev)}
+            >
+              Add Referral
+            </button>
+        
+            <button
+              className="btn-success"
+              onClick={() => setOpen((prev) => !prev)}
+            >
+              Withdrawal
+            </button>
+          </>
+        )}
 
-        <div className="info-card">
+        <WithdrawalModal
+          isOpen={open}
+          onClose={() => setOpen(false)}
+        />
+       </div>
+      </div>
+
+      {/* Only for Master Investor */}
+      {isMaster && (
+        <div className="master-summary">
+          <div className="summary-box">
+            <p className="summary-title">Total Investors Under Master</p>
+            <h2>
+              1,284 <span className="growth">+86 This Month</span>
+            </h2>
+          </div>
+
+          <div className="summary-box">
+            <p className="summary-title">Pending KYC</p>
+            <h2>5</h2>
+          </div>
+        </div>
+      )}
+
+{/* Personal Section (ONLY for Master) */}
+{isMaster ? (
+  <>
+    <div
+      className="section-header"
+      onClick={() => setShowPersonal((prev) => !prev)}
+    >
+      <span className="section-title">Personal Details</span>
+      <span className="section-icon">
+        {showPersonal ? "⌃" : "⌄"}
+      </span>
+    </div>
+
+    {showPersonal && (
+    <div
+      className={`details-wrapper ${showPersonal ? "open" : "closed"}`}
+    >
+  <div className="details-grid">
+<div className="info-card">
           <h3 className="card-title">More Details about Investor</h3>
-
           <p><span className="label">Annual Income</span>  0 to 20 Lakh</p>
           <p><span className="label">Joining date</span>  12/09/2025</p>
-
           <div className="info-row">
-  <p><span className="label">Mail ID</span>  solankinimesh2711@gmail.com</p>
-
-  {mode === "edit" ? (
-    <button className="add-btn" onClick={() => setShowEmailAddModal(true)} >Add</button>
-  ) : (
-    <img src={VerifiedIcon} className="verified-icon" alt="verified" />
-  )}
-</div>
-
+            <p><span className="label">Mail ID</span>  solankinimesh2711@gmail.com</p>
+            {isEdit  ? (
+              <button className="add-btn" onClick={() => setShowEmailAddModal(true)} >Add</button>
+            ) : (
+              <img src={VerifiedIcon} className="verified-icon" alt="verified" />
+            )}
+          </div>
           <div className="info-row">
-  <p><span className="label">Contact no.</span>  1234567890</p>
-
-  {mode === "edit" ? (
-    <button
-  className="add-btn"
-  onClick={() => setShowPhoneAddModal(true)}
->
-  Add
-</button>
-  ) : (
-    <img src={VerifiedIcon} className="verified-icon" alt="verified" />
-  )}
-</div>
-
+          <p><span className="label">Contact no.</span>  1234567890</p>
+          {isEdit  ? (
+            <button
+          className="add-btn"
+          onClick={() => setShowPhoneAddModal(true)}
+        >
+        Add
+        </button>
+          ) : (
+            <img src={VerifiedIcon} className="verified-icon" alt="verified" />
+          )}
+        </div>
           <p><span className="label">Pan no.</span>  AAACH2702H</p>
           <p><span className="label">Aadhar Card no.</span>  AAACH2702H</p>
           <p><span className="label">Referral Code</span>  NIT723Y</p>
         </div>
-
         <div className="info-card">
           <h3 className="card-title">Primary Account Details</h3>
           <p><span className="label">Account Holder Name</span>  Jeet Shah</p>
@@ -339,12 +394,11 @@ const [open, setOpen] = useState(false);
           <p><span className="label">Account Number</span>  123456789102345</p>
           <p><span className="label">IFSC Code</span>  RATN0000100</p>
         </div>
-
         <div className="info-card">
   <div className="card-header">
     <h3 className="card-title">Secondary Account Details</h3>
 
-    {mode === "edit" && (
+    {isEdit  && (
       <img
         src={EditIcon}
         alt="edit"
@@ -359,8 +413,7 @@ const [open, setOpen] = useState(false);
   <p><span className="label">Bank Name</span>  Bank of India</p>
   <p><span className="label">Account Number</span>  123456789102345</p>
   <p><span className="label">IFSC Code</span>  RATN0000100</p>
-</div>
-
+        </div>
         <div className="info-card">
           <h3 className="card-title">Escrow Bank Details</h3>
           <p><span className="label">Account Holder Name</span>  Solanki Nimesh Rajindrabhai</p>
@@ -369,7 +422,6 @@ const [open, setOpen] = useState(false);
           <p><span className="label">Bank Account Number</span>  00013793192830</p>
           <p><span className="label">IFSC Code</span>  RATN0000100</p>
         </div>
-
         <div className="info-card">
           <h3 className="card-title">Financial Summary</h3>
           <p><span className="label">Earned Profit after TDS</span>  ₹11,20,000</p>
@@ -381,13 +433,131 @@ const [open, setOpen] = useState(false);
           <p><span className="label">Total Investment</span>  ₹11,20,000</p>
         </div>
 
+      </div>
+      </div>
+    )}
+    {/* Network Performance (ONLY for Master) */}
+{isMaster && (
+  <>
+    <div
+      className="section-header"
+      onClick={() => setShowNetwork((prev) => !prev)}
+    >
+      <span className="section-title">Network Performance</span>
+      <span className={`section-icon ${showNetwork ? "rotate" : ""}`}>
+        ⌃
+      </span>
+    </div>
+
+    <div className={`details-wrapper ${showNetwork ? "open" : "closed"}`}>
+      <div className="network-grid">
+
+        <div className="network-card">
+          <h3>Investors Financial Summary</h3>
+          <p><span>Total TDS deducted</span> - ₹11,20,000.00</p>
+          <p><span>Early Repayment count</span> - 05</p>
+          <p><span>Active Deal’s</span> - 05</p>
+          <p><span>Active Investment</span> - ₹11,20,000.00</p>
+          <p><span>Total Investment</span> - ₹11,20,000.00</p>
+        </div>
+
+        <div className="network-card">
+          <h3>Commission Summary</h3>
+          <p><span>Earned Profit after TDS</span> - ₹11,20,000.00</p>
+          <p><span>Upcoming Net Profit after TDS</span> - ₹11,20,000.00</p>
+          <p><span>This Month Commission after TDS</span> - ₹11,20,000.00</p>
+        </div>
+
+      </div>
+    </div>
+  </>
+)}
+  </>
+
+) : (
+  <div className="details-grid">
+   <div className="info-card">
+          <h3 className="card-title">More Details about Investor</h3>
+          <p><span className="label">Annual Income</span>  0 to 20 Lakh</p>
+          <p><span className="label">Joining date</span>  12/09/2025</p>
+          <div className="info-row">
+            <p><span className="label">Mail ID</span>  solankinimesh2711@gmail.com</p>
+            {isEdit  ? (
+              <button className="add-btn" onClick={() => setShowEmailAddModal(true)} >Add</button>
+            ) : (
+              <img src={VerifiedIcon} className="verified-icon" alt="verified" />
+            )}
+          </div>
+          <div className="info-row">
+          <p><span className="label">Contact no.</span>  1234567890</p>
+          {isEdit  ? (
+            <button
+          className="add-btn"
+          onClick={() => setShowPhoneAddModal(true)}
+        >
+        Add
+        </button>
+          ) : (
+            <img src={VerifiedIcon} className="verified-icon" alt="verified" />
+          )}
+        </div>
+          <p><span className="label">Pan no.</span>  AAACH2702H</p>
+          <p><span className="label">Aadhar Card no.</span>  AAACH2702H</p>
+          <p><span className="label">Referral Code</span>  NIT723Y</p>
+        </div>
+        <div className="info-card">
+          <h3 className="card-title">Primary Account Details</h3>
+          <p><span className="label">Account Holder Name</span>  Jeet Shah</p>
+          <p><span className="label">Bank Type</span>  Bank of India</p>
+          <p><span className="label">Bank Name</span>  Bank of India</p>
+          <p><span className="label">Account Number</span>  123456789102345</p>
+          <p><span className="label">IFSC Code</span>  RATN0000100</p>
+        </div>
+        <div className="info-card">
+  <div className="card-header">
+    <h3 className="card-title">Secondary Account Details</h3>
+
+    {isEdit  && (
+      <img
+        src={EditIcon}
+        alt="edit"
+        className="small-edit-icon"
+        onClick={() => setShowSecondaryModal(true)}
+      />
+    )}
+  </div>
+
+  <p><span className="label">Account Holder Name</span>  Jeet Shah</p>
+  <p><span className="label">Bank Type</span>  Bank of India</p>
+  <p><span className="label">Bank Name</span>  Bank of India</p>
+  <p><span className="label">Account Number</span>  123456789102345</p>
+  <p><span className="label">IFSC Code</span>  RATN0000100</p>
+        </div>
+        <div className="info-card">
+          <h3 className="card-title">Escrow Bank Details</h3>
+          <p><span className="label">Account Holder Name</span>  Solanki Nimesh Rajindrabhai</p>
+          <p><span className="label">Bank Name</span>  RBL</p>
+          <p><span className="label">Branch</span>  DLF Capitol-new Delhi</p>
+          <p><span className="label">Bank Account Number</span>  00013793192830</p>
+          <p><span className="label">IFSC Code</span>  RATN0000100</p>
+        </div>
+        <div className="info-card">
+          <h3 className="card-title">Financial Summary</h3>
+          <p><span className="label">Earned Profit after TDS</span>  ₹11,20,000</p>
+          <p><span className="label">Upcoming Net Profit after TDS</span> ₹11,20,000</p>
+          <p><span className="label">Wallet Balance</span>  ₹2,45,000</p>
+          <p><span className="label">Early Repayment count</span>  05</p>
+          <p><span className="label">Active Deal’s</span>  05</p>
+          <p><span className="label">Active Investment</span>  ₹11,20,000</p>
+          <p><span className="label">Total Investment</span>  ₹11,20,000</p>
+        </div>
         <div className="info-card">
           <h3 className="card-title">Referral Details</h3>
           <p><span className="label">Earned Referral Commission</span>  ₹11,20,000</p>
           <p><span className="label">Upcoming Referral Commission</span>  ₹11,20,000</p>
         </div>
-
-      </div>
+  </div>
+)}
 {showReferralModal && (
   <div
     ref={popoverRef}

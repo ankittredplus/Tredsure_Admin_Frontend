@@ -10,7 +10,7 @@ import EditIcon from "../../assets/images/edit.png";
 import DeleteIcon from "../../assets/images/delete.png";
 import InvestorIcon from "../../assets/images/investorIcon.png";
 const StandardInvestor = () => {
-  const [showReferralModal, setShowReferralModal] = useState(false);
+const [showReferralModal, setShowReferralModal] = useState(false);
 const [search, setSearch] = useState("");
 const [selectedPerson, setSelectedPerson] = useState(null);
 const recipients = [
@@ -286,6 +286,17 @@ const sortedInvestors = [...filteredInvestors].sort((a, b) => {
   };
 }, []);
 const [showConfirmModal, setShowConfirmModal] = useState(false);
+const handleEdit = (item) => {
+  navigate("/investor/details/master", {
+    state: { mode: "edit", investor: item, type: "master" }
+  });
+};
+
+const handleView = (item) => {
+  navigate("/investor/details/master", {
+    state: { mode: "view", investor: item, type: "master" }
+  });
+};
 
   return (
     <div className="standard-investor-page">
@@ -421,8 +432,15 @@ const [showConfirmModal, setShowConfirmModal] = useState(false);
               src={EditIcon}
               alt="edit"
               className="action-icon"
-            />
-            <span className="view-icon">👁</span>
+              onClick={() => handleEdit(item)}
+            />         
+            <span
+              className="view-icon"
+              onClick={() => handleView(item)}
+              style={{ cursor: "pointer" }}
+            >
+              👁
+            </span>
             <img
               src={DeleteIcon}
               alt="delete"
