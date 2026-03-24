@@ -193,9 +193,7 @@ thead th span {
   display: flex;
   align-items: center;
   gap: 6px;
- display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 0 clamp(12px, 1vw, 16px);
 
   border-radius: 20px;
@@ -505,13 +503,18 @@ tbody tr:hover {
 
 .investment-dropdown,
 .filter-input-wrapper {
-  width: clamp(130px, 14vw, 180px);
+  width: clamp(100px, 10vw, 140px);
+   display: flex;
+  align-items: center;
+  justify-content: center;  /* ✅ center everything */
 }
-
+.filter-input-wrapper {
+  margin-left: 10px; /* adjust: 8px / 12px / 16px */
+}
 /* Selected Button */
 .investment-dropdown .dropdown-selected {
   height: 40px;          /* slightly bigger */
-  padding: 0 18px;
+  padding: 0 10px;
   border-radius: 20px;
 
   display: flex;

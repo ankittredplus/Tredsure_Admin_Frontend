@@ -48,14 +48,14 @@ export const SidebarData = [
             { label: "Referrals", path: "/investor/referrals" },
         ],
     },
-
     {
         label: "Deal",
         icon: DealIcon,
         activeIcon: DealActiveIcon,
         children: [
-            { label: "Active Deals", path: "/deal/active" },
-            { label: "Closed Deals", path: "/deal/closed" },
+            { label: "Present Deals", path: "/deals/present" },
+            { label: "Past Deals", path: "/deals/past" },
+            { label: "Future Deals", path: "/deals/future" },
         ],
     },
     {

@@ -1,0 +1,19 @@
+.assured-row td {
+  color: #FACC15; /* Golden text */
+  font-weight: 500; /* optional but looks better */
+}
+
+.assured-row td,
+.assured-row .investor-link,
+.assured-row .view-icon {
+  color: #FACC15 !important;
+}
+
+.assured-row:hover td {
+  color: #FACC15 !important;
+}
+.assured-row .action-icon {
+  filter: brightness(0) saturate(100%)
+    invert(75%) sepia(85%) saturate(700%)
+    hue-rotate(5deg) brightness(95%) contrast(100%);
+}

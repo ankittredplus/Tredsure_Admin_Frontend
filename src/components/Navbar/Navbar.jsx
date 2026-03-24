@@ -31,15 +31,24 @@ const Navbar = ({ setSidebarOpen }) => {
     const isBroadcastOrNotification =
       location.pathname === "/broadcast-center" ||
       location.pathname === "/notification";
-    const formatTitle = (path) => {
-        const segments = path.split("/").filter(Boolean);
-        if (segments.length === 0) return "Dashboard";
+const formatTitle = (path) => {
+  const segments = path.split("/").filter(Boolean);
+  if (segments.length === 0) return "Dashboard";
 
-        let lastSegment = segments[segments.length - 1];
-        if (!isNaN(lastSegment)) lastSegment = segments[segments.length - 2];
+  // 👉 Custom fix for deals pages
+  if (segments[0] === "deals" && segments[1]) {
+    return `${segments[1]
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase())} Deals`;
+  }
 
-        return lastSegment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-    };
+  let lastSegment = segments[segments.length - 1];
+  if (!isNaN(lastSegment)) lastSegment = segments[segments.length - 2];
+
+  return lastSegment
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+};
     const getAddPath = (path) => {
         if (path.includes("vendor")) return "/vendors/create";
         if (path.includes("deal")) return "/add-deal";
@@ -60,6 +69,9 @@ const Navbar = ({ setSidebarOpen }) => {
             detail: rect,
           })
         );
+      } else if (currentPath === "/deals/present") {
+        navigate("/deals/create");
+      
       } else {
         navigate(getAddPath(location.pathname));
       }
@@ -786,6 +798,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 
                     {(currentPath === "/vendor/assured-vendors"
                         || currentPath === "/vendor/unassured-vendors"
+                        || currentPath === "/deals/present"
                         || currentPath === "/investor/master") &&
                         <div ref={addBtnRef} className="nav-icon nav-icon-add" onClick={handleAddClick}>
                             <img src={Add} alt="add" className="nav-img" />
@@ -798,10 +811,10 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                     </div>
 
                     <div className={`nav-icon ${currentPath.includes("calendar") ? "active-icon" : ""}`}>
-  <Link to="/calendar">
-    <img src={Calender} alt="calendar" className="nav-img" />
-  </Link>
-</div>
+                      <Link to="/calendar">
+                        <img src={Calender} alt="calendar" className="nav-img" />
+                      </Link>
+                    </div>
 
                     <div className={`nav-icon ${currentPath.includes("notification") ? "active-icon" : ""}`}>
                         <Link to="/notification">

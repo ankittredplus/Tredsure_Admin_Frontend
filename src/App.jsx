@@ -29,6 +29,9 @@ import Referee from "./pages/Investor/Referee";
 import InvestorListing from "./pages/Investor/InvestorListing";
 import ReferralInvestor from "./pages/ReferralInvestor/ReferralInvestor";
 import ReferralListingOfReferralInvestor from "./pages/ReferralInvestor/ReferralListingOfReferralInvestor";
+import DealsListing from "./pages/Deals/DealsListing";
+import DealDetail from "./pages/Deals/DealDetail";
+import CreateDeal from "./pages/Deals/CreateDeal/CreateDeal";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -86,6 +89,9 @@ function App() {
     <Route path="/investor/referral/details/deals" element={<InvestorDeals />} />
     <Route path="/investor/referral/listing" element={<ReferralListingOfReferralInvestor />} />
     <Route path="/investor/referral/listing/referee" element={<Referee />} />
+    <Route path="/deals/:type" element={<DealsListing />} />
+    <Route path="/deals/:type/:id" element={<DealDetail />} />
+    <Route path="/deals/create" element={<CreateDeal />} />
    </Route>
   </Routes>
   </Suspense>

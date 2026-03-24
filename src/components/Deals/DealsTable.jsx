@@ -1,0 +1,492 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+
+import SearchIcon from "../../assets/images/search.png";
+import SortIcon from "../../assets/images/sort.png";
+
+
+import DealRow from "./DealRow";
+
+const DealsTable = ({ data, type }) => {
+  const navigate = useNavigate();
+
+  // ================= STATE =================
+  const [tableData, setTableData] = useState(data);
+  const [nameFilter, setNameFilter] = useState("");
+  const [sortConfig, setSortConfig] = useState({
+      key: "dateOfDeal",
+      order: "asc",
+        });
+
+  const [fromDate, setFromDate] = useState(new Date(2025, 0, 1));
+  const [toDate, setToDate] = useState(new Date(2025, 11, 31));
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
+
+  const [amountDropdownOpen, setAmountDropdownOpen] = useState(false);
+  const [selectedAmountRange, setSelectedAmountRange] = useState("");
+  const [unsoldDropdownOpen, setUnsoldDropdownOpen] = useState(false);
+const [selectedUnsoldRange, setSelectedUnsoldRange] = useState("");
+
+const [soldDropdownOpen, setSoldDropdownOpen] = useState(false);
+const [selectedSoldRange, setSelectedSoldRange] = useState("");
+
+const [dealDateOpen, setDealDateOpen] = useState(false);
+const [repaymentOpen, setRepaymentOpen] = useState(false);
+
+const [dealFrom, setDealFrom] = useState(null);
+const [dealTo, setDealTo] = useState(null);
+
+const [repayFrom, setRepayFrom] = useState(null);
+const [repayTo, setRepayTo] = useState(null);
+
+  // ================= HELPERS =================
+
+const formatDate = (date) => {
+  if (!date) return "Select Date";
+  return date.toLocaleDateString("en-GB");
+};
+
+const matchDateRange = (dateStr, from, to) => {
+  if (!dateStr) return true;
+
+  const d = parseDate(dateStr);
+
+  if (from && d < from) return false;
+  if (to && d > to) return false;
+
+  return true;
+};
+  const toggleSort = (key) => {
+  setSortConfig((prev) => ({
+    key,
+    order: prev.key === key && prev.order === "asc" ? "desc" : "asc",
+  }));
+};
+
+  const getNumeric = (val) => {
+  if (typeof val === "number") return val;
+  if (!val) return 0;
+
+  return parseFloat(val.toString().replace(/[₹,]/g, ""));
+};
+
+const matchRange = (amount, range) => {
+  if (!range) return true;
+
+  const value = getNumeric(amount);
+
+  switch (range) {
+    case "₹0 - ₹1 Lakh":
+      return value <= 100000;
+
+    case "₹1 Lakh - ₹5 Lakh":
+      return value > 100000 && value <= 500000;
+
+    case "₹5 Lakh - ₹25 Lakh":
+      return value > 500000 && value <= 2500000;
+
+    case "₹25 Lakh - ₹1 Crore":
+      return value > 2500000 && value <= 10000000;
+
+    case "₹1 Crore & Above":
+      return value > 10000000;
+
+    default:
+      return true;
+  }
+};
+  const parseDate = (dateStr) => {
+  if (!dateStr) return null;
+  return new Date(dateStr.split("/").reverse().join("-"));
+};
+const matchDate = (dateStr) => {
+  const d = parseDate(dateStr);
+  if (!d) return false;
+
+  return d >= fromDate && d <= toDate;
+};
+const filtered = tableData.filter((d) =>
+  d.name.toLowerCase().includes(nameFilter.toLowerCase()) &&
+  matchRange(d.dealAmount, selectedAmountRange) &&
+  matchRange(d.unsoldAmount, selectedUnsoldRange) &&
+  matchRange(d.soldAmount, selectedSoldRange) &&
+  matchDate(d.dateOfDeal) && 
+  matchDateRange(d.dateOfDeal, dealFrom, dealTo) && 
+  matchDateRange(d.repaymentDate, repayFrom, repayTo) 
+);
+const sorted = [...filtered].sort((a, b) => {
+  let valA, valB;
+
+  if (sortConfig.key === "dateOfDeal") {
+    valA = parseDate(a.dateOfDeal);
+    valB = parseDate(b.dateOfDeal);
+  } else if (sortConfig.key === "repayment") {
+    valA = parseDate(a.repaymentDate);
+    valB = parseDate(b.repaymentDate);
+  }
+
+  if (!valA || !valB) return 0;
+
+  return sortConfig.order === "asc" ? valA - valB : valB - valA;
+});
+  
+
+  // ================= PAGINATION =================
+  const totalItems = sorted.length;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+  const paginated = sorted.slice(startIndex, endIndex);
+
+  const amountRanges = [
+    "₹0 - ₹1 Lakh",
+    "₹1 Lakh - ₹5 Lakh",
+    "₹5 Lakh - ₹25 Lakh",
+    "₹25 Lakh - ₹1 Crore",
+    "₹1 Crore & Above",
+  ];
+useEffect(() => {
+  if (dealFrom && dealTo) {
+    setDealDateOpen(false);
+  }
+}, [dealFrom, dealTo]);
+useEffect(() => {
+  if (repayFrom && repayTo) {     
+    setRepaymentOpen(false);
+  }
+}, [repayFrom, repayTo]);
+const handleDelete = (id) => {
+  setTableData((prev) => prev.filter((item) => item.id !== id));
+};
+useEffect(() => {
+  setTableData(data);
+}, [data]);
+  return (
+    <>
+      {/* TABLE */}
+      <div className="si-table-card">
+        <table>
+          <thead>
+            <tr className="th-row">
+
+              <th><div className="th-content"><span>Sr no.</span></div></th>
+
+              <th>
+                <div className="th-content">
+                  <span>Name</span>
+                  <div className="filter-input-wrapper">
+                    <img src={SearchIcon} className="filter-icon" />
+                    <input
+                      className="table-filter"
+                      placeholder="Search..."
+                      value={nameFilter}
+                      onChange={(e) => setNameFilter(e.target.value)}
+                    />
+                  </div>
+                </div>
+              </th>
+
+              <th className="sortable" onClick={() => toggleSort("dateOfDeal")}>
+  <div className="th-content">
+    
+    {/* TOP: LABEL + SORT */}
+    <span className="th-label">
+      Date of Deal
+      <img
+        src={SortIcon}
+        alt="sort"
+        className={`sort-img ${
+          sortConfig.key === "dateOfDeal" ? sortConfig.order : ""
+        }`}
+      />
+    </span>
+
+    {/* 🔥 NEW: DATE RANGE DROPDOWN */}
+    <div className="investment-dropdown">
+      <div
+        className="dropdown-selected"
+        onClick={(e) => {
+          e.stopPropagation();
+          setDealDateOpen((p) => !p);
+          setRepaymentOpen(false);
+        }}
+      >
+        {dealFrom && dealTo
+          ? `${formatDate(dealFrom)} ⇄ ${formatDate(dealTo)}`
+          : "Select Date"}
+        <span className="arrow">⌄</span>
+      </div>
+
+     {dealDateOpen && (
+  <div className="investment-popup">
+
+    <DatePicker
+      selected={dealFrom}
+      onChange={(date) => setDealFrom(date)}
+      selectsStart
+      startDate={dealFrom}
+      endDate={dealTo}
+      placeholderText="From Date"
+      dateFormat="dd/MM/yyyy"
+      className="date-input"
+    />
+
+    <DatePicker
+      selected={dealTo}
+      onChange={(date) => setDealTo(date)}
+      selectsEnd
+      startDate={dealFrom}
+      endDate={dealTo}
+      minDate={dealFrom}
+      placeholderText="To Date"
+      dateFormat="dd/MM/yyyy"
+      className="date-input"
+    />
+
+  </div>
+)}
+    </div>
+
+  </div>
+</th>
+
+              <th>
+                <div className="th-content">
+                  <span className="column-title">Deal Amount</span>
+
+                  <div className="investment-dropdown">
+                    <div
+                      className="dropdown-selected"
+                      onClick={() => setAmountDropdownOpen((p) => !p)}
+                    >
+                      {selectedAmountRange || "Select Range"}
+                      <span className="arrow">⌄</span>
+                    </div>
+
+                    {amountDropdownOpen && (
+                      <div className="investment-popup">
+                        {amountRanges.map((range) => (
+                          <div
+                            key={range}
+                            className={`investment-item ${
+                              selectedAmountRange === range ? "active" : ""
+                            }`}
+                            onClick={() => {
+                              setSelectedAmountRange(range);
+                              setAmountDropdownOpen(false);
+                            }}
+                          >
+                            {range}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </th>
+
+              <th>
+  <div className="th-content">
+    <span className="column-title">Unsold Amount</span>
+
+    <div className="investment-dropdown">
+      <div
+        className="dropdown-selected"
+        onClick={() => setUnsoldDropdownOpen((p) => !p)}
+      >
+        {selectedUnsoldRange || "Select Range"}
+        <span className="arrow">⌄</span>
+      </div>
+
+      {unsoldDropdownOpen && (
+        <div className="investment-popup">
+          {amountRanges.map((range) => (
+            <div
+              key={range}
+              className={`investment-item ${
+                selectedUnsoldRange === range ? "active" : ""
+              }`}
+              onClick={() => {
+                setSelectedUnsoldRange(range);
+                setUnsoldDropdownOpen(false);
+                setCurrentPage(1);
+              }}
+            >
+              {range}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</th>
+              <th>
+  <div className="th-content">
+    <span className="column-title">Sold Amount</span>
+
+    <div className="investment-dropdown">
+      <div
+        className="dropdown-selected"
+        onClick={() => setSoldDropdownOpen((p) => !p)}
+      >
+        {selectedSoldRange || "Select Range"}
+        <span className="arrow">⌄</span>
+      </div>
+
+      {soldDropdownOpen && (
+        <div className="investment-popup">
+          {amountRanges.map((range) => (
+            <div
+              key={range}
+              className={`investment-item ${
+                selectedSoldRange === range ? "active" : ""
+              }`}
+              onClick={() => {
+                setSelectedSoldRange(range);
+                setSoldDropdownOpen(false);
+                setCurrentPage(1);
+              }}
+            >
+              {range}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</th>
+<th className="sortable" onClick={() => toggleSort("repayment")}>
+  <div className="th-content">
+
+    <span className="th-label">
+      Repayment
+      <img
+        src={SortIcon}
+        alt="sort"
+        className={`sort-img ${
+          sortConfig.key === "repayment" ? sortConfig.order : ""
+        }`}
+      />
+    </span>
+
+    <div className="investment-dropdown">
+      <div
+        className="dropdown-selected"
+        onClick={(e) => {
+          e.stopPropagation(); 
+          setRepaymentOpen((p) => !p);
+          setDealDateOpen(false);
+        }}
+      >
+        {repayFrom && repayTo
+          ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
+          : "Select Date"}
+        <span className="arrow">⌄</span>
+      </div>
+
+     {repaymentOpen && (
+  <div className="investment-popup">
+
+    <DatePicker
+      selected={repayFrom}
+      onChange={(date) => setRepayFrom(date)}
+      selectsStart
+      startDate={repayFrom}
+      endDate={repayTo}
+      placeholderText="From Date"
+      dateFormat="dd/MM/yyyy"
+      className="date-input"
+    />
+
+    <DatePicker
+      selected={repayTo}
+      onChange={(date) => setRepayTo(date)}
+      selectsEnd
+      startDate={repayFrom}
+      endDate={repayTo}
+      minDate={repayFrom}
+      placeholderText="To Date"
+      dateFormat="dd/MM/yyyy"
+      className="date-input"
+    />
+
+  </div>
+)}
+    </div>
+
+  </div>
+</th>
+              <th><div className="th-content"><span>Investor</span></div></th>
+              <th><div className="th-content"><span>Expiry Days</span></div></th>
+              <th><div className="th-content"><span>Deal Days</span></div></th>
+
+              <th><div className="th-content"><span>Action</span></div></th>
+            </tr>
+          </thead>
+
+            <tbody>
+              {paginated.map((item, i) => (
+                <DealRow
+                  key={i}
+                  item={item}
+                  type={type}
+                  onDelete={handleDelete}
+                />
+              ))}
+            </tbody>
+        </table>
+      </div>
+
+      {/* PAGINATION (EXACT SAME) */}
+      <div className="si-pagination">
+        <div className="pagination-controls">
+          <button className="page-btn">«</button>
+
+          <button
+            className="page-btn"
+            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+          >
+            ‹
+          </button>
+
+          <span className="page-number active">{currentPage}</span>
+
+          <button
+            className="page-btn"
+            onClick={() =>
+              setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
+            }
+          >
+            ›
+          </button>
+
+          <button className="page-btn">»</button>
+        </div>
+
+        <div className="items-per-page">
+          <select
+            value={itemsPerPage}
+            onChange={(e) => {
+              setItemsPerPage(Number(e.target.value));
+              setCurrentPage(1);
+            }}
+          >
+            <option value={50}>50</option>
+            <option value={25}>25</option>
+            <option value={10}>10</option>
+          </select>
+          <span>Items Per Page</span>
+        </div>
+
+        <div className="page-counter">
+          {endIndex}/{totalItems}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default DealsTable;
