@@ -130,10 +130,12 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                                     }}
                                 >
                                     <div className="menu-left">
-                                        <img 
-  src={isActive ? item.activeIcon : item.icon} 
-  className="menu-icon" 
-/>
+                                        <div className="icon-wrapper">
+                                          <img 
+                                            src={isActive ? item.activeIcon : item.icon} 
+                                            className="menu-icon" 
+                                          />
+                                        </div>
                                         <span className="menu-label">{item.label}</span>
                                     </div>
 

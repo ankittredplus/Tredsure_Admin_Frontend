@@ -322,10 +322,95 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+{/* ===== REFERRAL DETAILS ===== */}
+{location.pathname === "/investor/details/referrals" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor Detail
+    </div>
+
+  </div>
+)}
+
+{/* ===== REFERRAL DEALS ===== */}
+{location.pathname === "/investor/referral/details/deals" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/details/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor Detail
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={DealIcon} className="crumb-icon" />
+      List of Deals
+    </div>
+
+  </div>
+)}
+
+{/* ===== REFERRAL LISTING ===== */}
+{location.pathname === "/investor/referral/listing" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/details/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor Detail
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Listing
+    </div>
+
+  </div>
+)}
 
 
                 {location.pathname === "/investor/details/deals" &&
-location.state?.type !== "master" && (
+                  location.state?.type !== "master" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -333,7 +418,7 @@ location.state?.type !== "master" && (
                       onClick={() => navigate("/investor/standard")}
                     >
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor
+                      Standard Investor
                     </div>                               
                 
                     <span className="crumb-arrow">›</span>
@@ -343,7 +428,7 @@ location.state?.type !== "master" && (
                       onClick={() => navigate("/investor/details/individual")}
                     >
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor Details
+                      Standard Investor Details
                     </div>
                 
                     <span className="crumb-arrow">›</span>
@@ -364,14 +449,14 @@ location.state?.type !== "master" && (
                       onClick={() => navigate("/investor/standard")}
                     >
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor
+                       Standard Investor
                     </div>
                 
                     <span className="crumb-arrow">›</span>
                 
                     <div className="crumb active">
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor Details
+                      Standard Investor Details
                     </div>
                 
                   </div>
@@ -381,12 +466,12 @@ location.state?.type !== "master" && (
                   <div className="breadcrumb-pill">
                     <div className="crumb clickable" onClick={() => navigate("/investor/standard")}>
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor
+                      Standard Investor
                     </div>                               
                     <span className="crumb-arrow">›</span>
                     <div className="crumb clickable" onClick={() => navigate("/investor/details/company")}>
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor Details
+                      Standard Investor Details
                     </div>
                     <span className="crumb-arrow">›</span>
                     <div className="crumb active">
@@ -403,7 +488,7 @@ location.state?.type !== "master" && (
                       onClick={() => navigate("/investor/standard")}
                     >
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor
+                      Standard Investor
                     </div>                               
                     <span className="crumb-arrow">›</span>
                     <div
@@ -411,7 +496,7 @@ location.state?.type !== "master" && (
                       onClick={() => navigate("/investor/details/individual")}
                     >
                       <img src={InvestorIcon} className="crumb-icon" />
-                      Investor Details
+                      Standard Investor Details
                     </div>
                     <span className="crumb-arrow">›</span>
                     <div className="crumb active">
@@ -421,7 +506,48 @@ location.state?.type !== "master" && (
                   </div>
                 )}   
 
-                {location.pathname.includes("referee") && (
+{location.pathname === "/investor/referral/listing/referee" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/details/referrals")}
+    >
+      <img src={InvestorIcon} className="crumb-icon" />
+      Referral Investor Detail
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/investor/referral/listing")}
+    >
+      <img src={DealIcon} className="crumb-icon" />
+      Referral Listing
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={InvestorIcon} className="crumb-icon" />
+      {location.state?.referee?.name || "Referee"}
+    </div>
+
+  </div>
+)}
+
+{location.pathname === "/investor/referral-listing/referee" && (
   <div className="breadcrumb-pill">
 
     <div
@@ -429,7 +555,7 @@ location.state?.type !== "master" && (
       onClick={() => navigate("/investor/standard")}
     >
       <img src={InvestorIcon} className="crumb-icon" />
-      Investor
+       Standard Investor
     </div>
 
     <span className="crumb-arrow">›</span>
@@ -439,7 +565,7 @@ location.state?.type !== "master" && (
       onClick={() => navigate("/investor/details/individual")}
     >
       <img src={InvestorIcon} className="crumb-icon" />
-      Investor Details
+       Standard Investor Details
     </div>
 
     <span className="crumb-arrow">›</span>
@@ -461,6 +587,7 @@ location.state?.type !== "master" && (
 
   </div>
 )}
+
 
                 {location.pathname === "/investor/standard" ? (
                   <h2 className="nav-title">Standard Investor</h2>

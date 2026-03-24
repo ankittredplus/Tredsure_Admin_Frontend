@@ -564,7 +564,7 @@ const handleView = (item) => {
   style={{ justifyContent: "flex-start", gap: "10px" }}
 >
   <img
-    src={InvestorIcon}  // 👈 your image import
+    src={InvestorIcon}  
     alt="investor"
     style={{ width: "16px", height: "16px" }}
   />

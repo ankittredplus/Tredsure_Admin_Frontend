@@ -191,7 +191,19 @@ const toggleJoiningFilter = () => {
 };
 const handleView = (row) => {
   console.log("View:", row);
-  navigate("/investor/referee", { state: row });
+
+  // 👉 Check which flow user is in
+  if (location.pathname.includes("/investor/referral/listing")) {
+    // 🟣 Referral flow
+    navigate("/investor/referral/listing/referee", {
+      state: { referee: row }
+    });
+  } else {
+    // 🟢 Standard flow
+    navigate("/investor/referral-listing/referee", {
+      state: row
+    });
+  }
 };
 
 const handleDelete = (id) => {

@@ -6,12 +6,18 @@ import EditIcon from "../../assets/images/edit.png";
 import EmailIcon from "../../assets/images/emailblack.png"; 
 import CallCallingIcon from "../../assets/images/callcalling.png";
 import WithdrawalModal from "../../components/WithdrawalModal/WithdrawalModal";
-
+import InvestorIcon from "../../assets/images/InvestorIcon.png";
 const InvestorDetails = () => {
 const anchorRef = useRef(null);
 const navigate = useNavigate();
 const location = useLocation();
-const { mode, investor, type } = location.state || {};
+const path = location.pathname;
+const type = path.includes("referrals")
+  ? "referral"
+  : path.includes("master")
+  ? "master"
+  : "standard";
+const { mode, investor } = location.state || {};
 const investorData = location.state?.investor;
 const isMaster = type === "master";
 const isReferral = type === "referral";
@@ -290,7 +296,7 @@ useEffect(() => {
     document.body.style.overflow = "auto"; 
   };
 }, [showReferralModal]);
-
+const [showConfirmModal, setShowConfirmModal] = useState(false);
   return (
     <div className="investor-details-page">
 
@@ -718,7 +724,10 @@ useEffect(() => {
       <div className="modal-actions">
         <button
           className="add-person-btn"
-          onClick={() => setShowReferralModal(false)}
+          onClick={() => {
+            setShowReferralModal(false);   
+            setShowConfirmModal(true);  
+          }}
           disabled={!selectedPerson}
         >
           {isMaster ? "Add Investor" : "Add Your Person"}
@@ -726,13 +735,62 @@ useEffect(() => {
 
         <button
           className="modal-cancel"
-          onClick={() => setShowReferralModal(false)}
+          onClick={() => {
+            setShowReferralModal(false);
+            setSelectedPerson(null);
+          }}
         >
           Cancel
         </button>
       </div>
 
     </div>
+)}
+{showConfirmModal && (
+  <div
+    className="referral-modal"
+    style={{
+      position: "fixed",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      zIndex: 3000,
+    }}
+  >
+    <h2 style={{ textAlign: "center", marginBottom: "10px", fontWeight: "bold", fontSize: "24px" }}>
+      Are you sure you want to add this investor to the Master Investor list?
+    </h2>
+    <div
+      className="recipient-item selected"
+      style={{ justifyContent: "flex-start", gap: "10px" }}
+    >
+      <img
+          src={InvestorIcon} 
+          alt="investor"
+          style={{ width: "16px", height: "16px" }}
+        />
+      {selectedPerson}
+    </div>
+
+    <div className="modal-actions">
+      <button
+        className="add-person-btn"
+        onClick={() => {
+          setShowConfirmModal(false);
+          setSelectedPerson(null);
+        }}
+      >
+        Confirm
+      </button>
+
+      <button
+        className="modal-cancel"
+        onClick={() => setShowConfirmModal(false)}
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
 )}
 {showEmailAddModal && (
   <div className="modal-overlay">

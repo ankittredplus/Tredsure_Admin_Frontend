@@ -4,7 +4,10 @@ import { useLocation } from "react-router-dom";
 
 const Referee = () => {
   const location = useLocation();
-  const data = location.state;
+  const refereeData = location.state?.referee || location.state;
+  if (!refereeData) {
+    return <div>No Data Found</div>;
+  }
   const dealsData = Array.from({ length: 15 }, (_, i) => ({
     id: (i + 1).toString().padStart(2, "0"),
     dealDate: `${(i + 1).toString().padStart(2, "0")}/03/2025`,

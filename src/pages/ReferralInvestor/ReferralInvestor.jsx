@@ -495,9 +495,8 @@ const ReferralInvestor = () => {
   alt="edit"
   className="action-icon"
   onClick={() =>
-    navigate("/investor/details/master", {
+    navigate("/investor/details/referrals", {
   state: {
-    type: "referral",
     mode: "edit",
     investor: item
   }
@@ -507,9 +506,8 @@ const ReferralInvestor = () => {
 <span
   className="view-icon"
   onClick={() =>
-    navigate("/investor/details/master", {
-  state: {
-    type: "referral",   
+    navigate("/investor/details/referrals", {
+  state: {  
     mode: "view",
     investor: item
   }

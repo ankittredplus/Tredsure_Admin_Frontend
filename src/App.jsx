@@ -28,6 +28,7 @@ import BlacklistedVendors from "./pages/BlacklistedVendors/BlacklistedVendors";
 import Referee from "./pages/Investor/Referee";
 import InvestorListing from "./pages/Investor/InvestorListing";
 import ReferralInvestor from "./pages/ReferralInvestor/ReferralInvestor";
+import ReferralListingOfReferralInvestor from "./pages/ReferralInvestor/ReferralListingOfReferralInvestor";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -68,7 +69,7 @@ function App() {
     <Route path="/investor/details/nri" element={<InvestorDetailsNRI />} />
     <Route path="/investor/details/deals" element={<InvestorDeals />} />
     <Route path="/investor/submission" element={<InvestorSubmission />} />
-    <Route path="/investor/referral-listing"     element={<ReferralListing />} />
+    <Route path="/investor/referral-listing" element={<ReferralListing />} />
     <Route path="/profile" element={<Profile />} />
     <Route path="/investor/master" element={<MasterInvestor />} />
     <Route path="/broadcast-history" element={<BroadcastHistory />} />
@@ -77,13 +78,14 @@ function App() {
     <Route path="/Calendar" element={<CalendarPage />} />      
     <Route path="/vendor/unassured-vendors" element={<UnassuredVendors />} />
     <Route path="/vendor/blacklisted-vendors" element={<BlacklistedVendors />} />
-    <Route path="/investor/referee" element={<Referee />} />
+    <Route path="/investor/referral-listing/referee" element={<Referee />} />
     <Route path="/investor/details/master" element={<InvestorDetails />} />
     <Route path="/investor/details/referrals" element={<InvestorDetails />} />
     <Route path="/investor/listing" element={<InvestorListing />} />
     <Route path="/investor/referrals" element={<ReferralInvestor />} />
     <Route path="/investor/referral/details/deals" element={<InvestorDeals />} />
-    <Route path="/investor/referral/listing" element={<ReferralInvestor />} />
+    <Route path="/investor/referral/listing" element={<ReferralListingOfReferralInvestor />} />
+    <Route path="/investor/referral/listing/referee" element={<Referee />} />
    </Route>
   </Routes>
   </Suspense>
