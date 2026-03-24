@@ -26,6 +26,8 @@ import CalendarPage from "./pages/Calendar/CalendarPage";
 import UnassuredVendors from "./pages/UnassuredVendors/UnassuredVendors";
 import BlacklistedVendors from "./pages/BlacklistedVendors/BlacklistedVendors";
 import Referee from "./pages/Investor/Referee";
+import InvestorListing from "./pages/Investor/InvestorListing";
+import ReferralInvestor from "./pages/ReferralInvestor/ReferralInvestor";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -77,11 +79,15 @@ function App() {
     <Route path="/vendor/blacklisted-vendors" element={<BlacklistedVendors />} />
     <Route path="/investor/referee" element={<Referee />} />
     <Route path="/investor/details/master" element={<InvestorDetails />} />
-  </Route>
-</Routes>
-
-      </Suspense>
-    </Router>
+    <Route path="/investor/details/referrals" element={<InvestorDetails />} />
+    <Route path="/investor/listing" element={<InvestorListing />} />
+    <Route path="/investor/referrals" element={<ReferralInvestor />} />
+    <Route path="/investor/referral/details/deals" element={<InvestorDeals />} />
+    <Route path="/investor/referral/listing" element={<ReferralInvestor />} />
+   </Route>
+  </Routes>
+  </Suspense>
+</Router>
   );
 }
 

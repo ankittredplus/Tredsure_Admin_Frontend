@@ -26,20 +26,6 @@ const recipients = [
   "Sneha Patil",
 ];
 const popoverRef = useRef(null);
-const openModal = (e) => {
-  const rect = e.detail;
-
-  const modalWidth = 320; // 🔥 adjust based on your modal width
-
-  const left = rect.left + rect.width / 2 - modalWidth / 2;
-
-  setPosition({
-    top: rect.bottom + 10, // 👇 below button
-    left: left,
-  });
-
-  setShowReferralModal((prev) => !prev);
-};
 
 useEffect(() => {
   const handleClickOutside = (event) => {

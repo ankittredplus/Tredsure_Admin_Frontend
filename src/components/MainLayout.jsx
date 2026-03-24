@@ -11,6 +11,7 @@ const MainLayout = () => {
   /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/\w+(\/.*)?$/;
   const hideSidebar =
   location.pathname.includes("/investor/details") ||
+  location.pathname.includes("/investor/listing") ||
   location.pathname.includes("/investor/submission") ||
   location.pathname.includes("/investor/referral-listing")||
   location.pathname.includes("/referee")||

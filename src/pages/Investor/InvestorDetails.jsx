@@ -14,6 +14,7 @@ const location = useLocation();
 const { mode, investor, type } = location.state || {};
 const investorData = location.state?.investor;
 const isMaster = type === "master";
+const isReferral = type === "referral";
 const isEdit = mode === "edit";
 const isView = mode === "view";
 const [showReferralModal, setShowReferralModal] = useState(false);
@@ -46,7 +47,24 @@ const recipients = [
   "Makwana Vipul Bhikhubhai",
   "Solanki Ankit Nimeshbhai",
 ];
-const filteredRecipients = recipients.filter((name) =>
+const masterInvestors = [
+  "Swathi Devi Kanithai",
+  "Rahul Sharma",
+  "Priya Patel",
+  "Amit Verma",
+  "Neha Singh",
+  "Arjun Reddy",
+  "Kavita Nair",
+  "Vikram Desai",
+  "Anjali Gupta",
+  "Rohit Agarwal",
+  "Sneha Iyer",
+  "Karan Malhotra",
+  "Pooja Shah",
+  "Manish Jain",
+  "Deepak Kulkarni"
+];
+const filteredList = (isMaster ? masterInvestors : recipients).filter((name) =>
   name.toLowerCase().includes(search.toLowerCase())
 );
 const [otpType, setOtpType] = useState(null);
@@ -239,6 +257,40 @@ useEffect(() => {
 const [open, setOpen] = useState(false);
 const [showPersonal, setShowPersonal] = useState(true);
 const [showNetwork, setShowNetwork] = useState(true);
+useEffect(() => {
+  const openModal = (e) => {
+    const rect = e.detail;
+
+    const modalWidth = 320;
+
+    const left = rect.left + rect.width / 2 - modalWidth / 2;
+
+    setPosition({
+      top: rect.bottom + 8, // below button
+      left: left,
+    });
+
+    setShowReferralModal((prev) => !prev);
+  };
+
+  window.addEventListener("openMasterModal", openModal);
+
+  return () => {
+    window.removeEventListener("openMasterModal", openModal);
+  };
+}, []);
+useEffect(() => {
+  if (showReferralModal) {
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "auto"; 
+  }
+
+  return () => {
+    document.body.style.overflow = "auto"; 
+  };
+}, [showReferralModal]);
+
   return (
     <div className="investor-details-page">
 
@@ -254,9 +306,13 @@ const [showNetwork, setShowNetwork] = useState(true);
             <h2 className="profile-name">
               {investorData?.name || "NITISH SINHA"}
             </h2>
-            <p className="user-type">
-              {isMaster ? "Master Investor" : (investorData?.typeOfUser || "Individual")}
-            </p>
+<p className="user-type">
+  {isMaster
+    ? "Master Investor"
+    : isReferral
+    ? "Referral Investor"
+    : (investorData?.typeOfUser || "Individual")}
+</p>
             <p><span className="label">Referred by</span>  Ananya Venkateshwari Iyer</p>
             <p><span className="label">Occupation</span>  Self-Employed</p>
             <p><span className="label">SLA Signed</span>  Yes</p>
@@ -267,26 +323,81 @@ const [showNetwork, setShowNetwork] = useState(true);
        <div className="profile-actions">
         {isMaster ? (
           <>
-            <button className="btn-primary" onClick={() => navigate("/investor/details/deals")} >
+            <button className="btn-primary" onClick={() => navigate("/investor/details/deals", {
+              state: { type: "master" }
+            })} >
               List of Deals
             </button>
         
-            <button className="btn-primary">
+            <button className="btn-primary" onClick={() => navigate("/investor/listing", {
+              state: { type: "master" }
+            })}>
               Investor Listing
             </button>
         
-            <button className="btn-primary">
+            <button
+              ref={anchorRef}
+              className="btn-primary"
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+              
+                window.dispatchEvent(
+                  new CustomEvent("openMasterModal", {
+                    detail: rect,
+                  })
+                );
+              }}
+            >
               Add Investor
             </button>
         
           </>
 
-         ) : (
+          ) : isReferral ? (
+            <>
+              <button
+                className="btn-primary"
+                onClick={() =>
+                  navigate("/investor/referral/details/deals", {
+                    state: { type: "referral" }
+                  })
+                }
+              >
+                List of Deals
+              </button>
+              
+              <button
+                className="btn-primary"
+                onClick={() => navigate("/investor/referral/listing")}
+              >
+                Referral Listing
+              </button>
+              
+              <button
+                ref={anchorRef}
+                className="btn-primary"
+                onClick={() => setShowReferralModal((prev) => !prev)}
+              >
+                Add Referral
+              </button>
+
+              <button
+                className="btn-success"
+                onClick={() => setOpen((prev) => !prev)}
+              >
+                Withdrawal
+              </button>
+
+            </>
+
+          ) : (
         
           <>
             <button
               className="btn-primary"
-              onClick={() => navigate("/investor/details/deals")}
+              onClick={() => navigate("/investor/details/deals", {
+                state: { type: "standard" }
+              })}
             >
               List of Deals
             </button>
@@ -569,18 +680,24 @@ const [showNetwork, setShowNetwork] = useState(true);
       zIndex: 2000,
     }}
   >
-      <h3>Add Referral</h3>
-      <p className="modal-subtitle">Select Recipient</p>
+      <h3>
+  {isMaster ? "Add Investor in Master Investor" : "Add Referral"}
+</h3>
+      <p className="modal-subtitle">
+  {isMaster ? "Select Investor" : "Select Recipient"}
+</p>
 
       <input
         className="recipient-search"
-        placeholder="Search Recipient Name"
+        placeholder={
+          isMaster ? "Search Investor Name" : "Search Recipient Name"
+        }
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
 
       <div className="recipient-list">
-        {filteredRecipients.map((name) => (
+        {filteredList.map((name) => (
           <div
             key={name}
             className={`recipient-item ${
@@ -604,7 +721,7 @@ const [showNetwork, setShowNetwork] = useState(true);
           onClick={() => setShowReferralModal(false)}
           disabled={!selectedPerson}
         >
-          Add Your Person
+          {isMaster ? "Add Investor" : "Add Your Person"}
         </button>
 
         <button
