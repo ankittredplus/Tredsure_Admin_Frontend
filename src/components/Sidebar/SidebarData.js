@@ -69,7 +69,7 @@ export const SidebarData = [
     },
     { label: "Admin Wallet", icon: WalletIcon, activeIcon: WalletActiveIcon, path: "/wallet" },
     { label: "Net Earnings", icon: EarningsIcon, activeIcon: EarningsActiveIcon, path: "/net-earnings" },
-    { label: "Transaction History", icon: HistoryIcon, activeIcon: HistoryActiveIcon, path: "/transaction-ledger" },
+    { label: "Transaction Ledger", icon: HistoryIcon, activeIcon: HistoryActiveIcon, path: "/transaction-ledger" },
     { label: "Permission", icon: PermissionIcon, activeIcon: PermissionActiveIcon, path: "/permission" },
     {
         label: "Subscriptions",

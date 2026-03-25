@@ -1,0 +1,38 @@
+.transaction-ledger-page .filter-input-wrapper {
+  margin-left: auto;
+  transform: translateX(-36px); /* move LEFT from right edge */
+}
+/* Base */
+.transaction-ledger-page .status {
+  font-weight: 600;
+}
+
+/* Success */
+.transaction-ledger-page .status.success {
+  color: #27AE60;
+}
+
+/* Pending */
+.transaction-ledger-page .status.pending {
+  color: #FACC15;
+}
+
+/* Refunded */
+.transaction-ledger-page .status.refunded {
+  color: #C084FC;
+}
+
+/* Failed */
+.transaction-ledger-page .status.failed {
+  color: #EF4444;
+}
+
+/* Cancelled */
+.transaction-ledger-page .status.cancelled {
+  color: #FFFFFF;
+}
+
+/* On Hold */
+.transaction-ledger-page .status.on-hold {
+  color: #3B82F6;
+}

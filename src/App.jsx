@@ -32,6 +32,7 @@ import ReferralListingOfReferralInvestor from "./pages/ReferralInvestor/Referral
 import DealsListing from "./pages/Deals/DealsListing";
 import DealDetail from "./pages/Deals/DealDetail";
 import CreateDeal from "./pages/Deals/CreateDeal/CreateDeal";
+import TransactionLedger from "./pages/TransactionLedger/TransactionLedger";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -92,6 +93,7 @@ function App() {
     <Route path="/deals/:type" element={<DealsListing />} />
     <Route path="/deals/:type/detail/:id" element={<DealDetail />} />
     <Route path="/deals/create" element={<CreateDeal />} />
+    <Route path="/transaction-ledger" element={<TransactionLedger />} />
    </Route>
   </Routes>
   </Suspense>
