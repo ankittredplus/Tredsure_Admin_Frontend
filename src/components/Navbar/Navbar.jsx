@@ -32,10 +32,15 @@ const Navbar = ({ setSidebarOpen }) => {
     const isBroadcastOrNotification =
       location.pathname === "/broadcast-center" ||
       location.pathname === "/notification";
-const formatTitle = (path) => {
+const customTitles = {
+  wallet: "Admin Wallet",
+};
+  const formatTitle = (path) => {
   const segments = path.split("/").filter(Boolean);
   if (segments.length === 0) return "Dashboard";
-
+    if (customTitles[segments[0]]) {
+    return customTitles[segments[0]];
+  }
   // 👉 Custom fix for deals pages
   if (segments[0] === "deals" && segments[1]) {
     return `${segments[1]

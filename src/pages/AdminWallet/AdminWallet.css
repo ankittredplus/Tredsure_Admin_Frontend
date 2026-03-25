@@ -1,0 +1,113 @@
+/* Wrapper */
+.wallet-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* LEFT side */
+.wallet-summary-row .master-summary {
+  display: flex;
+  gap: 16px;
+}
+
+/* RIGHT side */
+.wallet-summary-row .profile-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .wallet-summary-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* boxes stack */
+  .wallet-summary-row .master-summary {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* buttons full width */
+  .wallet-summary-row .profile-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .wallet-summary-row .profile-actions button {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .wallet-summary-row .master-summary {
+    flex-wrap: wrap;
+  }
+
+  .wallet-summary-row .profile-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+.wallet-summary-row .profile-actions button {
+  padding: 12px 18px;   /* bigger than default */
+  font-size: 18px;      /* slightly larger text */
+  border-radius: 8px;   /* optional: nicer UI */
+}
+
+.bank-accounts-wrapper {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* 🔥 FIX compression */
+.bank-accounts-wrapper .info-card {
+  flex: 1;              /* equal width */
+  min-width: 0;         /* prevents overflow wrapping issues */
+}
+
+/* OPTIONAL: reduce inner padding slightly */
+.bank-accounts-wrapper .info-card {
+  padding: 12px;        /* smaller than outer */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bank-accounts-wrapper {
+    flex-direction: column;
+  }
+}
+
+.admin-wallet-page .details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* no stretching */
+  gap: 16px;
+  justify-content: start;
+}
+
+.admin-wallet-page .details-grid .info-card {
+  width: auto;
+}
+
+.admin-wallet-page .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* icon styling */
+.admin-wallet-page .three-dot-icon {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
