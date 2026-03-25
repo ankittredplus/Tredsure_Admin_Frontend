@@ -1,27 +1,103 @@
 import React, { useState } from "react";
-import BusinessInformation from "../../../components/Vendor/CreateVendor/BusinessInformation";
+import DealInputParameters from "../../../components/Deals/CreateDeals/DealInputParameters";
+import CalculatedDealOutputs from "../../../components/Deals/CreateDeals/CalculatedDealOutputs";
+import "./CreateDeal.css";
+
 const CreateDeal = () => {
-  const [formData, setFormData] = useState({});
+  const [formData, setFormData] = useState({
+    vendor: "",
+    dealStartDate: "",
+    dealAmount: "",
+    netYield: "",
+    grossYield: "",
+    referredYield: "",
+    dealDays: "",
+    invoiceNo: "",
+    invoiceIssuedBy: "",
+    invoiceFile: null,
+  });
+
   const [errors, setErrors] = useState({});
 
+  const validate = () => {
+    let newErrors = {};
+
+    if (!formData.vendor) newErrors.vendor = "This Field is Required";
+    if (!formData.dealStartDate) newErrors.dealStartDate = "This Field is Required";
+    if (!formData.invoiceFile) newErrors.invoiceFile = "This Field is Required";
+    if (!formData.dealAmount) newErrors.dealAmount = "This Field is Required";
+    if (!formData.netYield) newErrors.netYield = "This Field is Required";
+    if (!formData.grossYield) newErrors.grossYield = "This Field is Required";
+    if (!formData.referredYield) newErrors.referredYield = "This Field is Required";
+    if (!formData.dealDays) newErrors.dealDays = "This Field is Required";
+    if (!formData.invoiceNo) newErrors.invoiceNo = "This Field is Required";
+    if (!formData.invoiceIssuedBy) newErrors.invoiceIssuedBy = "This Field is Required";
+    if (!formData.repaymentDate) newErrors.repaymentDate = "This Field is Required";
+    if (!formData.grossAmount) newErrors.grossAmount = "This Field is Required";
+    if (!formData.netAmount) newErrors.netAmount = "This Field is Required";
+    if (!formData.platformFees) newErrors.platformFees = "This Field is Required";
+    if (!formData.referralCommission) newErrors.referralCommission = "This Field is Required";
+    if (!formData.vendorPayable) newErrors.vendorPayable = "This Field is Required";
+    if (
+      formData.netYield &&
+      formData.grossYield &&
+      Number(formData.grossYield) <= Number(formData.netYield)
+    ) {
+      newErrors.grossYield = "Enter Gross Yield greater than Net Yield";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = () => {
+    const isValid = validate();
+
+    if (!isValid) return;
+
+    console.log("Form Data:", formData);
+  };
+
+  const isFutureDeal = () => {
+  if (!formData.dealStartDate) return false;
+
+  const today = new Date();
+  const selected = new Date(formData.dealStartDate);
+
+  // remove time part for accurate comparison
+  today.setHours(0, 0, 0, 0);
+  selected.setHours(0, 0, 0, 0);
+
+  return selected > today;
+};
+const today = new Date().toISOString().split("T")[0];
+
+if (formData.dealStartDate && formData.dealStartDate < today) {
+  let newErrors = {};
+  newErrors.dealStartDate = "Date must be today or future";
+}
   return (
     <div className="create-deal-page">
-
-      {/* Component 1 */}
-      <BusinessInformation
+      
+      <DealInputParameters
         formData={formData}
         setFormData={setFormData}
         errors={errors}
         setErrors={setErrors}
       />
 
-      {/* Component 2 (duplicate for now) */}
-      <BusinessInformation
+      <CalculatedDealOutputs
         formData={formData}
         setFormData={setFormData}
         errors={errors}
         setErrors={setErrors}
       />
+      <div className="button-row">
+        <button onClick={handleSubmit} className="submit-btn">
+  {isFutureDeal() ? "Schedule Now" : "Submit Deal"}
+</button>
+        <button className="cancel-btn">Cancel</button>
+      </div>
 
     </div>
   );

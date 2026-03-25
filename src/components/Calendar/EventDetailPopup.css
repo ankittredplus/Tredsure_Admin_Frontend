@@ -112,15 +112,13 @@
 
 .cancel-btn {
 
-  background: #22c55e;
-
-  border: none;
+  border: 1px solid #666;
+  background: #2a2a2a;
+  color: #fff;
 
   padding: 8px 18px;
 
   border-radius: 8px;
-
-  color: white;
 
   font-weight: 500;
 

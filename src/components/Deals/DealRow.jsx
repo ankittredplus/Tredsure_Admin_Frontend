@@ -7,14 +7,16 @@ const DealRow = ({ item, type, onDelete }) => {
   return (
     <tr className={item.isAssured ? "assured-row" : "unassured-row"}>
       <td>{item.srNo}</td>
-
       <td
         className="investor-link"
-        onClick={() => navigate(`/deals/${type}/${item.id}`)}
+        onClick={() =>
+                  navigate(`/deals/deal-detail/${item.id}`, {
+          state: { deal: item },
+        })
+        }
       >
         {item.name}
       </td>
-
       <td>{item.dateOfDeal}</td>
       <td>₹ {item.dealAmount.toLocaleString()}</td> 
       <td>₹ {item.unsoldAmount.toLocaleString()}</td> 
@@ -28,9 +30,9 @@ const DealRow = ({ item, type, onDelete }) => {
         <span
           className="view-icon"
           onClick={() =>
-            navigate(`/deals/${type}/${item.id}`, {
-              state: { mode: "view", deal: item },
-            })
+            navigate(`/deals/deal-detail/${item.id}`, {
+            state: { deal: item },
+          })
           }
         >
           👁

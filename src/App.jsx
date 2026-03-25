@@ -90,7 +90,7 @@ function App() {
     <Route path="/investor/referral/listing" element={<ReferralListingOfReferralInvestor />} />
     <Route path="/investor/referral/listing/referee" element={<Referee />} />
     <Route path="/deals/:type" element={<DealsListing />} />
-    <Route path="/deals/:type/:id" element={<DealDetail />} />
+    <Route path="/deals/deal-detail/:id" element={<DealDetail />} />
     <Route path="/deals/create" element={<CreateDeal />} />
    </Route>
   </Routes>

@@ -17,6 +17,7 @@ import DashboardIcon from "../../assets/images/dashboard.png";
 import ProfileIcon from "../../assets/images/profile.png";
 import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Search01BarIcon from "../../assets/images/search01.png";
+import PersonCardIcon from "../../assets/images/personcard.png";
 import { FiMenu } from "react-icons/fi";
 
 const Navbar = ({ setSidebarOpen }) => {
@@ -420,7 +421,6 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
-
                 {location.pathname === "/investor/details/deals" &&
                   location.state?.type !== "master" && (
                   <div className="breadcrumb-pill">
@@ -600,6 +600,29 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+{location.pathname.startsWith("/deals/deal-detail/") && (
+  <div className="breadcrumb-pill">
+
+    {/* Deals Listing */}
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/deals/present")}
+    >
+      <img src={PersonCardIcon} className="crumb-icon" />
+      Present Deals
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    {/* Deal Detail */}
+    <div className="crumb active">
+      <img src={PersonCardIcon} className="crumb-icon" />
+      Deal Detail
+    </div>
+
+  </div>
+)}
+
 
                 {location.pathname === "/investor/standard" ? (
                   <h2 className="nav-title">Standard Investor</h2>
@@ -609,12 +632,13 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   <h2 className="nav-title">Referrals Investor</h2>
                 ) : (
                   !isInvestorPage &&
-                   !location.pathname.includes("referee") &&
+                  !location.pathname.includes("referee") &&
                   !isVendorDetailsPage &&
                   !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
                   && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
                   && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
                   && !location.pathname.includes("/financials")
+                  && !location.pathname.includes("/deals/deal-detail")
                   && location.pathname !== "/vendors/create"
                   && location.pathname !== "/notification"
                   && location.pathname !== "/profile"
@@ -623,6 +647,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   && location.pathname !== "/broadcast-schedule"
                   && location.pathname !== "/broadcast-add-category"
                   && location.pathname !== "/calendar"
+                  && location.pathname !== "/deals/create"
                   && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
                 )}
 
@@ -774,6 +799,28 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   </div>
                 )}
 
+{location.pathname === "/deals/create" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/deals/present")}
+    >
+      <img src={PersonCardIcon} className="crumb-icon" />
+      Present Deals
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={EditIcon} className="crumb-icon" />
+      Create New Deal
+    </div>
+
+  </div>
+)}
+
+            
             </div>
             
                 {location.pathname === "/notification" && (

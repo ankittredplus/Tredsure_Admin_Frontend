@@ -1,5 +1,72 @@
+/* ===== PAGE WRAPPER ===== */
 .create-deal-page {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  flex-direction: row;
+  gap: 24px;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== COMPONENT ROW (MAIN PART) ===== */
+.create-deal-page > .vendor-form-card {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Wrap both components in one row */
+.create-deal-page {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Force 2 components in one row */
+.create-deal-page > .vendor-form-card {
+  width: calc(50% - 12px);
+}
+
+/* spacing between 2 cards */
+.create-deal-page > .vendor-form-card:nth-child(1) {
+  margin-right: 12px;
+}
+
+.create-deal-page > .vendor-form-card:nth-child(2) {
+  margin-left: 12px;
+}
+
+/* ===== BUTTON ROW ===== */
+.button-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .create-deal-page > .vendor-form-card {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .create-deal-page {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    width: 100%;
+  }
 }
