@@ -5,7 +5,6 @@ import useDeals from "../../hooks/useDeals";
 const DealsListing = () => {
   const { type } = useParams();
 
-  // fallback if wrong URL
   if (!["present", "past", "future"].includes(type)) {
     return <Navigate to="/deals/present" replace />;
   }

@@ -600,28 +600,40 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
-{location.pathname.startsWith("/deals/deal-detail/") && (
-  <div className="breadcrumb-pill">
+{location.pathname.match(/^\/deals\/(present|past|future)\/detail\/\d+$/) && (() => {
 
-    {/* Deals Listing */}
-    <div
-      className="crumb clickable"
-      onClick={() => navigate("/deals/present")}
-    >
-      <img src={PersonCardIcon} className="crumb-icon" />
-      Present Deals
+  const type = location.pathname.split("/")[2];
+
+  const labelMap = {
+    present: "Present Deals",
+    past: "Past Deals",
+    future: "Future Deals",
+  };
+
+  return (
+    <div className="breadcrumb-pill">
+
+      {/* Listing */}
+      <div
+        className="crumb clickable"
+        onClick={() => navigate(`/deals/${type}`)}
+      >
+        <img src={PersonCardIcon} className="crumb-icon" />
+        {labelMap[type]}
+      </div>
+
+      <span className="crumb-arrow">›</span>
+
+      {/* Detail */}
+      <div className="crumb active">
+        <img src={PersonCardIcon} className="crumb-icon" />
+        Deal Detail
+      </div>
+
     </div>
+  );
+})()}
 
-    <span className="crumb-arrow">›</span>
-
-    {/* Deal Detail */}
-    <div className="crumb active">
-      <img src={PersonCardIcon} className="crumb-icon" />
-      Deal Detail
-    </div>
-
-  </div>
-)}
 
 
                 {location.pathname === "/investor/standard" ? (
@@ -638,7 +650,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
                   && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
                   && !location.pathname.includes("/financials")
-                  && !location.pathname.includes("/deals/deal-detail")
+                  && !location.pathname.match(/^\/deals\/(present|past|future)\/detail\//)
                   && location.pathname !== "/vendors/create"
                   && location.pathname !== "/notification"
                   && location.pathname !== "/profile"

@@ -42,6 +42,17 @@ const [dealTo, setDealTo] = useState(null);
 
 const [repayFrom, setRepayFrom] = useState(null);
 const [repayTo, setRepayTo] = useState(null);
+// ✅ NEW STATES FOR FUTURE DEALS
+const [grossIntRange, setGrossIntRange] = useState("");
+const [netIntRange, setNetIntRange] = useState("");
+const [referredRange, setReferredRange] = useState("");
+const [platformFeeRange, setPlatformFeeRange] = useState("");
+
+const [disbursalFrom, setDisbursalFrom] = useState(null);
+const [disbursalTo, setDisbursalTo] = useState(null);
+const [expiryOpen, setExpiryOpen] = useState(false);
+const [expiryFrom, setExpiryFrom] = useState(null);
+const [expiryTo, setExpiryTo] = useState(null);
 
   // ================= HELPERS =================
 
@@ -109,15 +120,33 @@ const matchDate = (dateStr) => {
 
   return d >= fromDate && d <= toDate;
 };
-const filtered = tableData.filter((d) =>
-  d.name.toLowerCase().includes(nameFilter.toLowerCase()) &&
-  matchRange(d.dealAmount, selectedAmountRange) &&
-  matchRange(d.unsoldAmount, selectedUnsoldRange) &&
-  matchRange(d.soldAmount, selectedSoldRange) &&
-  matchDate(d.dateOfDeal) && 
-  matchDateRange(d.dateOfDeal, dealFrom, dealTo) && 
-  matchDateRange(d.repaymentDate, repayFrom, repayTo) 
-);
+const filtered = tableData.filter((d) => {
+  return (
+    d.name.toLowerCase().includes(nameFilter.toLowerCase()) &&
+
+    // COMMON
+    matchDate(d.dateOfDeal) &&
+    matchDateRange(d.dateOfDeal, dealFrom, dealTo) &&
+
+    // PRESENT
+    (type !== "present" ||
+      (matchRange(d.dealAmount, selectedAmountRange) &&
+        matchRange(d.unsoldAmount || 0, selectedUnsoldRange) &&
+        matchRange(d.soldAmount || 0, selectedSoldRange) &&
+        matchDateRange(d.repaymentDate, repayFrom, repayTo))) &&
+
+    // PAST
+    (type !== "past" ||
+      (matchRange(d.investedAmount, selectedAmountRange) &&
+        matchRange(d.referralAmount, selectedAmountRange) &&
+        matchRange(d.tdsAmount, selectedAmountRange))) &&
+
+    // FUTURE
+    (type !== "future" ||
+      (matchRange(d.dealAmount, selectedAmountRange) &&
+        matchDateRange(d.expiryDate, expiryFrom, expiryTo)))
+  );
+});
 const sorted = [...filtered].sort((a, b) => {
   let valA, valB;
 
@@ -164,6 +193,9 @@ const handleDelete = (id) => {
 useEffect(() => {
   setTableData(data);
 }, [data]);
+
+
+
   return (
     <>
       {/* TABLE */}
@@ -252,7 +284,8 @@ useEffect(() => {
 
   </div>
 </th>
-
+{type === "present" && (
+  <>  
               <th>
                 <div className="th-content">
                   <span className="column-title">Deal Amount</span>
@@ -422,8 +455,193 @@ useEffect(() => {
               <th><div className="th-content"><span>Investor</span></div></th>
               <th><div className="th-content"><span>Expiry Days</span></div></th>
               <th><div className="th-content"><span>Deal Days</span></div></th>
+             <th><div className="th-content"><span>Action</span></div></th>
+  </>
+)}
 
-              <th><div className="th-content"><span>Action</span></div></th>
+{type === "past" && (
+  <>
+    <th><div className="th-content"><span>Disbursal Date</span></div></th>
+    <th><div className="th-content"><span>Invested amount</span></div></th>
+    <th><div className="th-content"><span>Investors</span></div></th>
+    <th><div className="th-content"><span>Referral Amount</span></div></th>
+    <th><div className="th-content"><span>TDS Amount</span></div></th>
+    <th><div className="th-content"><span>Net profit</span></div></th>
+    <th><div className="th-content"><span>Platform Fees</span></div></th>
+    <th><div className="th-content"><span>Action</span></div></th>
+  </>
+)}
+
+{type === "future" && (
+  <>
+    <th>
+      <div className="th-content">
+        <span className="column-title">Deal Amount</span>
+
+        <div className="investment-dropdown">
+          <div
+            className="dropdown-selected"
+            onClick={() => setAmountDropdownOpen((p) => !p)}
+          >
+            {selectedAmountRange || "Select Range"}
+            <span className="arrow">⌄</span>
+          </div>
+
+          {amountDropdownOpen && (
+            <div className="investment-popup">
+              {amountRanges.map((range) => (
+                <div
+                  key={range}
+                  className={`investment-item ${
+                    selectedAmountRange === range ? "active" : ""
+                  }`}
+                  onClick={() => {
+                    setSelectedAmountRange(range);
+                    setAmountDropdownOpen(false);
+                  }}
+                >
+                  {range}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </th>
+
+    <th><div className="th-content"><span>Gross Int.</span></div></th>
+    <th><div className="th-content"><span>Net Int.</span></div></th>
+    <th><div className="th-content"><span>Referred</span></div></th>
+    <th><div className="th-content"><span>Platform Fees</span></div></th> 
+    <th className="sortable" onClick={() => toggleSort("repayment")}>
+  <div className="th-content">
+
+    <span className="th-label">
+      Repayment
+      <img
+        src={SortIcon}
+        alt="sort"
+        className={`sort-img ${
+          sortConfig.key === "repayment" ? sortConfig.order : ""
+        }`}
+      />
+    </span>
+
+    <div className="investment-dropdown">
+      <div
+        className="dropdown-selected"
+        onClick={(e) => {
+          e.stopPropagation(); 
+          setRepaymentOpen((p) => !p);
+          setDealDateOpen(false);
+        }}
+      >
+        {repayFrom && repayTo
+          ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
+          : "Select Date"}
+        <span className="arrow">⌄</span>
+      </div>
+
+     {repaymentOpen && (
+  <div className="investment-popup">
+
+    <DatePicker
+      selected={repayFrom}
+      onChange={(date) => setRepayFrom(date)}
+      selectsStart
+      startDate={repayFrom}
+      endDate={repayTo}
+      placeholderText="From Date"
+      dateFormat="dd/MM/yyyy"
+      className="date-input"
+    />
+
+    <DatePicker
+      selected={repayTo}
+      onChange={(date) => setRepayTo(date)}
+      selectsEnd
+      startDate={repayFrom}
+      endDate={repayTo}
+      minDate={repayFrom}
+      placeholderText="To Date"
+      dateFormat="dd/MM/yyyy"
+      className="date-input"
+    />
+
+  </div>
+)}
+    </div>
+
+  </div>
+</th>
+
+<th className="sortable" onClick={() => toggleSort("expiryDate")}>
+  <div className="th-content">
+
+    {/* TOP: LABEL + SORT */}
+    <span className="th-label">
+      Expiry Date
+      <img
+        src={SortIcon}
+        alt="sort"
+        className={`sort-img ${
+          sortConfig.key === "expiryDate" ? sortConfig.order : ""
+        }`}
+      />
+    </span>
+
+    {/* 🔥 DATE RANGE DROPDOWN */}
+    <div className="investment-dropdown">
+      <div
+        className="dropdown-selected"
+        onClick={(e) => {
+          e.stopPropagation();
+          setExpiryOpen((p) => !p);
+          setDealDateOpen(false);
+          setRepaymentOpen(false);
+        }}
+      >
+        {expiryFrom && expiryTo
+          ? `${formatDate(expiryFrom)} ⇄ ${formatDate(expiryTo)}`
+          : "Select Date"}
+        <span className="arrow">⌄</span>
+      </div>
+
+      {expiryOpen && (
+        <div className="investment-popup">
+
+          <DatePicker
+            selected={expiryFrom}
+            onChange={(date) => setExpiryFrom(date)}
+            selectsStart
+            startDate={expiryFrom}
+            endDate={expiryTo}
+            placeholderText="From Date"
+            dateFormat="dd/MM/yyyy"
+            className="date-input"
+          />
+
+          <DatePicker
+            selected={expiryTo}
+            onChange={(date) => setExpiryTo(date)}
+            selectsEnd
+            startDate={expiryFrom}
+            endDate={expiryTo}
+            minDate={expiryFrom}
+            placeholderText="To Date"
+            dateFormat="dd/MM/yyyy"
+            className="date-input"
+          />
+
+        </div>
+      )}
+    </div>
+
+  </div>
+</th>
+<th><div className="th-content"><span>Action</span></div></th>
+  </>
+)}
             </tr>
           </thead>
 

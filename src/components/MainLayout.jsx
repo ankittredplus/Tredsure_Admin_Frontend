@@ -20,8 +20,9 @@ const MainLayout = () => {
   location.pathname.includes("/vendors/create")||
   location.pathname.includes("/vendors/edit") ||   
   location.pathname.includes("/financials")||
+  location.pathname.match(/^\/deals\/(present|past|future)\/(detail|edit)\/\d+$/) ||
+  location.pathname.match(/^\/deals\/(present|past|future)\/create$/) ||
   location.pathname.includes("/deals/create") ||
-  location.pathname.includes("/deals/deal-detail/") ||
   vendorDetailPage.test(location.pathname);
   const isProfile = location.pathname === "/profile";
 
