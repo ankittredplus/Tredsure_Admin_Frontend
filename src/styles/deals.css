@@ -7,6 +7,7 @@
 .assured-row .investor-link,
 .assured-row .view-icon {
   color: #FACC15 !important;
+  cursor:pointer;
 }
 
 .assured-row:hover td {

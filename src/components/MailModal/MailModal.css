@@ -1,0 +1,221 @@
+.rdm-overlay {
+  position: fixed;   /* 🔥 MUST BE FIXED */
+  inset: 0;
+
+  background: transparent !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999; /* keep high */
+}
+
+.rdm-modal {
+  width: 90%;
+  max-width: 720px;
+  color: #ffffff; 
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  border-radius: 16px;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  max-height: 90vh;
+}
+
+.rdm-content {
+  background: linear-gradient(135deg, #070811, #11121B);
+  border-radius: 16px;
+  padding: 12px;
+
+  overflow-y: auto;
+  max-height: calc(90vh - 110px); /* 🔥 dynamic */
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rdm-footer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rdm-footer .rd-btn {
+  flex: 1;
+}
+
+.rdm-table-wrapper {
+  overflow-x: auto;
+}
+
+.rdm-table {
+  min-width: 520px;   
+  font-size: 11px;    
+}
+
+.rdm-table th,
+.rdm-table td {
+  padding: 8px;
+}
+
+.rdm-table th {
+    color: #27AE60 !important;
+}
+
+.rdm-content p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rdm-cancel {
+  padding: 10px 31px;
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.05); /* subtle glass feel */
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: #fff;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rdm-modal {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .rdm-content {
+    padding: 20px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+  .rdm-modal {
+    padding: 24px;
+    border-radius: 28px;
+  }
+
+  .rdm-content {
+    border-radius: 26px;
+    gap: 16px;
+  }
+
+  .rdm-footer {
+    flex-wrap: nowrap;
+  }
+
+  .rdm-footer .rd-btn {
+    flex: unset;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rdm-modal {
+    max-width: 1300px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .rdm-modal {
+    max-width: 95%;
+  }
+}
+
+/* TABLET */
+@media (min-width: 768px) {
+  .rdm-modal {
+    max-width: 650px;
+  }
+}
+
+/* LAPTOP */
+@media (min-width: 1024px) {
+  .rdm-modal {
+    max-width: 700px;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1280px) {
+  .rdm-modal {
+    max-width: 720px;  /* final */
+  }
+}
+
+.rdm-bold {
+  font-weight: 700;
+}
+
+/* ================= SCROLLBAR (WEBKIT - Chrome, Edge, Safari) ================= */
+
+/* vertical + horizontal both */
+.rdm-content::-webkit-scrollbar,
+.rdm-table-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* track (background) */
+.rdm-content::-webkit-scrollbar-track,
+.rdm-table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* thumb (scroll handle) */
+.rdm-content::-webkit-scrollbar-thumb,
+.rdm-table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+/* hover effect */
+.rdm-content::-webkit-scrollbar-thumb:hover,
+.rdm-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.rdm-content,
+.rdm-table-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.rdm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 🔥 pushes icon to right */
+}
+
+.rdm-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* pen icon */
+.rdm-pen-icon {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.2s ease;
+}
+
+.rdm-pen-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+

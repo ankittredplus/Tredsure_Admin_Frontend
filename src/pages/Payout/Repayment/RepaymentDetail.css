@@ -1,0 +1,633 @@
+/* ================= BASE (MOBILE FIRST) ================= */
+.rd-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rd-header-left,
+.rd-header-right {
+  width: 100%;
+}
+
+.rd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.rd-btn-primary, .rd-btn-success {
+  background: #27AE60;
+  color: #fff;
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (min-width: 480px) {
+  .rd-btn {
+    font-size: 14px;
+  }
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rd-header-left,
+  .rd-header-right {
+    width: auto;
+  }
+
+  .rd-btn {
+    width: auto;               /* buttons shrink to content */
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+  .rd-header {
+    margin-bottom: 20px;
+  }
+
+  .rd-btn {
+    padding: 10px 16px;
+  }
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 1280px) {
+  .rd-header {
+    margin-bottom: 24px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rd-btn {
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+}
+
+/* ================= CARD ================= */
+.rd-card {
+  background: linear-gradient(135deg, #070811, #11121B);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  border-radius: 18px;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  color: #e5e7eb;
+}
+
+/* ================= TITLE ================= */
+.rd-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+/* ================= TABLE HEADER ================= */
+.rd-card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: 10px 14px;
+
+  color: #22c55e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ================= ROW ================= */
+.rd-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  font-size: 13px;
+}
+
+/* remove last border */
+.rd-card-row:last-child {
+  border-bottom: none;
+}
+
+/* ================= LABEL ================= */
+.rd-label {
+  color: #ffffff;
+}
+
+/* ================= VALUE ================= */
+.rd-value {
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+/* ================= TOTAL ================= */
+.rd-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 10px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rd-total-label {
+  color: #22c55e;
+}
+
+.rd-total-value {
+  color: #ffffff;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .rd-card-title {
+    font-size: 15px;
+  }
+}
+
+/* ================= LAPTOP (MATCH FIGMA) ================= */
+@media (min-width: 1024px) {
+  .rd-card {
+    padding: 24px;       /* ✅ exact figma */
+    border-radius: 26px; /* ✅ exact figma */
+    gap: 20px;           /* ✅ exact figma */
+  }
+
+  .rd-card-title {
+    font-size: 16px;
+  }
+
+  .rd-card-row {
+    font-size: 14px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rd-card {
+    padding: 28px;
+  }
+}
+
+/* ================= HEADER ================= */
+.rd-deal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rd-deal-logo {
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.rd-deal-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+/* ================= GRID ================= */
+.rd-deal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* ================= MINI CARD ================= */
+.rd-deal-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  backdrop-filter: blur(10px);
+}
+
+/* LABEL */
+.rd-box-label {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* VALUE */
+.rd-box-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+/* FULL WIDTH */
+.rd-deal-box-full {
+  grid-column: span 1;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-deal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rd-deal-box-full {
+    grid-column: span 2;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+  .rd-deal-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .rd-deal-box {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .rd-box-value {
+    font-size: 15px;
+  }
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 1280px) {
+  .rd-deal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rd-deal-box {
+    padding: 16px;
+  }
+}
+
+/* ================= VENDOR BLOCK ================= */
+.rd-vendor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* TEXT ROW */
+.rd-vendor-info p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* LABEL (green like figma) */
+.rd-vendor-label {
+  color: #22c55e;
+  font-weight: 500;
+}
+
+/* DASH */
+.rd-vendor-sep {
+  color: #9ca3af;
+}
+
+/* VALUE */
+.rd-vendor-value {
+  color: #e5e7eb;
+  font-weight: 400;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-vendor-info p {
+    font-size: 14px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+  .rd-vendor-info {
+    gap: 12px; /* matches figma gap */
+  }
+
+  .rd-vendor-info p {
+    font-size: 15px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rd-vendor-info p {
+    font-size: 16px;
+  }
+}
+
+/* ================= GRID ================= */
+.rd-wallet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* ================= BOX ================= */
+.rd-wallet-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  backdrop-filter: blur(10px);
+}
+
+/* LABEL */
+.rd-wallet-label {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* VALUE */
+.rd-wallet-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-wallet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rd-wallet-box {
+    padding: 14px;
+  }
+
+  .rd-wallet-value {
+    font-size: 15px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+  .rd-wallet-box {
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rd-wallet-value {
+    font-size: 16px;
+  }
+}
+
+/* ================= SUMMARY GRID ================= */
+.rd-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile */
+  gap: 16px;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= LAPTOP (IMPORTANT) ================= */
+@media (min-width: 1024px) {
+  .rd-summary-grid {
+    grid-template-columns: repeat(3, 1fr); /* 🔥 3 cards in first row */
+  }
+
+  /* last 2 cards take half width each */
+  .rd-summary-grid .rd-card:nth-child(4),
+  .rd-summary-grid .rd-card:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
+/* ================= ACCORDION ================= */
+.rd-accordion {
+  margin-bottom: 16px;
+}
+
+/* HEADER */
+.rd-accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: linear-gradient(135deg, #070811, #11121B);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+
+  padding: 16px 20px;
+  cursor: pointer;
+
+  color: #f9fafb;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* ICON */
+.rd-accordion-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+/* ROTATE WHEN OPEN */
+.rd-accordion-icon.open {
+  transform: rotate(180deg);
+}
+
+/* ================= TABLE CARD SPACING ================= */
+.rd-table-card {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .rd-accordion-header {
+    padding: 18px 24px;
+    font-size: 15px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+  .rd-accordion-header {
+    border-radius: 22px;
+    padding: 20px 24px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+  .rd-accordion-header {
+    font-size: 16px;
+  }
+}
+
+.rd-table-section {
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .rd-table-section {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rd-table-section {
+    margin-top: 14px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .rd-table-section {
+    margin-top: 18px;
+  }
+}
+
+
+.rd-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+.rd-modal {
+  width: 612px;
+  max-height: 90vh;
+  height: auto;
+  padding: 24px;
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rd-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rd-modal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 20px;
+  border-radius: 26px;
+
+  background: linear-gradient(180deg, #070811, #11121b);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.rd-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 80px;
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+.credit {
+  color: #22c55e;
+}
+
+.debit {
+  color: #FB923C;
+}
+
+.rd-modal-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.rd-btn-success {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+
+.rd-btn-cancel {
+  color: white;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05); 
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 20px;
+  border-radius: 10px;
+}

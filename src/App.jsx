@@ -34,6 +34,10 @@ import DealDetail from "./pages/Deals/DealDetail";
 import CreateDeal from "./pages/Deals/CreateDeal/CreateDeal";
 import TransactionLedger from "./pages/TransactionLedger/TransactionLedger";
 import AdminWallet from "./pages/AdminWallet/AdminWallet";
+import Repayment from "./pages/Payout/Repayment/Repayment";
+import RepaymentDetail from "./pages/Payout/Repayment/RepaymentDetail";
+import PastRepayment from "./pages/Payout/Repayment/PastRepayment";
+import EarlyRepayment from "./pages/Payout/EarlyRepayment/EarlyRepayment";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -96,6 +100,10 @@ function App() {
     <Route path="/deals/create" element={<CreateDeal />} />
     <Route path="/transaction-ledger" element={<TransactionLedger />} />
     <Route path="/wallet" element={<AdminWallet />} />
+    <Route path="/payout/repayment" element={<Repayment />} />
+    <Route path="/payout/repayment/detail" element={<RepaymentDetail />} />
+    <Route path="/payout/repayment/past" element={<PastRepayment />} />
+    <Route path="/payout/earlyrepayment" element={<EarlyRepayment />} />
    </Route>
   </Routes>
   </Suspense>

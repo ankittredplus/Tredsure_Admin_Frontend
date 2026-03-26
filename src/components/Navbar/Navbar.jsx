@@ -1,6 +1,7 @@
 import "./Navbar.css";
-import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef} from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FiMenu } from "react-icons/fi";
 import ScheduleIcon from "../../assets/images/Schedule.png";
 import Notification from "../../assets/images/dash_notification.png";
 import Calender from "../../assets/images/dash_calander.png";
@@ -18,7 +19,7 @@ import ProfileIcon from "../../assets/images/profile.png";
 import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Search01BarIcon from "../../assets/images/search01.png";
 import PersonCardIcon from "../../assets/images/personcard.png";
-import { FiMenu } from "react-icons/fi";
+import RepaymentIcon from "../../assets/images/repayment.png";
 
 const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
@@ -426,6 +427,48 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+{location.pathname === "/payout/repayment/past" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/repayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Past Repayment
+    </div>
+
+  </div>
+)}
+
+{location.pathname === "/payout/repayment/detail" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/repayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Repayment Details
+    </div>
+
+  </div>
+)}
+
                 {location.pathname === "/investor/details/deals" &&
                   location.state?.type !== "master" && (
                   <div className="breadcrumb-pill">
@@ -649,8 +692,10 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   <h2 className="nav-title">Referrals Investor</h2>
                 ) : (
                   !isInvestorPage &&
-                  !location.pathname.includes("referee") &&
                   !isVendorDetailsPage &&
+                  !location.pathname.includes("referee") &&
+                  !location.pathname.includes("/payout/repayment/past") &&
+                  !location.pathname.includes("/payout/repayment/detail") &&
                   !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
                   && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
                   && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)

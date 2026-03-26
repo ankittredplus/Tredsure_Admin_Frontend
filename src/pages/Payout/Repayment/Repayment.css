@@ -1,0 +1,43 @@
+.wallet-summary-row .profile-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.wallet-summary-row .profile-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.wallet-summary-row .profile-actions button {
+  white-space: nowrap;
+}
+
+.summary-value-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.summary-month {
+  color: #27AE60;
+  margin: 0;   /* removes default spacing */
+}
+
+.investor-details-page .admin-wallet-page .assured-row td {
+  color: #FACC15 !important;
+}
+
+.investor-details-page .admin-wallet-page .assured-row td span {
+  color: #FACC15 !important;
+  cursor:pointer;
+}
+
+.action-icon {
+  font-size: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
