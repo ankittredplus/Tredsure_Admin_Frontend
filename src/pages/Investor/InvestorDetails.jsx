@@ -982,16 +982,18 @@ const [showConfirmModal, setShowConfirmModal] = useState(false);
       {secondaryError.ifsc && <p className="error-text">{secondaryError.ifsc}</p>}
 
       {/* Actions */}
-      <button className="btn-primary" onClick={handleSecondarySave}>
-        Save
-      </button>
+<div className="modal-actions">
+  <button className="btn-save" onClick={handleSecondarySave}>
+    Save
+  </button>
 
-      <div
-        className="modal-cancel"
-        onClick={() => setShowSecondaryModal(false)}
-      >
-        Cancel
-      </div>
+  <div
+    className="modal-cancel"
+    onClick={() => setShowSecondaryModal(false)}
+  >
+    Cancel
+  </div>
+</div>
 
     </div>
   </div>

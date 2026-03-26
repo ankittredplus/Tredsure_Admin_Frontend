@@ -1,7 +1,7 @@
 import "./WithdrawalModal.css";
 import { useState } from "react";
 
-const WithdrawModal = ({ isOpen, onClose }) => {
+const WithdrawModal = ({ isOpen, onClose, type = "withdraw" }) => {
   const [amount, setAmount] = useState(0);
 
   const formatINR = (value) => {
@@ -20,7 +20,13 @@ const WithdrawModal = ({ isOpen, onClose }) => {
 
     setAmount(val);
   };
+const accountLabelMap = {
+  withdraw: "Select Admin’s Bank Account",
+  deposit: "Vendor’s Escrow Account",
+};
 
+const accountLabel =
+  accountLabelMap[type] || "Select Investor Bank Account";
   if (!isOpen) return null;
 
   return (
@@ -28,12 +34,12 @@ const WithdrawModal = ({ isOpen, onClose }) => {
       <div className="modal" onClick={(e) => e.stopPropagation()}>
 
         <div className="header">
-          <h2>Withdraw Funds</h2>
+          <h2>{type === "deposit" ? "Deposit Funds" : "Withdraw Funds"}</h2>
           <span>Balance: ₹12,20,000</span>
         </div>
 
         <div className="box">
-          <label className="ankit-title">Select Investor Bank Account</label>
+          <label className="ankit-title">{accountLabel}</label>
           <div className="input">
             Bank Of India - 123456789102345
             <span>⌄</span>
@@ -50,7 +56,9 @@ const WithdrawModal = ({ isOpen, onClose }) => {
         </div>
 
         <div className="actions">
-          <button className="primary">Withdraw Now</button>
+          <button className="primary">
+            {type === "deposit" ? "Deposit Now" : "Withdraw Now"}
+          </button>
           <button className="secondary" onClick={onClose}>
             Cancel
           </button>
