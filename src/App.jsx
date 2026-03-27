@@ -40,6 +40,10 @@ import PastRepayment from "./pages/Payout/Repayment/PastRepayment";
 import EarlyRepayment from "./pages/Payout/EarlyRepayment/EarlyRepayment";
 import PastEarlyRepayment from "./pages/Payout/EarlyRepayment/PastEarlyRepayment";
 import EarlyRepaymentDetail from "./pages/Payout/EarlyRepayment/EarlyRepaymentDetail";
+import ContactSupport from "./pages/ContactSupport/ContactSupport";
+import Permission from "./pages/Permission/Permission";
+import UserAccess from "./pages/Permission/UserAccess";
+import Reports from "./pages/Reports/Reports";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -108,6 +112,10 @@ function App() {
     <Route path="/payout/earlyrepayment" element={<EarlyRepayment />} />
     <Route path="/payout/earlyrepayment/past" element={<PastEarlyRepayment />} />
     <Route path="/payout/earlyrepayment/detail" element={<EarlyRepaymentDetail />} />
+    <Route path="/contactsupport" element={<ContactSupport />} />
+    <Route path="/permission" element={<Permission />} />
+    <Route path="/permission/useraccess" element={<UserAccess />} />
+    <Route path="/reports" element={<Reports />} />
    </Route>
   </Routes>
   </Suspense>

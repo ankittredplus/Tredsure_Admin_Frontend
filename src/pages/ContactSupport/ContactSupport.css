@@ -1,0 +1,95 @@
+/* PAGE */
+.cs-page {
+  padding: 20px;
+  color: #fff;
+}
+
+/* TITLE */
+.cs-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* GRID */
+.cs-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.cs-card {
+  background: linear-gradient(135deg, #070811, #11121B);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 16px;
+  padding: 16px;
+  width: 380px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* LABEL */
+.cs-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* INPUT BOX */
+.cs-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 12px;
+  border-radius: 12px;
+
+  color: #e5e7eb;
+  font-size: 13px;
+}
+
+/* MAIL ROW */
+.cs-mail-row {
+  justify-content: space-between;
+}
+
+/* LEFT SIDE */
+.cs-mail-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* BUTTON */
+.cs-mail-btn {
+  background: #22c55e;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.cs-mail-btn:hover {
+  background: #16a34a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .cs-grid {
+    flex-direction: column;
+  }
+
+  .cs-card {
+    width: 100%;
+  }
+}

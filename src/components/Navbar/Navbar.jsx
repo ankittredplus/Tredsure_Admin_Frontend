@@ -20,6 +20,7 @@ import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Search01BarIcon from "../../assets/images/search01.png";
 import PersonCardIcon from "../../assets/images/personcard.png";
 import RepaymentIcon from "../../assets/images/repayment.png";
+import LockKeyIcon from "../../assets/images/lockkey.png";
 
 const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
@@ -34,24 +35,35 @@ const Navbar = ({ setSidebarOpen }) => {
       location.pathname === "/broadcast-center" ||
       location.pathname === "/notification";
 const customTitles = {
-  wallet: "Admin Wallet",
+   wallet: "Admin Wallet",
+   earlyrepayment: "Early Repayment",
+   contactsupport: "Contact & Support",
 };
-  const formatTitle = (path) => {
+const formatTitle = (path) => {
   const segments = path.split("/").filter(Boolean);
+
   if (segments.length === 0) return "Dashboard";
-    if (customTitles[segments[0]]) {
-    return customTitles[segments[0]];
+
+  let lastSegment = segments[segments.length - 1];
+
+  // handle numeric routes (e.g. /detail/123)
+  if (!isNaN(lastSegment)) {
+    lastSegment = segments[segments.length - 2];
   }
-  // 👉 Custom fix for deals pages
+
+  // ✅ custom titles (now works correctly)
+  if (customTitles[lastSegment]) {
+    return customTitles[lastSegment];
+  }
+
+  // 👉 Custom fix for deals pages (unchanged)
   if (segments[0] === "deals" && segments[1]) {
     return `${segments[1]
       .replace(/-/g, " ")
       .replace(/\b\w/g, (c) => c.toUpperCase())} Deals`;
   }
 
-  let lastSegment = segments[segments.length - 1];
-  if (!isNaN(lastSegment)) lastSegment = segments[segments.length - 2];
-
+  // default formatting (unchanged)
   return lastSegment
     .replace(/-/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
@@ -67,22 +79,25 @@ const customTitles = {
         if (path.includes("vendor-details-deal")) return "/vendor-details";
         return "/add-data";
     };
-    const handleAddClick = () => {
-      if (currentPath.startsWith("/investor/master")) {
-        const rect = addBtnRef.current.getBoundingClientRect();
-      
-        window.dispatchEvent(
-          new CustomEvent("openMasterModal", {
-            detail: rect,
-          })
-        );
-      } else if (currentPath === "/deals/present") {
-        navigate("/deals/create");
-      
-      } else {
-        navigate(getAddPath(location.pathname));
-      }
-    };
+const handleAddClick = () => {
+  console.log("DISPATCHING MODAL EVENT");
+  if (
+    currentPath.startsWith("/investor/master") ||
+    currentPath.startsWith("/permission")
+  ) {
+    const rect = addBtnRef.current.getBoundingClientRect();
+
+    window.dispatchEvent(
+      new CustomEvent("openMasterModal", {
+        detail: rect,
+      })
+    );
+  } else if (currentPath === "/deals/present") {
+    navigate("/deals/create");
+  } else {
+    navigate(getAddPath(location.pathname));
+  }
+};
     const handleBackClick = () => navigate(getBackPath(location.pathname));
     const isProfile = location.pathname === "/profile";
     const [searchQuery, setSearchQuery] = useState("");
@@ -511,6 +526,28 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+{location.pathname === "/permission/useraccess" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/permission")}
+    >
+      <img src={LockKeyIcon} className="crumb-icon" />
+      Permission
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={EditIcon} className="crumb-icon" />
+      User Access Permissions
+    </div>
+
+  </div>
+)}
+
+
 
                 {location.pathname === "/investor/details/deals" &&
                   location.state?.type !== "master" && (
@@ -726,7 +763,6 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
 })()}
 
 
-
                 {location.pathname === "/investor/standard" ? (
                   <h2 className="nav-title">Standard Investor</h2>
                 ) : location.pathname === "/investor/master" ? (
@@ -740,7 +776,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   !location.pathname.includes("/payout/repayment/past") &&
                   !location.pathname.includes("/payout/repayment/detail") &&
                   !location.pathname.includes("/payout/earlyrepayment/past") &&
-                  !location.pathname.includes("/payout/earlyrepayment/detail") &&
+                  !location.pathname.includes("/payout/earlyrepayment/detail") &&                 
                   !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
                   && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
                   && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
@@ -755,6 +791,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   && location.pathname !== "/broadcast-add-category"
                   && location.pathname !== "/calendar"
                   && location.pathname !== "/deals/create"
+                  && location.pathname !== "/permission/useraccess"
                   && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
                 )}
 
@@ -953,6 +990,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                     {(currentPath === "/vendor/assured-vendors"
                         || currentPath === "/vendor/unassured-vendors"
                         || currentPath === "/deals/present"
+                        || currentPath === "/permission"
                         || currentPath === "/investor/master") &&
                         <div ref={addBtnRef} className="nav-icon nav-icon-add" onClick={handleAddClick}>
                             <img src={Add} alt="add" className="nav-img" />

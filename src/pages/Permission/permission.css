@@ -1,0 +1,8 @@
+.action-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* adjust spacing here */
+}
+.view-btn:hover {
+  background-color: #27AE60; /* slightly darker */
+}

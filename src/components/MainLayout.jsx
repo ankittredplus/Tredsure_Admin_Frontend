@@ -3,6 +3,7 @@ import Navbar from "./Navbar/Navbar";
 import Sidebar from "./Sidebar/Sidebar";
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import GlobalModalHandler from "./GlobalModalHandler";
 
 const MainLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -25,8 +26,9 @@ const MainLayout = () => {
   location.pathname.includes("/deals/create") ||
   location.pathname.includes("/payout/repayment/past") ||
   location.pathname.includes("/payout/repayment/detail") ||
-    location.pathname.includes("/payout/earlyrepayment/past") ||
+  location.pathname.includes("/payout/earlyrepayment/past") ||
   location.pathname.includes("/payout/earlyrepayment/detail") ||
+  location.pathname.includes("/permission/useraccess") ||
   vendorDetailPage.test(location.pathname);
   const isProfile = location.pathname === "/profile";
 
@@ -86,7 +88,7 @@ return (
 </div>
       </div>
     )}
-
+    <GlobalModalHandler />
   </div>
 );
     };

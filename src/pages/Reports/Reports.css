@@ -1,0 +1,89 @@
+.reports-container {
+  padding: 24px;
+}
+
+/* GRID */
+.reports-grid {
+  display: grid;
+  gap: 32px;
+}
+
+/* CARD */
+.report-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 18px;
+  border-radius: 21px;
+
+  background: linear-gradient(180deg, #070811 0%, #11121b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.report-card img {
+  width: 18px;
+}
+
+.report-card span {
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ------------------ BREAKPOINTS ------------------ */
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-card {
+    height: 48px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (min-width: 481px) and (max-width: 768px) {
+  .reports-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .reports-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Laptop */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .reports-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1281px) and (max-width: 1536px) {
+  .reports-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1537px) {
+  .reports-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
