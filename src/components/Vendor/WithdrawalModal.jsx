@@ -1,7 +1,7 @@
 import React from "react";
 import "./WithdrawalModal.css";
 
-const WithdrawalModal = ({ open, onClose }) => {
+const WithdrawalModal = ({ open, onClose, type  }) => {
   if (!open) return null;
 
   return (
@@ -11,12 +11,14 @@ const WithdrawalModal = ({ open, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="withdrawal-title">
-          Reason for Vendor Fund Withdrawal
+          {type === "cancel"
+            ? "Reason for Cancellation"
+            : "Reason for Vendor Fund Withdrawal"}
         </h2>
-
+          
         <textarea
           className="withdrawal-textarea"
-          placeholder="Type your reason"
+          placeholder={ "Type your reason" }
         />
 
         <div className="withdrawal-actions">

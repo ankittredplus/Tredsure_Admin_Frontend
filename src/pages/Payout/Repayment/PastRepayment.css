@@ -1,0 +1,8 @@
+/* scoped only to this table */
+.rd-table .rd-row-assured td {
+  color: #FACC15 !important;
+}
+.rd-table .action-icon-assured td {
+  color: #FACC15 !important;
+  font-size: 20px;
+}

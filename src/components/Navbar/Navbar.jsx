@@ -469,6 +469,49 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+{location.pathname === "/payout/earlyrepayment/past" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/earlyrepayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Early Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Past Early Repayment
+    </div>
+
+  </div>
+)}
+
+{location.pathname === "/payout/earlyrepayment/detail" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/earlyrepayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Early Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Early Repayment Details
+    </div>
+
+  </div>
+)}
+
+
                 {location.pathname === "/investor/details/deals" &&
                   location.state?.type !== "master" && (
                   <div className="breadcrumb-pill">
@@ -696,6 +739,8 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
                   !location.pathname.includes("referee") &&
                   !location.pathname.includes("/payout/repayment/past") &&
                   !location.pathname.includes("/payout/repayment/detail") &&
+                  !location.pathname.includes("/payout/earlyrepayment/past") &&
+                  !location.pathname.includes("/payout/earlyrepayment/detail") &&
                   !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
                   && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
                   && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)

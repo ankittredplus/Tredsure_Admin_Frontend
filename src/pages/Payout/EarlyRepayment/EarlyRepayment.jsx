@@ -41,7 +41,7 @@ const EarlyRepayment = () => {
       dealAmount: 1.75,
       totalAmount: 1.25,
       repaymentDate: "12/01/2025",
-      investors: 15,
+      earlyDays: 15,
       isAssured: true,
     },
     {
@@ -49,7 +49,7 @@ const EarlyRepayment = () => {
       dealAmount: 1500000.0,
       totalAmount: 1650000.5,
       repaymentDate: "25/03/2025",
-      investors: 30,
+      earlyDays: 30,
       isAssured: false,
     },
     {
@@ -57,7 +57,7 @@ const EarlyRepayment = () => {
       dealAmount: 720500.4,
       totalAmount: 800000.0,
       repaymentDate: "05/02/2025",
-      investors: 12,
+      earlyDays: 12,
       isAssured: true,
     },
     {
@@ -65,7 +65,7 @@ const EarlyRepayment = () => {
       dealAmount: 2000000.99,
       totalAmount: 2300000.75,
       repaymentDate: "18/04/2025",
-      investors: 40,
+      earlyDays: 40,
       isAssured: false,
     },
     {
@@ -73,7 +73,7 @@ const EarlyRepayment = () => {
       dealAmount: 950000.0,
       totalAmount: 1020000.0,
       repaymentDate: "29/01/2025",
-      investors: 18,
+      earlyDays: 18,
       isAssured: true,
     },
     {
@@ -81,7 +81,7 @@ const EarlyRepayment = () => {
       dealAmount: 1250000.5,
       totalAmount: 1350000.75,
       repaymentDate: "10/05/2025",
-      investors: 25,
+      earlyDays: 25,
       isAssured: false,
     },
     {
@@ -89,7 +89,7 @@ const EarlyRepayment = () => {
       dealAmount: 640000.25,
       totalAmount: 700000.5,
       repaymentDate: "22/02/2025",
-      investors: 10,
+      earlyDays: 10,
       isAssured: true,
     },
     {
@@ -97,7 +97,7 @@ const EarlyRepayment = () => {
       dealAmount: 1750000.0,
       totalAmount: 1900000.0,
       repaymentDate: "15/06/2025",
-      investors: 35,
+      earlyDays: 35,
       isAssured: false,
     },
     {
@@ -105,7 +105,7 @@ const EarlyRepayment = () => {
       dealAmount: 1320000.75,
       totalAmount: 1450000.0,
       repaymentDate: "08/03/2025",
-      investors: 28,
+      earlyDays: 28,
       isAssured: true,
     },
     {
@@ -113,7 +113,7 @@ const EarlyRepayment = () => {
       dealAmount: 880000.0,
       totalAmount: 940000.2,
       repaymentDate: "27/07/2025",
-      investors: 16,
+      earlyDays: 16,
       isAssured: false,
     },
     {
@@ -121,7 +121,7 @@ const EarlyRepayment = () => {
       dealAmount: 2100000.0,
       totalAmount: 2350000.5,
       repaymentDate: "19/08/2025",
-      investors: 50,
+      earlyDays: 50,
       isAssured: true,
     },
     {
@@ -129,7 +129,7 @@ const EarlyRepayment = () => {
       dealAmount: 990000.99,
       totalAmount: 1100000.0,
       repaymentDate: "03/09/2025",
-      investors: 22,
+      earlyDays: 22,
       isAssured: false,
     },
     {
@@ -137,7 +137,7 @@ const EarlyRepayment = () => {
       dealAmount: 760000.45,
       totalAmount: 820000.0,
       repaymentDate: "11/10/2025",
-      investors: 14,
+      earlyDays: 14,
       isAssured: true,
     },
     {
@@ -145,7 +145,7 @@ const EarlyRepayment = () => {
       dealAmount: 1420000.0,
       totalAmount: 1550000.3,
       repaymentDate: "21/11/2025",
-      investors: 32,
+      earlyDays: 32,
       isAssured: false,
     },
     {
@@ -153,7 +153,7 @@ const EarlyRepayment = () => {
       dealAmount: 670000.0,
       totalAmount: 730000.75,
       repaymentDate: "30/12/2025",
-      investors: 9,
+      earlyDays: 9,
       isAssured: true,
     },
   ];
@@ -218,7 +218,7 @@ const EarlyRepayment = () => {
         {/* LEFT SIDE */}
         <div className="master-summary">
           <div className="summary-box">
-            <p className="summary-title">Total Monthly Repayment</p>
+            <p className="summary-title">Total Monthly Early Repayment</p>
             <div className="summary-value-row">
               <h2>₹12,20,000</h2>
               <h4 className="summary-month">April</h4>
@@ -242,8 +242,8 @@ const EarlyRepayment = () => {
             Download Excel
           </button>
 
-          <button className="btn-success" onClick={() => navigate("/payout/repayment/past")} >
-           Past Repayments
+          <button className="btn-success" onClick={() => navigate("/payout/earlyrepayment/past")} >
+           Past Early Repayments
           </button>
         </div>
 
@@ -261,17 +261,30 @@ const EarlyRepayment = () => {
                 </div>
               </th>
 
-              <th>
+              <th className="sortable" onClick={() => toggleSort("name")}>
                 <div className="th-content">
-                  <span>Name</span>
+
+                  <span className="th-label">
+                    Investors Name
+                    <img
+                      src={SortIcon}
+                      alt="sort"
+                      className={`sort-img ${
+                        sortConfig.key === "name" ? sortConfig.order : ""
+                      }`}
+                    />
+                  </span>
+                    
                   <div className="filter-input-wrapper">
                     <input
                       className="table-filter"
                       placeholder="Search..."
                       value={nameFilter}
                       onChange={(e) => setNameFilter(e.target.value)}
+                      onClick={(e) => e.stopPropagation()}  
                     />
                   </div>
+                    
                 </div>
               </th>
 
@@ -279,7 +292,7 @@ const EarlyRepayment = () => {
                 <div className="th-content">
 
                   <span className="th-label">
-                    Deal Amount
+                    Net Repayment After TDS
                     <img src={SortIcon} className="sort-img" />
                   </span>
 
@@ -324,7 +337,7 @@ const EarlyRepayment = () => {
                 <div className="th-content">
 
                   <span className="th-label">
-                    Total Overall Amount
+                     Vendor Payout Transfer
                     <img src={SortIcon} className="sort-img" />
                   </span>
 
@@ -365,12 +378,21 @@ const EarlyRepayment = () => {
                 </div>
               </th>
               
+              <th className="sortable" onClick={() => toggleSort("earlyDays")}>
+                <div className="th-content">
+                  <span className="th-label">
+                    Early Repaid Days
+                    <img src={SortIcon} className="sort-img" />
+                  </span>
+                </div>
+              </th>
+
               <th className="sortable" onClick={() => toggleSort("repaymentDate")}>
                 <div className="th-content">
 
                   {/* LABEL + SORT */}
                   <span className="th-label">
-                    Repayment Date
+                    Early Requested Date
                     <img
                       src={SortIcon}
                       alt="sort"
@@ -430,12 +452,6 @@ const EarlyRepayment = () => {
 
               <th>
                 <div className="th-content">
-                  <span>No. Investor</span>
-                </div>
-              </th>
-
-              <th>
-                <div className="th-content">
                   <span>Action</span>
                 </div>
               </th>
@@ -454,19 +470,19 @@ const EarlyRepayment = () => {
               
                   <td>{item.name}</td>
               
-                  <td>₹{item.dealAmount.toLocaleString()}</td>
-              
+                  <td>₹{item.dealAmount.toLocaleString()}</td>   
+
                   <td>₹{item.totalAmount.toLocaleString()}</td>
-              
-                  <td>{item.repaymentDate}</td>
-              
-                  <td>{item.investors}</td>
+
+                  <td>{item.earlyDays}</td>         
+                  <td>{item.repaymentDate}</td>                   
+
               
                   <td>
                     <span
                       className="action-icon"
                       style={{ cursor: "pointer" }}
-                      onClick={() => navigate("/payout/repayment/detail")}
+                      onClick={() => navigate("/payout/earlyrepayment/detail")}
                     >
                       👁
                     </span>

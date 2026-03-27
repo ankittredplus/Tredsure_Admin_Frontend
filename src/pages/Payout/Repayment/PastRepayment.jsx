@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./PastRepayment.css"
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import SortIcon from "../../../assets/images/sort.png"; 
@@ -10,6 +11,7 @@ const PastRepayment = () => {
       date: "03/11/2025",
       repayment: 1012052.56,
       balance: 982000.12,
+      isAssured: true,
     },
     {
       id: 2,
@@ -17,6 +19,7 @@ const PastRepayment = () => {
       date: "15/10/2025",
       repayment: 850000.75,
       balance: 760500.20,
+      isAssured: false,
     },
     {
       id: 3,
@@ -24,6 +27,7 @@ const PastRepayment = () => {
       date: "21/09/2025",
       repayment: 1205000.00,
       balance: 1102000.45,
+      isAssured: true,
     },
     {
       id: 4,
@@ -31,6 +35,7 @@ const PastRepayment = () => {
       date: "05/08/2025",
       repayment: 675300.90,
       balance: 600100.00,
+      isAssured: false,
     },
     {
       id: 5,
@@ -38,6 +43,7 @@ const PastRepayment = () => {
       date: "12/07/2025",
       repayment: 1500000.00,
       balance: 1450000.75,
+      isAssured: true,
     },
     {
       id: 6,
@@ -45,6 +51,7 @@ const PastRepayment = () => {
       date: "30/06/2025",
       repayment: 920450.60,
       balance: 880000.30,
+      isAssured: false,
     },
     {
       id: 7,
@@ -52,6 +59,7 @@ const PastRepayment = () => {
       date: "18/05/2025",
       repayment: 780000.25,
       balance: 720500.10,
+      isAssured: true,
     },
     {
       id: 8,
@@ -59,6 +67,7 @@ const PastRepayment = () => {
       date: "25/04/2025",
       repayment: 640300.80,
       balance: 600000.00,
+      isAssured: false,
     },
     {
       id: 9,
@@ -66,6 +75,7 @@ const PastRepayment = () => {
       date: "10/03/2025",
       repayment: 550000.00,
       balance: 500200.50,
+      isAssured: true,
     },
     {
       id: 10,
@@ -73,6 +83,7 @@ const PastRepayment = () => {
       date: "28/02/2025",
       repayment: 980000.40,
       balance: 940000.00,
+      isAssured: false,
     },
     {
       id: 11,
@@ -80,6 +91,7 @@ const PastRepayment = () => {
       date: "14/01/2025",
       repayment: 430000.60,
       balance: 400000.20,
+      isAssured: true,
     },
     {
       id: 12,
@@ -87,6 +99,7 @@ const PastRepayment = () => {
       date: "22/12/2024",
       repayment: 720000.00,
       balance: 700500.50,
+      isAssured: false,
     },
     {
       id: 13,
@@ -94,6 +107,7 @@ const PastRepayment = () => {
       date: "09/11/2024",
       repayment: 810000.75,
       balance: 780000.10,
+      isAssured: true,
     },
     {
       id: 14,
@@ -101,6 +115,7 @@ const PastRepayment = () => {
       date: "01/10/2024",
       repayment: 660000.30,
       balance: 620000.00,
+      isAssured: false,
     },
     {
       id: 15,
@@ -108,6 +123,7 @@ const PastRepayment = () => {
       date: "17/09/2024",
       repayment: 1100000.00,
       balance: 1050000.90,
+      isAssured: true,
     },
   ];
 // FILTER STATES
@@ -224,49 +240,49 @@ const getPageNumbers = () => {
               <th>
                 <div className="th-content">
                   <span className="th-label" onClick={() => toggleSort("date")}>
-  Repayment Date
-  <img
-    src={SortIcon}
-    className={`sort-img ${
-      sortConfig.key === "date" ? sortConfig.order : ""
-    }`}
-  />
-</span>
+                  Repayment Date
+                  <img
+                    src={SortIcon}
+                    className={`sort-img ${
+                      sortConfig.key === "date" ? sortConfig.order : ""
+                    }`}
+                  />
+                </span>
+                  
+                <div className="investment-dropdown">
+                  <div
+                    className="dropdown-selected"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDateOpen((p) => !p);
+                    }}
+                  >
+                    {fromDate && toDate
+                      ? `${fromDate.toLocaleDateString()} - ${toDate.toLocaleDateString()}`
+                      : "Select Date"}
+                    <span>⌄</span>
+                  </div>
+                    
+                  {dateOpen && (
+                    <div className="investment-popup">
+                      <DatePicker
+                        selected={fromDate}
+                        onChange={(date) => setFromDate(date)}
+                        placeholderText="From Date"
+                        dateFormat="dd/MM/yyyy"
+                        className="date-input"
+                      />
 
-<div className="investment-dropdown">
-  <div
-    className="dropdown-selected"
-    onClick={(e) => {
-      e.stopPropagation();
-      setDateOpen((p) => !p);
-    }}
-  >
-    {fromDate && toDate
-      ? `${fromDate.toLocaleDateString()} - ${toDate.toLocaleDateString()}`
-      : "Select Date"}
-    <span>⌄</span>
-  </div>
-
-  {dateOpen && (
-    <div className="investment-popup">
-      <DatePicker
-        selected={fromDate}
-        onChange={(date) => setFromDate(date)}
-        placeholderText="From Date"
-        dateFormat="dd/MM/yyyy"
-        className="date-input"
-      />
-
-      <DatePicker
-        selected={toDate}
-        onChange={(date) => setToDate(date)}
-        placeholderText="To Date"
-        dateFormat="dd/MM/yyyy"
-        className="date-input"
-      />
-    </div>
-  )}
-</div>
+                      <DatePicker
+                        selected={toDate}
+                        onChange={(date) => setToDate(date)}
+                        placeholderText="To Date"
+                        dateFormat="dd/MM/yyyy"
+                        className="date-input"
+                      />
+                    </div>
+                  )}
+                </div>
                 </div>
               </th>
 
@@ -359,7 +375,7 @@ const getPageNumbers = () => {
 
           <tbody>
             {currentData.map((item, index) => (
-              <tr key={item.id}>
+              <tr key={item.id} className={item.isAssured ? "rd-row-assured" : ""}>
 
                 <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
 
@@ -371,9 +387,15 @@ const getPageNumbers = () => {
 
                 <td>₹{item.balance.toLocaleString()}</td>
 
-                <td>
-                  <span className="rd-eye">👁️</span>
-                </td>
+                <td> 
+                    <span
+                      className={item.isAssured ? "action-icon-assured" : "action-icon"}
+                      style={{ cursor: "pointer", fontSize: "20px" }}
+                      // onClick={() => navigate("/payout/repayment/detail")}
+                    >
+                      👁
+                    </span>
+                  </td>
 
               </tr>
             ))}

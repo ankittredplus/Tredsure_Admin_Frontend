@@ -25,6 +25,8 @@ const MainLayout = () => {
   location.pathname.includes("/deals/create") ||
   location.pathname.includes("/payout/repayment/past") ||
   location.pathname.includes("/payout/repayment/detail") ||
+    location.pathname.includes("/payout/earlyrepayment/past") ||
+  location.pathname.includes("/payout/earlyrepayment/detail") ||
   vendorDetailPage.test(location.pathname);
   const isProfile = location.pathname === "/profile";
 

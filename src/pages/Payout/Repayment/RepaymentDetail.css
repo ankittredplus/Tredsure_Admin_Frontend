@@ -631,3 +631,48 @@
   padding: 12px 20px;
   border-radius: 10px;
 }
+
+.rd-header-right {
+  display: flex;
+  gap: 12px;               /* 🔥 gap between buttons */
+  flex-wrap: wrap;         /* responsive wrap */
+}
+
+.rd-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 26px; /* exact figma */
+  gap: 6px;
+
+  border-radius: 15px 15px 15px 14px; /* slight asymmetry */
+  
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+
+  box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.rd-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .rd-header-right {
+    flex-direction: column;
+  }
+
+  .rd-header-right .rd-btn {
+    width: 100%;
+  }
+}
