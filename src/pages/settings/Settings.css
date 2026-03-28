@@ -1,0 +1,559 @@
+.settings {
+  padding: 24px;
+}
+
+/* Tabs */
+.settings-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.settings-tab {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1a1b25;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.settings-tab:hover {
+    background: #22c55e;
+    color: #fff;
+}
+
+.settings-tab.active {
+  background: #22c55e;
+  color: #fff;
+}
+
+/* Grid Layout */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Card */
+.settings-card {
+  background: linear-gradient(180deg, #070811 0%, #11121b 100%);
+  border-radius: 21px;
+  padding: 24px;
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  gap: 25px;
+
+  height: fit-content;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #1a1b25;
+  color: #fff;
+}
+
+/* Button */
+.save-btn {
+  background: #22c55e;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+}
+
+/* List */
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #151722;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color:#ffffff;
+  gap: 12px;
+}
+
+.dots {
+  cursor: pointer;
+  color:#ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dots2 {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.dots2 img {
+  width: 16px;   /* adjust based on UI */
+  height: 16px;
+  object-fit: contain;
+}
+/* Font Dropdown */
+.font-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.settings-editor {
+  overflow: visible;
+}
+.font-dropdown {
+  position: relative;
+  z-index: 20;
+}
+/* Force ALL editor text to white */
+.settings-editor .ProseMirror {
+  color: #ffffff !important;
+}
+
+/* Also for nested elements */
+.settings-editor .ProseMirror * {
+  color: #ffffff !important;
+}
+.font-menu {
+  z-index: 9999;
+}
+/* Selected (14 ⌄) */
+.font-selected {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #e5e7eb;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+}
+.dropdown-arrow {
+  font-size: 14px;     /* match text size */
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  margin-top: 1px;     /* tiny adjustment for pixel perfection */
+  opacity: 0.7;
+  color: #ffffff;
+}
+.toolbar-select {
+  color: #ffffff;
+}
+/* Arrow */
+.font-selected span {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Dropdown menu */
+.font-menu {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background: #0f111a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 70px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  z-index: 99999;
+}
+
+/* Options */
+.font-option {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #e5e7eb;
+  cursor: pointer;
+  text-align: center;
+}
+
+.font-option:hover {
+  background: #1a1b25;
+}
+
+
+/* FAQ */
+
+/* FAQ CARD (single box like Figma) */
+.faq-card {
+  position: relative;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+
+  background: linear-gradient(180deg, #0b0d18 0%, #11121b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  color: #ffffff;
+}
+
+/* Header */
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Question */
+.faq-header h4 {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+  flex: 1;
+}
+
+/* Answer */
+.faq-answer {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #bfc3c9;
+  line-height: 1.6;
+}
+
+/* 3 dots */
+.dots2 {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* DROPDOWN (like figma) */
+.faq-dropdown {
+  position: absolute;
+  top: 40px;
+  right: 10px;
+
+  padding: 12px 14px;
+  border-radius: 18px;
+
+  background: rgba(30, 32, 40, 0.85);
+  backdrop-filter: blur(16px);
+
+  box-shadow: 0 0 21px rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  z-index: 100;
+}
+
+/* Buttons */
+.faq-dropdown button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.faq-answer {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #bfc3c9;
+  line-height: 1.6;
+
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-header h4 {
+  cursor: pointer;
+}
+
+.settings-card h3 {
+  margin-bottom: 16px; /* 👈 add this */
+}
+
+
+/* Card */
+.old-terms-card {
+  background: linear-gradient(180deg, #070811 0%, #11121b 100%);
+  border-radius: 21px;
+  padding: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Title */
+.old-terms-card h3 {
+  color: #ffffff;
+  font-size: 18px;
+  margin: 0 0 8px 0;
+}
+
+/* Chips container */
+.old-terms-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Individual chip */
+.old-terms-chip {
+  padding: 10px 18px;
+  border-radius: 10px;
+
+  background: linear-gradient(180deg, #1a1b25, #2a2c36);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #ffffff;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Hover (optional but nice) */
+.old-terms-chip:hover {
+  background: #2f3240;
+}
+
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background:transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+/* Modal */
+.version-modal {
+  width: 90%;
+  max-width: 900px;
+
+  background: linear-gradient(180deg, #070811, #11121b);
+  border-radius: 28px;
+  padding: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 21px rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  color: #fff;
+  margin: 0;
+}
+
+.modal-date {
+  color: #bfc3c9;
+  font-size: 14px;
+}
+
+/* Content */
+.modal-content {
+  max-height: 400px;
+  overflow-y: auto;
+
+  background: #0b0d18;
+  padding: 16px;
+  border-radius: 16px;
+
+  color: #bfc3c9;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-green {
+  background: #22c55e;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: white;
+}
+
+.btn-grey {
+  background: #2a2c36;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: white;
+}
+
+
+/* BUSINESS CATEGORIES */
+
+.bc-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+.bc-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* clean spacing like Figma */
+
+  height: fit-content; /* 🔥 important */
+}
+.bc-card h3 {
+  margin: 0; /* remove bottom margin */
+}
+
+.bc-title {
+  margin: 0;
+}
+.bc-btn {
+  width: fit-content;
+}
+.bc-card {
+  background: linear-gradient(180deg, #070811 0%, #11121b 100%);
+  padding: 24px;
+  border-radius: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  /* ✨ subtle depth */
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+}
+.bc-card h3 {
+  margin-bottom: 12px;
+}
+.bc-title {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.bc-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #2a2f3a;
+  background: transparent;
+  color: #fff;
+}
+
+.bc-btn {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+}
+
+.bc-chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bc-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: #2a2f3a;
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+/* 🔥 HOVER EFFECT (like image 1) */
+.bc-chip:hover {
+  border: 1px solid #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ❌ default delete hidden */
+.bc-delete {
+  display: none;
+}
+
+/* 🔥 show floating button on hover */
+.bc-chip:hover .bc-delete {
+  display: block;
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 14px;
+  color: #22c55e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bc-chip:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+
+.bc-range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bc-swap-icon {
+  width: 26px;
+  height: 26px;
+  opacity: 1;
+  transition: all 0.2s ease;
+  position: relative;
+  top: 6px;
+}

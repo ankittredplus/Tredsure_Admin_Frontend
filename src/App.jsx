@@ -44,6 +44,7 @@ import ContactSupport from "./pages/ContactSupport/ContactSupport";
 import Permission from "./pages/Permission/Permission";
 import UserAccess from "./pages/Permission/UserAccess";
 import Reports from "./pages/Reports/Reports";
+import Settings from "./pages/settings/Settings";
 
 const Login = lazy(() => import("./pages/Authentication/Login/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
@@ -116,6 +117,7 @@ function App() {
     <Route path="/permission" element={<Permission />} />
     <Route path="/permission/useraccess" element={<UserAccess />} />
     <Route path="/reports" element={<Reports />} />
+    <Route path="/settings" element={<Settings />} />
    </Route>
   </Routes>
   </Suspense>
