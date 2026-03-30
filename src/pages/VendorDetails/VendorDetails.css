@@ -10,7 +10,9 @@
 }
 
 .info-row {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px; /* small spacing between label and value */
 }
 .value {
   word-break: break-word;
@@ -18,20 +20,20 @@
 }
 .label {
   color: #22c55e;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  display: inline;
+  flex-shrink: 0; /* prevents label from shrinking */
 }
 
 .label::after {
-  content: " - ";
+  content: " -";
 }
 
 .value {
-  font-size: 13px;
+  font-size: 14px;
   color: #ffffff;
-  display: inline;
+  word-break: break-word;
 }
 
 .vendor-details-header {

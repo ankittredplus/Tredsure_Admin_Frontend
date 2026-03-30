@@ -145,8 +145,20 @@
 
 .label {
   color: #22c55e;
+  font-size: 14px;
   font-weight: 500;
-  font-size: 16px;
+  white-space: nowrap;
+  flex-shrink: 0; /* prevents label from shrinking */
+}
+
+.label::after {
+  content: " -";
+}
+
+.value {
+  font-size: 14px;
+  color: #ffffff;
+  word-break: break-word;
 }
 
 .card-title {
@@ -160,9 +172,8 @@
 
 .info-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 6px; /* small spacing between label and value */
 }
 
 .verified-icon {

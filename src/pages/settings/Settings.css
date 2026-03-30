@@ -557,3 +557,162 @@
   position: relative;
   top: 6px;
 }
+
+.bc-error {
+  color: red;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+
+/* contact */
+
+/* Container */
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Card Base */
+.contact-card {
+  background: linear-gradient(180deg, #070811, #11121b);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 21px;
+  padding: 24px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Title */
+.contact-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Label */
+.contact-label {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* Inputs */
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Textarea */
+.contact-textarea {
+  min-height: 70px;
+  resize: none;
+}
+
+/* Buttons */
+.contact-btn {
+  background: #1db954;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.contact-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Button row */
+.contact-btn-row {
+  display: flex;
+  gap: 12px;
+}
+.contact-error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+/* Info Section */
+.contact-info-wrapper {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.contact-info-box {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.info-title {
+  font-weight: 600;
+}
+
+.info-sub {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.info-text {
+  font-size: 14px;
+}
+
+/* ========================= */
+/* 📱 RESPONSIVE BREAKPOINTS */
+/* ========================= */
+
+/* Mobile */
+@media (max-width: 576px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-wrapper {
+    flex-direction: column;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .contact-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-card-lg {
+    grid-column: span 2;
+  }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .contact-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+  .contact-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

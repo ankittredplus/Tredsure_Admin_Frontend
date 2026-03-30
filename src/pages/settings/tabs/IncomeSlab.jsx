@@ -5,12 +5,12 @@ import SwapIcon from "../../../assets/images/swap.png";
 export default function IncomeSlab() {
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
-
+  const [error, setError] = useState("");
   const [ranges, setRanges] = useState([]);
 
   // 🔢 format number to ₹ format
   const format = (num) =>
-    "₹" + num.toLocaleString("en-IN");
+    "₹" + Number(num).toLocaleString("en-IN");
 
   // 🧠 convert to label
 const getLabel = (item) => {
@@ -29,12 +29,20 @@ const getLabel = (item) => {
 const handleAdd = () => {
   const s = Number(start);
   const e = Number(end);
-
+  setError("");
   // validations
-  if (!s || !e) return;
-  if (s >= e) return alert("Start must be less than End");
-  if (s === e) return alert("Start and End cannot be same");
-  if (e === 0) return alert("End cannot be 0");
+  if (start === "" || end === "") return setError("Both fields are required");
+  // ❌ no decimals (only integers)
+  if (!Number.isInteger(s) || !Number.isInteger(e)) {
+    return setError("Amount must be a whole number.");
+  }
+  if (s < 0 || e < 0) {
+    return setError("Amount cannot be negative");
+  }
+  if (s >= e) return setError("Start must be less than End");
+  if (e === 0) {
+    return setError("End cannot be 0");
+  }
 
   let newItem = null;
 
@@ -65,7 +73,7 @@ const handleAdd = () => {
   });
 
   if (isDuplicate) {
-    alert("This slab already exists");
+    setError("This slab already exists");
     return;
   }
 
@@ -81,8 +89,26 @@ const handleAdd = () => {
   setRanges(updated);
   setStart("");
   setEnd("");
+  setError("");
+};
+const handleStartChange = (e) => {
+  let value = e.target.value;
+
+  // keep only digits
+  value = value.replace(/\D/g, "");
+
+  setStart(value);
+  setError("");
 };
 
+const handleEndChange = (e) => {
+  let value = e.target.value;
+
+  value = value.replace(/\D/g, "");
+
+  setEnd(value);
+  setError("");
+};
   // ❌ DELETE
   const handleDelete = (index) => {
     const updated = ranges.filter((_, i) => i !== index);
@@ -95,12 +121,12 @@ const handleAdd = () => {
       <div className="bc-card bc-card-left">
         <h3 className="bc-title">Add Income Slab</h3>
 
-        <div style={{ display: "flex", gap: "12px" }}>
+        <div style={{ display: "flex", gap: "12px" }}> 
           <input
-            type="number"
+            type="text"
             placeholder="Start Range"
-            value={start}
-            onChange={(e) => setStart(e.target.value)}
+            value={start ? format(start) : ""}
+            onChange={handleStartChange}
             className="bc-input"
           />
 <img
@@ -113,14 +139,14 @@ const handleAdd = () => {
     }}
   />
           <input
-            type="number"
+            type="text"
             placeholder="End Range"
-            value={end}
-            onChange={(e) => setEnd(e.target.value)}
+            value={end ? format(end) : ""}
+            onChange={handleEndChange}
             className="bc-input"
           />
         </div>
-
+        {error && <p className="bc-error">{error}</p>}
         <button className="bc-btn" onClick={handleAdd}>
           Save
         </button>

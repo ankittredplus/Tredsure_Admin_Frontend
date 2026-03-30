@@ -1,0 +1,291 @@
+/* BASE (Mobile First) */
+.sla-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+/* LEFT + RIGHT full width on mobile */
+.sla-left,
+.sla-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* CARD */
+.sla-card {
+  background: linear-gradient(180deg, #070811 0%, #11121B 100%);
+  padding: 24px;
+  border-radius: 21px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sla-card h3 {
+  color: #e5e7eb;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+/* TEXTAREA */
+.sla-textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: none;
+  background: transparent;
+  color: #d1d5db;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+/* placeholder color */
+.sla-textarea::placeholder {
+  color: #6b7280;
+}
+
+/* focus effect */
+.sla-textarea:focus {
+  border: 1px solid #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+/* SAVE BUTTON (FIGMA STYLE) */
+.sla-save {
+  margin-top: 16px;
+  background: #22c55e;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 14px;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  width: fit-content;
+  transition: 0.2s ease;
+}
+
+/* button hover */
+.sla-save:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+}
+
+
+/* HISTORY CONTAINER */
+.sla-history {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* CHIP STYLE */
+.sla-chip {
+  padding: 12px 20px;
+  border-radius: 14px;
+
+  /* gradient like figma */
+  background: linear-gradient(180deg, #1a1c25 0%, #0f111a 100%);
+
+  /* subtle border */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* HOVER EFFECT (very important for premium feel) */
+.sla-chip:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, #222531 0%, #141722 100%);
+}
+
+/* ACTIVE / SELECTED CHIP */
+.sla-chip.active {
+  border-color: #22c55e;
+  color: #22c55e;
+  background: linear-gradient(180deg, #0f1f17 0%, #07130d 100%);
+}
+
+
+/* HISTORY BUTTONS */
+.sla-history {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sla-history button {
+  background: linear-gradient(145deg, #1f2937, #111827);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+/* hover */
+.sla-history button:hover {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+/* CONTAINER SPACING IMPROVEMENT */
+.sla-left {
+  gap: 16px;
+}
+
+
+/* PREVIEW */
+.preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.preview {
+  width: 100%;
+  height: auto;          /* 🔥 IMPORTANT */
+  overflow: visible;     /* 🔥 IMPORTANT */
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  flex-wrap: wrap
+}
+.preview-container {
+  background: #e5e7eb;
+  padding: 20px;
+}
+.a4-page {
+  font-family: "Inter", sans-serif;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;                 /* 🔥 remove centering */
+  padding: 20px 30px;       /* optional spacing */
+  box-sizing: border-box;
+  border-radius: 0; 
+}
+
+/* Typography */
+.a4-page h1 {
+  font-size: 28px;
+  color: #16a34a;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.a4-page h2 {
+  font-size: 18px;
+  color: #16a34a;
+  margin-top: 20px;
+}
+
+.a4-page p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.a4-page strong {
+  font-weight: 600;
+}
+
+/* Header */
+.sla-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sla-sub {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* CIN GST Row */
+.sla-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+/* Sections */
+.section-title {
+  color: #16a34a;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+/* ========================= */
+/* 📱 TABLET (≥768px) */
+/* ========================= */
+@media (min-width: 768px) {
+  .sla-container {
+    gap: 16px;
+  }
+
+  .sla-card {
+    padding: 16px;
+  }
+
+  .sla-textarea {
+    min-height: 140px;
+    font-size: 15px;
+  }
+
+}
+
+/* ========================= */
+/* 💻 LAPTOP (≥1024px) */
+/* ========================= */
+@media (min-width: 1024px) {
+  .sla-container {
+    flex-direction: row;
+  }
+
+  .sla-left {
+    width: 30%;
+  }
+
+  .sla-right {
+    width: 70%;
+  }
+
+  .sla-textarea {
+    min-height: 150px;
+  }
+}
+
+/* ========================= */
+/* 🖥 DESKTOP (≥1280px) */
+/* ========================= */
+@media (min-width: 1280px) {
+  .sla-container {
+    gap: 20px;
+  }
+
+  .sla-card {
+    padding: 18px;
+  }
+
+}
