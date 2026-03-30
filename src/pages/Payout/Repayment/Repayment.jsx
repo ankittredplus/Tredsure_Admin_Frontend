@@ -217,23 +217,38 @@ const Repayment = () => {
 
         {/* LEFT SIDE */}
         <div className="master-summary">
-          <div className="summary-box">
-            <p className="summary-title">Total Monthly Repayment</p>
-            <div className="summary-value-row">
-              <h2>₹12,20,000</h2>
-              <h4 className="summary-month">April</h4>
-            </div>
-          </div>
 
-          <div className="summary-box">
-            <p className="summary-title">Total Unpaid Amount</p>
-            <h2>₹1,20,000</h2>
-          </div>
+                <div className="summary-box">
+                  <p className="summary-title">Total Monthly Repayment</p>
+                  <div className="summary-value-row">
+                    <h2>₹12,20,000</h2>
+                    <h4 className="summary-month">April</h4>
+                  </div>
+                </div>
 
-          <div className="summary-box">
-            <p className="summary-title">Total Paid Amount </p>
-            <h2>24</h2>
-          </div>
+                <div className="summary-box">
+                  <p className="summary-title">Total Unpaid Amount</p>
+                  <div className="summary-value-row">
+                  <h2>₹1,20,000</h2>
+                  <h4 className="summary-month">April</h4>
+                  </div>
+                </div>
+
+                <div className="summary-box">
+                  <p className="summary-title">Total Paid Amount </p>
+                  <div className="summary-value-row">
+                  <h2>₹1,20,000</h2>
+                  <h4 className="summary-month">April</h4>
+                  </div>
+                </div>
+
+                <div className="summary-box">
+                  <p className="summary-title">Upcoming Repayment </p>
+                  <div className="summary-value-row">
+                  <h2>₹1,20,000</h2>
+                  <h4 className="summary-month">May</h4>
+                  </div>
+                </div>
         </div>
 
         {/* RIGHT SIDE */}

@@ -286,7 +286,7 @@ setIndustryOptionsState((prev) => [...prev, newOption]);
 <ReusableDropdown
   value={formData.city}
   options={cityOptions}
-  placeholder="Select or add city"
+  placeholder="Select or Add city"
   onChange={(val) => {
     setFormData({
       ...formData,
@@ -332,7 +332,7 @@ setIndustryOptionsState((prev) => [...prev, newOption]);
 <ReusableDropdown
   value={formData.state}
   options={stateOptions}
-  placeholder="Select or add state"
+  placeholder="Select or Add state"
   onChange={(val) => {
     setFormData({
       ...formData,

@@ -11,7 +11,6 @@ const Permission = () => {
   const [emailFilter, setEmailFilter] = useState("");
   const [designationFilter, setDesignationFilter] = useState("");
   const [mobileFilter, setMobileFilter] = useState("");
-
   const [tableData, setTableData] = useState([
     {
       srNo: "01",
@@ -63,7 +62,6 @@ const Permission = () => {
       mobile: "6655443322",
     },
   ]);
-
   const filteredData = tableData.filter(
     (item) =>
       item.user.toLowerCase().includes(userFilter.toLowerCase()) &&
@@ -73,8 +71,7 @@ const Permission = () => {
         .includes(designationFilter.toLowerCase()) &&
       item.mobile.includes(mobileFilter)
   );
-
-   const handleDelete = (srNo) => {
+  const handleDelete = (srNo) => {
      const updatedData = tableData.filter((item) => item.srNo !== srNo);
       setTableData(updatedData);
    };
