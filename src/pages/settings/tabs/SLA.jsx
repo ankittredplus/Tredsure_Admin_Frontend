@@ -13,6 +13,8 @@ export default function SLA() {
       date: new Date().toLocaleDateString(),
     };
     setAgreements((prev) => [newAgreement, ...prev]);
+ 
+    setHtml("");
   };
 
   const loadAgreement = (item) => {
