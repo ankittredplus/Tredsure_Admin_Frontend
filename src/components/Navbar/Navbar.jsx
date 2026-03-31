@@ -210,7 +210,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
       <span className="crumb-arrow">›</span>
 
       <div className="crumb active">
-        <img src={EditIcon} className="crumb-icon" />
+        <img src={isEdit ? EditIcon : VendorIcon} className="crumb-icon" />
         {isEdit ? "Edit Vendor" : "Vendor Details"}
       </div>
 

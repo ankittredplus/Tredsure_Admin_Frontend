@@ -11,16 +11,7 @@ const VendorDetails = () => {
     const [openWithdrawModal, setOpenWithdrawModal] = useState(false);
     const { vendorType, id } = useParams();
     const btnRef = useRef();
-    console.log(openFinancialModal);
-    const Row = ({ label, value }) => (
-      <div className="cf-row">
-        <span className="cf-label">{label}</span>
-        <span className="cf-value">{value}</span>
-      </div>
-    );
-    const Bullet = ({ text }) => (
-      <li className="cf-bullet">{text}</li>
-    );
+
   return (
     <div className="vendor-details-page">
       {/* Header Card */}
@@ -59,18 +50,29 @@ const VendorDetails = () => {
 </div>
 
         <div className="vendor-header-actions">
-          <button
+<button
+  ref={btnRef}
+  onClick={() => setOpenFYModal(true)}
+  classname="primary-btn"
+>
+  Upload New FY Document
+</button>
+
+<button
   onClick={() => navigate(`/vendor/${vendorType}/${id}/deals`)}
+  classname="primary-btn"
 >
   List of Deals
 </button>
+
 <button
   ref={btnRef}
   onClick={() => setOpenFinancialModal(true)}
+  classname="primary-btn"
 >
-  Company Financial Details
+  Vendor Documents 
+  {/* Company Financial Details */}
 </button>
-
 {openFinancialModal && (
   <FinancialYearModal
     open={openFinancialModal}
@@ -81,8 +83,9 @@ const VendorDetails = () => {
     }
   />
 )}
+
 <button
-  className="vendor-btn primary"
+  className="vprimary-btn"
   onClick={() => setOpenWithdrawModal(true)}
 >
   Withdrawal
@@ -249,11 +252,11 @@ const VendorDetails = () => {
 
   </div>
 </div>
-      </div>
-      <WithdrawalModal
-  open={openWithdrawModal}
-  onClose={() => setOpenWithdrawModal(false)}
-/>
+        </div>
+        <WithdrawalModal
+          open={openWithdrawModal}
+          onClose={() => setOpenWithdrawModal(false)}
+        />
     </div>
     
   );

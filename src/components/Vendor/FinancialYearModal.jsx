@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
 import "./FinancialYearModal.css";
 
 const FinancialYearModal = ({ open, onClose, anchorRef,onSelectYear  }) => {
-  const navigate = useNavigate();
-  const { id } = useParams();
   const popoverRef = useRef(null);
 
   const [position, setPosition] = useState({
@@ -71,7 +68,7 @@ const handleSelectYear = (year) => {
         }}
       >
         <h3 className="financial-modal-title">
-          Current Financial Record
+          Current Year Record
         </h3>
 
         <div className="financial-year-list">
@@ -84,7 +81,7 @@ const handleSelectYear = (year) => {
         </div>
 
         <h4 className="financial-subtitle">
-          Past Financial Record
+          Past Year Record
         </h4>
 
         <div className="financial-year-list">
