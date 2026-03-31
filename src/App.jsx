@@ -37,9 +37,12 @@ import AdminWallet from "./pages/AdminWallet/AdminWallet";
 import Repayment from "./pages/Payout/Repayment/Repayment";
 import RepaymentDetail from "./pages/Payout/Repayment/RepaymentDetail";
 import PastRepayment from "./pages/Payout/Repayment/PastRepayment";
+import PastRepaymentDetail from "./pages/Payout/Repayment/PastRepaymentDetail";
 import EarlyRepayment from "./pages/Payout/EarlyRepayment/EarlyRepayment";
-import PastEarlyRepayment from "./pages/Payout/EarlyRepayment/PastEarlyRepayment";
 import EarlyRepaymentDetail from "./pages/Payout/EarlyRepayment/EarlyRepaymentDetail";
+import PastEarlyRepayment from "./pages/Payout/EarlyRepayment/PastEarlyRepayment";
+import PastEarlyRepaymentDetail from "./pages/Payout/EarlyRepayment/PastEarlyRepaymentDetail";
+
 import ContactSupport from "./pages/ContactSupport/ContactSupport";
 import Permission from "./pages/Permission/Permission";
 import UserAccess from "./pages/Permission/UserAccess";
@@ -118,6 +121,8 @@ function App() {
     <Route path="/permission/useraccess" element={<UserAccess />} />
     <Route path="/reports" element={<Reports />} />
     <Route path="/settings" element={<Settings />} />
+    <Route path="/payout/repayment/past/detail" element={<PastRepaymentDetail />} />
+    <Route path="/payout/earlyrepayment/past/detail" element={<PastEarlyRepaymentDetail />} />
    </Route>
   </Routes>
   </Suspense>

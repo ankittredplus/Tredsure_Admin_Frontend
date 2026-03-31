@@ -288,3 +288,122 @@
     overflow: visible;    /* show full text */
   }
 }
+
+
+/* =========================
+   FINANCIAL CARD ISOLATION
+   ========================= */
+.vendor-details-grid > .financial-card {
+  grid-column: span 3;
+}
+
+/* =========================
+   CONTENT FIX
+   ========================= */
+
+.vendor-card.financial-card .financial-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Divider */
+.vendor-card.financial-card .financial-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   ROW FIX (MAIN ISSUE)
+   ========================= */
+
+.vendor-card.financial-card .financial-row {
+  display: inline-flex;   /* IMPORTANT FIX */
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+/* Label */
+.vendor-card.financial-card .financial-label {
+  color: #22c55e;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Dash */
+.vendor-card.financial-card .financial-label::after {
+  content: " -";
+  margin-left: 4px;
+  color: #22c55e;
+}
+
+/* Value */
+.vendor-card.financial-card .financial-value {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* =========================
+   SECTION FIX
+   ========================= */
+
+.vendor-card.financial-card .financial-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vendor-card.financial-card .highlight {
+  color: #22c55e;
+  font-weight: 400;
+}
+/* Section title inline */
+.vendor-card.financial-card .financial-section > .financial-label {
+  display: inline-block;
+}
+
+/* =========================
+   LIST FIX
+   ========================= */
+
+.vendor-card.financial-card .financial-list {
+  margin-left: 18px;
+  margin-top: 4px;
+  padding: 0;
+}
+
+.vendor-card.financial-card .financial-list li {
+  color: #ffffff;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+/* =========================
+   MOBILE SAFE
+   ========================= */
+
+@media (max-width: 600px) {
+  .vendor-card.financial-card .financial-row {
+    flex-wrap: wrap;
+  }
+
+  .vendor-card.financial-card .financial-label::after {
+    content: "";
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .vendor-details-grid > .financial-card {
+    grid-column: span 2; /* matches your 2-column layout */
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .vendor-details-grid > .financial-card {
+    grid-column: span 1;
+  }
+}
+

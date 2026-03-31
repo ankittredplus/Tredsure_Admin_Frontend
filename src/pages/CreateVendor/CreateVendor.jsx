@@ -8,9 +8,13 @@ import LegalCompliance from "../../components/Vendor/CreateVendor/LegalComplianc
 import PrimaryAccountDetails from "../../components/Vendor/CreateVendor/PrimaryAccountDetails";
 import SecondaryAccountDetails from "../../components/Vendor/CreateVendor/SecondaryAccountDetails";
 import UploadFiles from "../../components/Vendor/CreateVendor/UploadFiles";
+import CoreFinancialsSummary from "../../components/Vendor/CreateVendor/CoreFinancialsSummary";
 import "./CreateVendor.css";
+
+
 const CreateVendor = () => {
-  const { id } = useParams();
+
+const { id } = useParams();
 const isEdit = Boolean(id);
 const [formData, setFormData] = useState({
 
@@ -28,6 +32,8 @@ city: "",
 state: "",
 pincode: "",
 score: "",
+product: "",
+business: "",
 
 // OWNERSHIP DETAILS
 ownerName: "",
@@ -58,6 +64,28 @@ cinNumber: "",
 tinNumber: "",
 dinNumber: "",
 udyamRegistrationNumber: "",
+
+// CORE FINANCIALS SUMMARY
+
+// Revenue
+revenue_FY24: "",
+revenue_FY23: "",
+revenue_FY22: "",
+// Net Worth & Profit
+netWorth: "",
+netProfit: "",
+// Receivables / Profitability / Market
+receivables: "",
+profitability: "",
+market: "",
+// Operating Cash Flow
+ocf_FY24: "",
+ocf_FY23: "",
+ocf_FY22: "",
+// Debt
+longDebt: "",
+shortDebt: "",
+grossDebt: "",
 
 // PRIMARY ACCOUNT
 primaryBankName: "",
@@ -100,6 +128,20 @@ bankStatements: null,
 sanctionLetters: null,
 futureProjections: null,
 
+// ADD THESE (FILE UPLOADS - NEW)
+
+businessAddressProof: null,
+
+adhaarCard: null,
+residentialProof: null,
+
+vendorSla: null,
+blankSignedCheques: null,
+
+directorNetWorthCertification: null,
+companyNetWorthCertification: null,
+tredSureScoreDocument: null,
+
 });
 const [errors, setErrors] = useState({});
 const requiredFields = [
@@ -117,6 +159,8 @@ const requiredFields = [
 "state",
 "pincode",
 "score",
+"product",
+"business",
 
 // OWNERSHIP DETAILS
 "ownerName",
@@ -147,6 +191,23 @@ const requiredFields = [
 "tinNumber",
 "dinNumber",
 "udyamRegistrationNumber",
+
+// CORE FINANCIALS SUMMARY
+
+"revenue_FY24",
+"revenue_FY23",
+"revenue_FY22",
+"netWorth",
+"netProfit",
+"receivables",
+"profitability",
+"market",
+"ocf_FY24",
+"ocf_FY23",
+"ocf_FY22",
+"longDebt",
+"shortDebt",
+"grossDebt",
 
 // PRIMARY ACCOUNT
 "primaryBankName",
@@ -242,6 +303,12 @@ useEffect(() => {
   setErrors={setErrors}
 />
 
+<CoreFinancialsSummary
+  formData={formData}
+  setFormData={setFormData}  errors={errors}
+  setErrors={setErrors}
+/>
+
 <PrimaryAccountDetails
   formData={formData}
   setFormData={setFormData}  errors={errors}
@@ -254,13 +321,13 @@ useEffect(() => {
   setErrors={setErrors}
 />
 
-        <div className="upload-full">
-          <UploadFiles
-            formData={formData}
-            setFormData={setFormData}  errors={errors}
-  setErrors={setErrors}
-          />
-        </div>
+<div className="upload-full">
+  <UploadFiles
+    formData={formData}
+    setFormData={setFormData}  errors={errors}
+    setErrors={setErrors}
+  />
+</div>
 
 <div className="button-row">
   <button className="cancel-btn">Cancel</button>
@@ -271,6 +338,6 @@ useEffect(() => {
       </div>
     </div>
   );
-};
+}; 
 
 export default CreateVendor;

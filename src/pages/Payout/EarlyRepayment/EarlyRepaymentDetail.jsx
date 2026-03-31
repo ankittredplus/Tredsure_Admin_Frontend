@@ -1,12 +1,20 @@
-import "../Repayment/RepaymentDetail.css";
-import WithdrawalModal from "../../../components/Vendor/WithdrawalModal";
 import { useState } from "react";
+import "../Repayment/RepaymentDetail.css";
+import ArrowDown from "../../../assets/images/arrowdown.png";
+import WithdrawalModal from "../../../components/Vendor/WithdrawalModal";
 
 
 const EarlyRepaymentDetail = () => {
     const [open, setOpen] = useState(false);
-    const [openMail, setOpenMail] = useState(false);
     const [withdrawOpen, setWithdrawOpen] = useState(false);
+    const [showReferrals, setShowReferrals] = useState(true);
+    const referralData = Array.from({ length: 5 }, (_, i) => ({
+      id: i + 1,
+      name: `Referrer ${i + 1}`,
+      referrerCode: `REF${1000 + i}`,
+      commission: 2000 + i * 100,
+      refereeCode: `USER${2000 + i}`,
+    }));
   return (
     <div className="rd-page">
 
@@ -252,6 +260,83 @@ const EarlyRepaymentDetail = () => {
       onClose={() => setWithdrawOpen(false)}
       type="cancel"
     />
+     
+     {/* ================= TABLE ================= */}
+      <div className="rd-table-section">
+        {/* ===== REFERRAL WRAPPER ===== */}
+        <div className="rd-accordion">
+          <div
+            className="rd-accordion-header"
+            onClick={() => setShowReferrals((p) => !p)}
+          >
+            <span>Referral</span>
+            <img
+              src={ArrowDown}
+              alt="arrow"
+              className={`rd-accordion-icon ${
+                showReferrals ? "open" : ""
+              }`}
+            />
+          </div>
+          
+          {showReferrals  && (
+            <div className="rd-table-card">
+              <div className="rd-table-wrapper">
+                <table className="rd-table">
+                        
+                  <thead>
+                    <tr className="th-row">                             
+                        
+                      <th>
+                        <div className="th-content">
+                          <span>Referrer Name</span>
+                        </div>
+                      </th>
+                        
+                      <th>
+                        <div className="th-content">
+                          <span>Referrer Code</span>
+                        </div>
+                      </th>
+                        
+                      <th>
+                        <div className="th-content">
+                          <span>Referral Commission</span>
+                        </div>
+                      </th>
+                        
+                      <th>
+                        <div className="th-content">
+                          <span>Referee Code</span>
+                        </div>
+                      </th>                              
+                        
+                    </tr>
+                  </thead>
+                         
+                  <tbody>
+                    {referralData.map((item, index) => (
+                      <tr key={item.id}>
+                                                                      
+                        <td>{item.name}</td>
+                    
+                        <td>{item.referrerCode}</td>
+                    
+                        <td>₹{item.commission.toLocaleString()}</td>
+                    
+                        <td>{item.refereeCode}</td>
+                    
+                      </tr>
+                    ))}
+                  </tbody>
+                
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+  
+      </div>
     </div>
   );
 };

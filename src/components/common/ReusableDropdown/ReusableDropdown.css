@@ -105,9 +105,23 @@
 
 /* Placeholder style */
 .rd-add-inline input::placeholder {
+  font-family: 'Saira', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0;
   color: rgba(255,255,255,0.6);
 }
+.rd-selected {
+  font-family: 'Saira', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #fff;
+}
 
+.rd-selected.placeholder {
+  color: rgba(255,255,255,0.6);
+}
 /* Focus effect */
 .rd-add-inline input:focus {
   border-bottom: 1px solid #4da3ff;

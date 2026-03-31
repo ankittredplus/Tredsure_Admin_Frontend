@@ -12,7 +12,15 @@ const VendorDetails = () => {
     const { vendorType, id } = useParams();
     const btnRef = useRef();
     console.log(openFinancialModal);
-
+    const Row = ({ label, value }) => (
+      <div className="cf-row">
+        <span className="cf-label">{label}</span>
+        <span className="cf-value">{value}</span>
+      </div>
+    );
+    const Bullet = ({ text }) => (
+      <li className="cf-bullet">{text}</li>
+    );
   return (
     <div className="vendor-details-page">
       {/* Header Card */}
@@ -99,27 +107,31 @@ const VendorDetails = () => {
     />
   </div>
 </div>
-<div className="vendor-card">
-  <h3 className="vendor-card-title">Author Person Details</h3>
+
+<div className="vendor-card"> 
+  <h3 className="vendor-card-title">Owner Details</h3>
 
   <div className="vendor-info-list">
     <InfoRow label="Name" value="Hardik Radadiya" />
-    <InfoRow label="Mail ID" value="hardikradadiya45@gmail.com" />
-    <InfoRow label="Contact No." value="1234567890" />
+    <InfoRow label="Mail ID" value="hardikradadiya145@gmail.com" />
+    <InfoRow label="Contact no." value="1234567890" />
+    <InfoRow label="Alternate No" value="1234567890" />
     <InfoRow label="Designation" value="CEO" />
-    <InfoRow
+    <InfoRow 
       label="Address"
       value="914, Maple Trade Ctr Rd, nr. Surdhara Circle, Memnagar, Ahmedabad, Gujarat 380052"
     />
   </div>
 </div>
-<div className="vendor-card">
+
+<div className="vendor-card"> 
   <h3 className="vendor-card-title">Authorized Details</h3>
 
   <div className="vendor-info-list">
     <InfoRow label="Contact Person Name" value="William John Sharp" />
     <InfoRow label="Mail ID" value="shanghaielectricindia@gmail.com" />
     <InfoRow label="Contact No." value="1234567890" />
+    <InfoRow label="Alternate No." value="1234567890" />
     <InfoRow label="Designation" value="ReactJS" />
     <InfoRow
       label="Address"
@@ -127,28 +139,7 @@ const VendorDetails = () => {
     />
   </div>
 </div>
-<div className="vendor-card">
-  <h3 className="vendor-card-title">Legalize Document</h3>
 
-  <div className="vendor-info-list">
-    <InfoRow label="GSTIN No." value="27AAAAA0267HZ2N" />
-    <InfoRow label="CIN No." value="L01631KA2010PTC096843" />
-    <InfoRow label="PAN No." value="AACHA7027H" />
-    <InfoRow label="Udyam Registration No." value="UDYAM-XX-00-0000000" />
-    <InfoRow label="DIN Registration No." value="CBIC-YYYY-MM-ZZDR-NNNN" />
-  </div>
-</div>
-<div className="vendor-card">
-  <h3 className="vendor-card-title">Escrow Bank Details</h3>
-
-  <div className="vendor-info-list">
-    <InfoRow label="Bank Name" value="HDFC Bank" />
-    <InfoRow label="Branch Name" value="Memnagar Branch" />
-    <InfoRow label="Account Number" value="XXXXXXXXXXXX4589" />
-    <InfoRow label="IFSC Code" value="HDFC0001234" />
-    <InfoRow label="Account Type" value="Escrow Account" />
-  </div>
-</div>
 <div className="vendor-card">
   <h3 className="vendor-card-title">Primary Account Details</h3>
 
@@ -160,6 +151,7 @@ const VendorDetails = () => {
     <InfoRow label="Account Type" value="Current Account" />
   </div>
 </div>
+
 <div className="vendor-card">
   <h3 className="vendor-card-title">Secondary Account Details</h3>
 
@@ -169,6 +161,92 @@ const VendorDetails = () => {
     <InfoRow label="Account Number" value="XXXXXXXXXXXX3321" />
     <InfoRow label="IFSC Code" value="SBIN0004567" />
     <InfoRow label="Account Type" value="Savings Account" />
+  </div>
+</div> 
+
+<div className="vendor-card">
+  <h3 className="vendor-card-title">Legalize Document</h3>
+
+  <div className="vendor-info-list">
+    <InfoRow label="GSTIN No." value="27AAAAA0267HZ2N" />
+    <InfoRow label="CIN No." value="L01631KA2010PTC096843" />
+    <InfoRow label="PAN No." value="AACHA7027H" />
+    <InfoRow label="Udyam Registration No." value="UDYAM-XX-00-0000000" />
+    <InfoRow label="DIN Registration No." value="CBIC-YYYY-MM-ZZDR-NNNN" />
+  </div>
+</div>
+ 
+<div className="vendor-card">
+  <h3 className="vendor-card-title">Escrow Bank Details</h3>
+
+  <div className="vendor-info-list">
+    <InfoRow label="Bank Name" value="HDFC Bank" />
+    <InfoRow label="Branch Name" value="Memnagar Branch" />
+    <InfoRow label="Account Number" value="XXXXXXXXXXXX4589" />
+    <InfoRow label="IFSC Code" value="HDFC0001234" />
+    <InfoRow label="Account Type" value="Escrow Account" />
+  </div>
+</div>
+
+<div className="vendor-card financial-card">
+  <h3 className="vendor-card-title">Core Financials Summary</h3>
+
+  <div className="financial-body">
+
+    {/* Divider */}
+    <div className="financial-divider" />
+
+    {/* Row */}
+    <div className="financial-row">
+      <span className="financial-label">Latest FY Revenue (FY)</span>
+      <span className="financial-value">₹10,00,122 Cr</span>
+    </div>
+
+    {/* Section */}
+    <div className="financial-section">
+      <p className="financial-label">Last 2–3 Years Revenue</p>
+        <ul className="financial-list">
+          <li><span className="highlight">FY24:</span> ₹10,00,122 Cr (+2.6% YoY)</li>
+          <li><span className="highlight">FY23:</span> ₹9,74,864 Cr (+23.6% YoY)</li>
+          <li><span className="highlight">FY22:</span> ₹7,88,743 Cr</li>
+        </ul>
+    </div>
+
+    <div className="financial-row">
+      <span className="financial-label">Latest FY Net Profit (FY)</span>
+      <span className="financial-value">₹10,00,122 Cr</span>
+    </div>
+
+    <div className="financial-row">
+      <span className="financial-label">Net Worth (Total Equity)</span>
+      <span className="financial-value">₹10,00,122 Cr</span>
+    </div>
+
+    <div className="financial-section">
+      <p className="financial-label">Total Debt</p>
+      <ul className="financial-list">
+        <li><span className="highlight">Long-Term Debt:</span> ₹1,61,059 Cr</li>
+        <li><span className="highlight">Short-Term Borrowings:</span> ₹1,61,059 Cr</li>
+        <li><span className="highlight">Gross Debt:</span> ₹1,61,059 Cr</li>
+      </ul>
+    </div>
+
+    <div className="financial-row">
+      <span className="financial-label">Debt-to-Equity Ratio</span>
+      <span className="financial-value">0.16%</span>
+    </div>
+
+    <div className="financial-section">
+      <p className="financial-label">Operating Cash Flow (OCF)</p>
+      <ul className="financial-list">
+        <li><span className="highlight">Latest FY OCF (FY):</span> ₹10,00,122 Cr (+2.6% YoY)</li>
+        <li><span className="highlight">Trend if available:</span></li>
+        <li><span className="highlight">FY24:</span> ₹1,58,788 Cr</li>
+        <li><span className="highlight">FY23:</span> ₹1,58,788 Cr</li>
+        <li><span className="highlight">FY22:</span> ₹1,58,788 Cr</li>
+      </ul>
+    </div>
+
   </div>
 </div>
       </div>

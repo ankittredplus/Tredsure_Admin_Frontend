@@ -39,7 +39,7 @@ const ReusableDropdown = ({
     >
       {/* Selected Field */}
       <div
-        className="rd-selected"
+        className={`rd-selected ${!selected ? "placeholder" : ""}`}
         onClick={() => !disabled && setOpen(!open)}
       >
         {selected ? selected[labelKey] : placeholder}

@@ -463,6 +463,55 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+{/* {location.pathname === "/payout/repayment/detail" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/repayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Repayment Details
+    </div>
+
+  </div>
+)} */}
+
+{location.pathname === "/payout/repayment/past/detail" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/repayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb clickable" onClick={() => navigate("/payout/repayment/past")}>
+      <img src={RepaymentIcon} className="crumb-icon" />
+       Past Repayment 
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Past Repayment Details
+    </div>
+
+  </div>
+)}
+
 {location.pathname === "/payout/repayment/detail" && (
   <div className="breadcrumb-pill">
 
@@ -484,6 +533,7 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
   </div>
 )}
 
+
 {location.pathname === "/payout/earlyrepayment/past" && (
   <div className="breadcrumb-pill">
 
@@ -500,6 +550,34 @@ navigate(`/vendor/${vendorType}/${id}`);                      }}
     <div className="crumb active">
       <img src={RepaymentIcon} className="crumb-icon" />
       Past Early Repayment
+    </div>
+
+  </div>
+)}
+
+{location.pathname === "/payout/earlyrepayment/past/detail" && (
+  <div className="breadcrumb-pill">
+
+    <div
+      className="crumb clickable"
+      onClick={() => navigate("/payout/earlyrepayment")}
+    >
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Early Repayment
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb clickable" onClick={() => navigate("/payout/earlyrepayment/past")}>
+      <img src={RepaymentIcon} className="crumb-icon" />
+       Past Early Repayment 
+    </div>
+
+    <span className="crumb-arrow">›</span>
+
+    <div className="crumb active">
+      <img src={RepaymentIcon} className="crumb-icon" />
+      Past Early Repayment Details
     </div>
 
   </div>

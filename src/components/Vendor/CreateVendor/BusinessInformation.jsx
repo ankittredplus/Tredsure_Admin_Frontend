@@ -12,6 +12,8 @@ import PincodeIcon from "../../../assets/images/pincode.png";
 import ScoreIcon from "../../../assets/images/score.png";
 import AddressIcon from "../../../assets/images/address.png";
 import ReusableDropdown from "../../../components/common/ReusableDropdown/ReusableDropdown";
+import ProductIcon from "../../../assets/images/product.png";
+import BusinessOverviewIcon from "../../../assets/images/businessoverview.png";
 
 const industryOptions = [
   { label: "Information Technology (IT)", value: "Information Technology (IT)" },
@@ -61,6 +63,7 @@ const validateLogo = (file) => {
     businessLogo: ""
   }));
 };
+
 const validateName = (value) => {
     const regex = /^[a-zA-Z\s.&]+$/;
     setErrors((p) => ({
@@ -76,6 +79,7 @@ const [cityOptions, setCityOptions] = useState([
   { label: "Bangalore", value: "Bangalore" },
   { label: "Ahmedabad", value: "Ahmedabad" },
 ]);
+
 const [industryOptionsState, setIndustryOptionsState] = useState(industryOptions);
 const [businessTypeOptionsState, setBusinessTypeOptionsState] = useState(businessTypeOptions);
 const [stateOptions, setStateOptions] = useState([
@@ -85,7 +89,8 @@ const [stateOptions, setStateOptions] = useState([
   { label: "Karnataka", value: "Karnataka" },
   { label: "Tamil Nadu", value: "Tamil Nadu" },
 ]);
-const [newValue, setNewValue] = useState("");
+const [showPopup, setShowPopup] = useState(false);
+const [tempValue, setTempValue] = useState("");
   return (
     <div className="vendor-form-card">
       <h3 className="vendor-form-title">Business Information</h3>
@@ -97,11 +102,12 @@ const [newValue, setNewValue] = useState("");
     Business Logo <span className="required">*</span>
   </span>
 
-  <label
-    className={`upload-label ${errors.businessLogo  ? "input-error" : ""}`}
-  >
+  <label className={`upload-label 
+  ${errors.businessLogo ? "input-error" : ""} 
+  ${!formData.businessLogo ? "placeholder" : ""}
+`}>
     <img src={UploadIcon} alt="upload" />
-    <span>Drop logo here</span>
+    <span className="upload-text" >Drop logo here</span>
 
     <input
       type="file"
@@ -521,6 +527,98 @@ onBlur={(e) => {
   )}
 </div>
 
+        {/* Product & Services */}
+<div className="form-group full">
+  <label>
+    Product and Services <span className="required">*</span>
+  </label>
+
+  <div className="input-with-icon textarea plus-wrapper">
+    <img src={ProductIcon} alt="icon" className="input-icon" />
+
+    {/* TEXTAREA */}
+    <textarea
+      className={errors.product ? "input-error" : ""}
+      rows="2"
+      placeholder="Enter your Product and Services here"
+      value={formData.product}
+      readOnly
+    />
+
+    {/* ➕ BUTTON */}
+    <button
+      type="button"
+      className="plus-btn"
+      onClick={() => setShowPopup(true)}
+    >
+      +
+    </button>
+
+    {/* POPUP */}
+    {showPopup && (
+      <div className="popup">
+        <input
+          autoFocus
+          type="text"
+          placeholder="Add item and press Enter"
+          value={tempValue}
+          onChange={(e) => setTempValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && tempValue.trim()) {
+              const newValue = formData.product
+                ? formData.product + ", " + tempValue
+                : tempValue;
+
+              setFormData({
+                ...formData,
+                product: newValue,
+              });
+
+              setTempValue("");
+              setShowPopup(false);
+            }
+          }}
+        />
+      </div>
+    )}
+  </div>
+
+  {/* ERROR */}
+  {errors.product && (
+    <small className="error">{errors.product}</small>
+  )}
+</div>
+
+        {/* Business Overview */}
+        <div className="form-group full">
+  <label>
+     Business Overview <span className="required">*</span>
+  </label>
+
+  <div className="input-with-icon textarea">
+    <img src={BusinessOverviewIcon} alt="icon" className="input-icon"/>
+    <textarea
+    className={errors.business ? "input-error" : ""}
+      rows="2"
+      placeholder="Enter your Business Overview here"
+      value={formData.business}
+      onChange={(e) => {
+  setFormData({
+    ...formData,
+    business: e.target.value,
+  });
+
+  setErrors((prev) => ({
+    ...prev,
+    business: "",
+  }));
+}}
+    />
+  </div>
+  {errors.business && (
+  <small className="error">{errors.business}</small>
+)}
+</div>
         {/* Address */}
 <div className="form-group full">
   <label>

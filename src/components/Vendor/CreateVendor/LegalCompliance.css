@@ -26,7 +26,7 @@
 }
 .vendor-form-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -49,6 +49,27 @@
   color: #e5e7eb;
 }
 
+.fy-input {
+  position: relative;
+}
+
+/* FY TEXT */
+.fy-label {
+  position: absolute;
+  left: 42px; /* after icon */
+  top: 50%;
+  transform: translateY(-50%);
+
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  pointer-events: none;
+}
+
+/* INPUT SHIFT */
+.fy-input input {
+  padding-left: 80px !important; /* space for FY text */
+}
+
 /* Responsive */
 
 @media (max-width: 1024px) {
@@ -65,4 +86,25 @@
 
 .input {
     background: rgba(0, 0, 0, 0.35);
+}
+
+
+/* Row with 3 inputs */
+.revenue-row {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .revenue-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .revenue-row {
+    grid-template-columns: 1fr;
+  }
 }

@@ -270,13 +270,13 @@ const RepaymentDetail = () => {
 
           <div className="rd-vendor-info">
 
-            <p>
+            {/* <p>
               <span className="rd-vendor-label">Name of Vendor</span>
               <span className="rd-vendor-sep"> - </span>
               <span className="rd-vendor-value">
                 Hitran Industries India Pvt Ltd
               </span>
-            </p>
+            </p> */}
 
             <p>
               <span className="rd-vendor-label">GST Number</span>

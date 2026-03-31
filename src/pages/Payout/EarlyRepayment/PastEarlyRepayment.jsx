@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import SortIcon from "../../../assets/images/sort.png"; 
+
 const PastEarlyRepayment = () => {
+  const navigate = useNavigate();
   const data = [
     {
       id: 1,
@@ -438,7 +441,8 @@ const getPageNumbers = () => {
 
                 <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
 
-                <td>{item.vendor}</td>
+                <td style={{ cursor: "pointer"}}
+                      onClick={() => navigate("/payout/earlyrepayment/past/detail")}>{item.vendor}</td>
 
                 <td>₹{item.repayment.toLocaleString()}</td>   
 
@@ -450,7 +454,7 @@ const getPageNumbers = () => {
                     <span
                       className={item.isAssured ? "action-icon-assured" : "action-icon"}
                       style={{ cursor: "pointer", fontSize: "20px" }}
-                    //   onClick={() => navigate("/payout/repayment/detail")}
+                      onClick={() => navigate("/payout/earlyrepayment/past/detail")}
                     >
                       👁
                     </span>

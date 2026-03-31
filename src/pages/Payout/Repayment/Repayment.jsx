@@ -278,7 +278,7 @@ const Repayment = () => {
 
               <th>
                 <div className="th-content">
-                  <span>Name</span>
+                  <span>Name</span>                                  
                   <div className="filter-input-wrapper">
                     <input
                       className="table-filter"
@@ -467,7 +467,10 @@ const Repayment = () => {
                 
                   <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
               
-                  <td>{item.name}</td>
+                  <td 
+                  style={{ cursor: "pointer" }}
+                  onClick={() => navigate("/payout/repayment/detail")}>{item.name}
+                  </td>
               
                   <td>₹{item.dealAmount.toLocaleString()}</td>
               
