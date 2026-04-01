@@ -88,8 +88,8 @@ flex:1;
   flex-shrink: 0;   /* important for responsive */
 }
 /* ===== PROFILE PAGE NAVBAR FULL LEFT FIX ===== */
-.navbar.navbar-profile {
-background: #000 !important;  padding-left: 32px !important;
+.navbar.navbar-profile { 
+ padding-left: 32px !important;
   padding-right: 32px !important;
   gap: 0 !important;
   justify-content: space-between !important;

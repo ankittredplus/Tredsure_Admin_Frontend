@@ -42,7 +42,6 @@ import EarlyRepayment from "./pages/Payout/EarlyRepayment/EarlyRepayment";
 import EarlyRepaymentDetail from "./pages/Payout/EarlyRepayment/EarlyRepaymentDetail";
 import PastEarlyRepayment from "./pages/Payout/EarlyRepayment/PastEarlyRepayment";
 import PastEarlyRepaymentDetail from "./pages/Payout/EarlyRepayment/PastEarlyRepaymentDetail";
-
 import ContactSupport from "./pages/ContactSupport/ContactSupport";
 import Permission from "./pages/Permission/Permission";
 import UserAccess from "./pages/Permission/UserAccess";

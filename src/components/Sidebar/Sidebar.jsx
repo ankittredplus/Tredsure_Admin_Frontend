@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+import "./Sidebar.css";
 import AuthLogo from "../../assets/images/auth_logo.png";
 import ArrowUp from "../../assets/images/arrowup.png";
 import ArrowDown from "../../assets/images/arrowdown.png";
@@ -8,24 +9,12 @@ import ArrowLineGreen from "../../assets/images/arrowlinegreen.png";
 import Notification from "../../assets/images/dash_notification.png";
 import Calender from "../../assets/images/dash_calander.png";
 import Message from "../../assets/images/dash_msg.png";
-import "./Sidebar.css";
 import { SidebarData } from "./SidebarData";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     const [openMenu, setOpenMenu] = useState(null);
     const navigate = useNavigate();
     const location = useLocation();
-    useEffect(() => {
-      const activeMenu = SidebarData.find((item) =>
-        item.children?.some((child) =>
-          location.pathname.startsWith(child.path)
-        )
-      );
-  
-      if (activeMenu) {
-        setOpenMenu(activeMenu.label);
-      }
-    }, [location.pathname]);
     const [open, setOpen] = useState(false);
     const menuRef = useRef(null);
     const isProfile = location.pathname === "/profile";
@@ -46,14 +35,25 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     useEffect(() => {
         setSidebarOpen(false);
     }, [location.pathname]);
+    
+    useEffect(() => {
+      const activeMenu = SidebarData.find((item) =>
+        item.children?.some((child) =>
+          location.pathname.startsWith(child.path)
+        )
+      );
+  
+      if (activeMenu) {
+        setOpenMenu(activeMenu.label);
+      }
+    }, [location.pathname]);
 
     return (
-<div
-  className={`sidebar 
-    ${sidebarOpen ? "sidebar-open" : ""} 
-    ${isProfile ? "sidebar-profile" : ""}
-  `}
->
+      <div
+        className={`sidebar 
+          ${sidebarOpen ? "sidebar-open" : ""} 
+        `}
+      >
             <Link to="/dashboard">
                 <div
                     className="sidebar-logo"
@@ -67,56 +67,55 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                 {/* Menu */}
                 <ul className="sidebar-menu">
                     {/* MOBILE NAVBAR ICONS */}
-<li className="mobile-only">
-  <div
-    className="menu-item"
-    onClick={() => {
-      navigate("/broadcast-center");
-      setSidebarOpen(false);
-    }}
-  >
-    <div className="menu-left">
-      <img src={Message} className="menu-icon" />
-      <span className="menu-label">Broadcast</span>
-    </div>
-  </div>
-</li>
+                    <li className="mobile-only">
+                      <div
+                        className="menu-item"
+                        onClick={() => {
+                          navigate("/broadcast-center");
+                          setSidebarOpen(false);
+                        }}
+                      >
+                        <div className="menu-left">
+                          <img src={Message} className="menu-icon" />
+                          <span className="menu-label">Broadcast</span>
+                        </div>
+                      </div>
+                    </li>
+                      
+                    <li className="mobile-only">
+                      <div
+                        className="menu-item"
+                        onClick={() => {
+                          navigate("/calendar");
+                          setSidebarOpen(false);
+                        }}
+                      >
+                        <div className="menu-left">
+                          <img src={Calender} className="menu-icon" />
+                          <span className="menu-label">Calendar</span>
+                        </div>
+                      </div>
+                    </li>
+                      
+                    <li className="mobile-only">
+                      <div
+                        className="menu-item"
+                        onClick={() => {
+                          navigate("/notification");
+                          setSidebarOpen(false);
+                        }}
+                      >
+                        <div className="menu-left">
+                          <img src={Notification} className="menu-icon" />
+                          <span className="menu-label">Notification</span>
+                        </div>
+                      </div>
+                    </li>
 
-<li className="mobile-only">
-  <div
-    className="menu-item"
-    onClick={() => {
-      navigate("/calendar");
-      setSidebarOpen(false);
-    }}
-  >
-    <div className="menu-left">
-      <img src={Calender} className="menu-icon" />
-      <span className="menu-label">Calendar</span>
-    </div>
-  </div>
-</li>
-
-<li className="mobile-only">
-  <div
-    className="menu-item"
-    onClick={() => {
-      navigate("/notification");
-      setSidebarOpen(false);
-    }}
-  >
-    <div className="menu-left">
-      <img src={Notification} className="menu-icon" />
-      <span className="menu-label">Notification</span>
-    </div>
-  </div>
-</li>
-                    {SidebarData.map((item, index) => {
-                        const isActive =
-                            location.pathname === item.path ||
-                            (item.children &&
-                                item.children.some((child) => child.path === location.pathname));
-
+                    {SidebarData.map((item, index) => {                     
+                        const isActive = 
+                        location.pathname === item.path || 
+                        (item.children && item.children.some((child) => child.path === location.pathname));
                         return (
                             <li key={index}>
                                 <div
