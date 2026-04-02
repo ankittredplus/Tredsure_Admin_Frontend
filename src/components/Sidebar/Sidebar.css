@@ -6,36 +6,38 @@
     flex-direction: column;
     background: linear-gradient(180deg, #070811 0%, #11121b 100%);
     padding: 24px 16px;
-
-
-
     margin: 24px 0 0 24px;
-
-
-
     border-radius: 28px;
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
     transition: transform 0.3s ease-in-out;
     border: 1px solid rgba(255,255,255,0.05);
 }
 
-
-
-
-
-
-/* 📱 Mobile */
-@media (max-width: 768px) {
-  .sidebar {
-    width: 80%;
-    max-width: 300px;
-  }
-}
-
-/* 📱 Tablet */
+/* 📱 Mobile + Tablet (<=1024px) */
 @media (max-width: 1024px) {
+
   .sidebar {
-    width: 240px;
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    height: 100vh;
+    width: 260px;
+
+    margin: 0;             
+    border-radius: 0;      
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 2000;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
   }
 }
 
@@ -46,30 +48,10 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-
-    transform: translateX(-100%);
-    z-index: 2000;
-    border-radius: 0;
-
-    overflow-y: auto;
-  }
-}
-
-
-
-
-
-
-
 .sidebar::-webkit-scrollbar {
   width: 0;
 }
+
 .sidebar-mobile-icons{
 display:none;
 flex-direction:column;
@@ -78,9 +60,11 @@ padding:18px 22px;
 border-bottom:1px solid rgba(255,255,255,0.08);
 align-items:flex-start;
 }
+
 .sidebar-mobile-icons .menu-item{
 width:100%;
 }
+
 .sidebar-icon{
 display:flex;
 align-items:center;
@@ -89,9 +73,11 @@ cursor:pointer;
 color:white;
 font-size:15px;
 }
+
 .mobile-only{
 display:none;
 }
+
 /* show only on mobile */
 @media (max-width:768px){
 
@@ -101,31 +87,6 @@ display:flex;
 .mobile-only{
 display:block;
 }
-
-}
-@media (max-width: 1024px) {
-
-.sidebar{
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 260px;
-
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-
-    overflow-y: auto;      /* ⭐ THIS FIXES SCROLL */
-    overflow-x: hidden;
-
-    z-index: 2000;
-    border-radius: 0;
-}
-
-.sidebar.sidebar-open{
-    transform: translateX(0);
-}
-
 }
 
 .sidebar-logo {
@@ -300,27 +261,6 @@ display:block;
     background: rgba(0, 0, 0, 0.5);
     z-index: 998;
     backdrop-filter: blur(2px);
-}
-
-@media (max-width: 1024px) {
-
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 260px;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    z-index: 2000;
-    border-radius: 0;
-}
-
-/* when sidebarOpen = true */
-.sidebar.sidebar-open {
-    transform: translateX(0);
-}
-
 }
 
 @media (max-width: 1800px) {

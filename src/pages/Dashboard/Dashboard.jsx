@@ -26,7 +26,7 @@ const dashboardData = {
     ],
 
     "2025-2026": [
-      { label: "Invoiced Value", value: "₹ 50,00,00" },
+      { label: "Invoiced Value", value: "₹ 50,00,000" },
       { label: "Outstanding Invoices", value: "₹ 10,00,00" },
       { label: "Invoice Count", value: "145" },
       { label: "Completed Payouts", value: "₹ 90,00,00" },

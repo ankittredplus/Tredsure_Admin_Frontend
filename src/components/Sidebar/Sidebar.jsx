@@ -67,7 +67,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                 {/* Menu */}
                 <ul className="sidebar-menu">
                     {/* MOBILE NAVBAR ICONS */}
-                    <li className="mobile-only">
+                    {/* <li className="mobile-only">
                       <div
                         className="menu-item"
                         onClick={() => {
@@ -110,7 +110,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                           <span className="menu-label">Notification</span>
                         </div>
                       </div>
-                    </li>
+                    </li> */}
 
                     {SidebarData.map((item, index) => {                     
                         const isActive = 

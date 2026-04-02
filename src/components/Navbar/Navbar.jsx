@@ -105,6 +105,7 @@ const Navbar = ({ setSidebarOpen }) => {
     const [position, setPosition] = useState({ top: 0, left: 0 });
 
     return (
+      <>  
         <nav
           className={`navbar 
           ${isProfile ? "navbar-profile" : ""} 
@@ -993,7 +994,7 @@ const Navbar = ({ setSidebarOpen }) => {
             <div className="navbar-row">             
                 <div className="nav-right">
 
-                  <div className="nav-icons hide-mobile">
+                  <div className="nav-icons">
                         {(currentPath === "/vendor/assured-vendors"
                             || currentPath === "/vendor/unassured-vendors"
                             || currentPath === "/deals/present"
@@ -1029,11 +1030,13 @@ const Navbar = ({ setSidebarOpen }) => {
                         onClick={() => navigate("/profile")}
                         style={{ cursor: "pointer" }}
                       >
-                        <img src={Ankit} alt="profile" className="profile-img" />
-                        <div className="profile-info">
+                            <div className="profile-avatar">
+                            <img src={Ankit} alt="profile" className="profile-img" />
+                            </div>
+                            <div className="profile-text">
                             <p className="profile-name">Ankit Mishra</p>
                             <p className="profile-role">Super Admin</p>
-                        </div>
+                            </div>
                       </div>
                   </div>
 
@@ -1041,6 +1044,53 @@ const Navbar = ({ setSidebarOpen }) => {
             </div>
 
         </nav>
+
+        {/* FOR MOBILE AND TABLET ONLY */}           
+        <div className="page-bar">
+          <div className="page-bar-content">
+            <div className="page-bar">
+              <h1 style={{ color: "red" }}>TEST PAGE BAR</h1>
+            </div>
+            <h2 className="page-title">
+              {/* {location.pathname === "/investor/standard" ? (
+                  <h2 className="nav-title">Standard Investor</h2>
+                ) : location.pathname === "/investor/master" ? (
+                  <h2 className="nav-title">Master Investor</h2>
+                ) : location.pathname === "/investor/referrals" ? (
+                  <h2 className="nav-title">Referrals Investor</h2>
+                ) : (
+                  !isInvestorPage &&
+                  !isVendorDetailsPage &&
+                  !location.pathname.includes("referee") &&
+                  !location.pathname.includes("/payout/repayment/past") &&
+                  !location.pathname.includes("/payout/repayment/detail") &&
+                  !location.pathname.includes("/payout/earlyrepayment/past") &&
+                  !location.pathname.includes("/payout/earlyrepayment/detail") &&                 
+                  !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
+                  && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
+                  && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
+                  && !location.pathname.includes("/financials")
+                  && !location.pathname.match(/^\/deals\/(present|past|future)\/detail\//)
+                  && location.pathname !== "/vendors/create"
+                  && location.pathname !== "/notification"
+                  && location.pathname !== "/profile"
+                  && location.pathname !== "/broadcast-center"
+                  && location.pathname !== "/broadcast-history"
+                  && location.pathname !== "/broadcast-schedule"
+                  && location.pathname !== "/broadcast-add-category"
+                  && location.pathname !== "/calendar"
+                  && location.pathname !== "/deals/create"
+                  && location.pathname !== "/permission/useraccess"
+                  && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
+              )} */}
+            </h2>
+            <p className="page-path">
+              / {location.pathname.split("/").filter(Boolean).join(" / ")}
+            </p>
+          </div>
+        </div>
+
+      </>
     );
 };
 
