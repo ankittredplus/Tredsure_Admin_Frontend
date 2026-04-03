@@ -1,6 +1,7 @@
 import React from "react";
-import { FiEye, FiEdit2, FiTrash2 } from "react-icons/fi";
 import { useNavigate, useLocation } from "react-router-dom";
+import EditIcon from "../../assets/images/edit.png";
+import DeleteIcon from "../../assets/images/delete.png";
 
 const VendorActions = ({ vendorId, onDelete }) => {
     const navigate = useNavigate();
@@ -13,26 +14,27 @@ const VendorActions = ({ vendorId, onDelete }) => {
       onDelete?.(vendorId); 
     };
   return (
-    <div className=" vendor-actions">
-      <span className="action-btn edit"
-        onClick={() => navigate(`/vendors/edit/${vendorId}`)}      >
-        <FiEdit2 />
-      </span>
-
+    <>
+      <img
+        src={EditIcon}
+        alt="edit"
+        className="action-icon"
+        onClick={() => navigate(`/vendors/edit/${vendorId}`)}
+      />         
       <span
-        className="action-btn view"
+        className="view-icon"
         onClick={() => navigate(`/vendor/${vendorType}/${vendorId}`)}
+        style={{ cursor: "pointer" }}
       >
-        <FiEye />
+        👁
       </span>
-
-      <span 
-        className="action-btn delete"
+      <img
+        src={DeleteIcon}
+        alt="delete"
+        className="action-icon"
         onClick={handleDelete}
-      >
-        <FiTrash2 />
-      </span>
-    </div>
+      />
+    </>
   );
 };
 

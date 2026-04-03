@@ -137,8 +137,10 @@ const StandardInvestor = () => {
 
   return (
     <div className="standard-investor-page">
-      {/* HEADER */}
+
+      {/* HEADER OF THE PAGE */}
       <div className="si-header">
+
         <div className="si-left">
           <div className="si-invested-card">
             <span>Live Invested Amt.</span>
@@ -147,40 +149,39 @@ const StandardInvestor = () => {
         </div>
 
         {/* DATE FILTERS */}
-<div className="si-date-filters">
+        <div className="si-date-filters">
+          {/* Row 1 */}
+          <div className="date-title">Select Date</div>      
+          {/* Row 2 */}
+          <div className="date-row">
 
-  {/* Row 1 */}
-  <div className="date-title">Select Date</div>
+            <div className="date-field">
+              <span className="date-label">From</span>
+              <div className="date-input-wrapper">
+                <DatePicker
+                  selected={fromDate}
+                  onChange={(date) => setFromDate(date)}
+                  dateFormat="dd MMMM, yyyy"
+                  className="date-input"
+                />
+              </div>
+            </div>
 
-  {/* Row 2 */}
-  <div className="date-row">
-    
-    <div className="date-field">
-      <span className="date-label">From</span>
-      <div className="date-input-wrapper">
-        <DatePicker
-          selected={fromDate}
-          onChange={(date) => setFromDate(date)}
-          dateFormat="dd MMMM, yyyy"
-          className="date-input"
-        />
-      </div>
-    </div>
+            <div className="date-field">
+              <span className="date-label">To</span>
+              <div className="date-input-wrapper">
+                <DatePicker
+                  selected={toDate}
+                  onChange={(date) => setToDate(date)}
+                  dateFormat="dd MMMM, yyyy"
+                  className="date-input"
+                />
+              </div>
+            </div>
 
-    <div className="date-field">
-      <span className="date-label">To</span>
-      <div className="date-input-wrapper">
-        <DatePicker
-          selected={toDate}
-          onChange={(date) => setToDate(date)}
-          dateFormat="dd MMMM, yyyy"
-          className="date-input"
-        />
-      </div>
-    </div>
+          </div>
+        </div>
 
-  </div>
-</div>
       </div>
 
       {/* TABLE */}
@@ -374,27 +375,27 @@ const StandardInvestor = () => {
                 <td>{item.typeOfUser}</td>
                 <td>{item.referralEarnings}</td>
                 <td className="action-cell">
-<img
-  src={EditIcon}
-  alt="edit"
-  className="action-icon"
-  onClick={() =>
-    navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
-      state: { mode: "edit", investor: item }
-    })
-  }
-/> 
-<span
-  className="view-icon"
-  onClick={() =>
-    navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
-      state: { mode: "view", investor: item }
-    })
-  }
->
-  👁
-</span>
-</td>
+                  <img
+                    src={EditIcon}
+                    alt="edit"
+                    className="action-icon"
+                    onClick={() =>
+                      navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
+                        state: { mode: "edit", investor: item }
+                      })
+                    }
+                  /> 
+                  <span
+                    className="view-icon"
+                    onClick={() =>
+                      navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
+                        state: { mode: "view", investor: item }
+                      })
+                    }
+                  >
+                    👁
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>

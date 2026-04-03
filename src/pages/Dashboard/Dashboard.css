@@ -171,13 +171,17 @@
 
 .value-box strong {
     display: block;
-    /* margin-top: 5px; */
-    font-size: 24px;
+    font-size: clamp(14px, 2vw, 24px);
     font-weight: 700;
     letter-spacing: 0.4px;
-      white-space: normal;
-
+    word-break: break-all;
     overflow-wrap: break-word;
+}
+
+.currency {
+  font-size: clamp(14px, 2vw, 24px);
+  font-weight: 700;
+  color:#ffffff;
 }
 
 .card:hover {
@@ -259,9 +263,7 @@
         padding: 9px 11px;
     }
 
-    .value-box strong {
-        font-size: 16px;
-    }
+
 
     .dash-nav-img {
         width: 30px;
@@ -341,9 +343,7 @@
         font-size: 12px;
     }
 
-    .value-box strong {
-        font-size: 16px;
-    }
+
 
     .dash-nav-img {
         width: 22px;

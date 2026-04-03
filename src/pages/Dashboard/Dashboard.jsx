@@ -26,12 +26,12 @@ const dashboardData = {
     ],
 
     "2025-2026": [
-      { label: "Invoiced Value", value: "₹ 50,00,000" },
-      { label: "Outstanding Invoices", value: "₹ 10,00,00" },
+      { label: "Invoiced Value", value: "78,56,89,50,12,34,568" },
+      { label: "Outstanding Invoices", value: "10,00,000" },
       { label: "Invoice Count", value: "145" },
-      { label: "Completed Payouts", value: "₹ 90,00,00" },
-      { label: "Pending Payouts", value: "₹ 80,00,00" },
-      { label: "Earned Platform Fees", value: "₹ 15,00,00" },
+      { label: "Completed Payouts", value: "90,00,00" },
+      { label: "Pending Payouts", value: "80,00,00" },
+      { label: "Earned Platform Fees", value: "15,00,00" },
     ]
   }
 },
@@ -46,8 +46,8 @@ const dashboardData = {
   investorFunds: {
     title: "Investor Funds",
     items: [
-      { label: "Invested Amt.", value: "616" },
-      { label: "Investors Wallet Amt.", value: "616" },
+      { label: "Invested Amt.", value: "616777747474747477789777" },
+      { label: "Investors Wallet Amt.", value: "61644444" },
       { label: "Referral Investor Amt.", value: "20" },
     ],
   },
@@ -207,7 +207,10 @@ const financialYearOptions = [
   {dashboardData.financialSnapshot.data[financialYear].map((item, idx) => (
     <div key={idx} className="value-box">
       <span>{item.label}</span>
-      <strong>{item.value}</strong>
+      <strong>
+        <span className="currency">₹</span>
+        {item.value.replace("₹", "")}
+      </strong>
     </div>
   ))}
 </div>
@@ -241,7 +244,8 @@ const financialYearOptions = [
         <div className="card-content-block">
           {dashboardData.investorFunds.items.map((item, idx) => (
             <div key={idx} className="value-box">
-              <span>{item.label}</span> <strong>₹ {item.value}</strong>
+              <span>{item.label}</span> 
+              <strong>₹ {item.value}</strong>
             </div>
           ))}
         </div>
