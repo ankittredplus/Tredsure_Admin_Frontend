@@ -139,8 +139,7 @@ const VendorTable = () => {
     authorizedPerson: "",
     contact: "",
   });
-
-  // ✅ pagination state (added)
+  
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
 
