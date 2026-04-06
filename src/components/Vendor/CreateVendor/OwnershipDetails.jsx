@@ -32,8 +32,7 @@ const [residentialProofOptions, setResidentialProofOptions] = useState([
 
   <label className={`upload-label ${errors.ownershipPhoto ? "input-error" : ""}`}>
     <img src={OwnershipPhotoIcon} alt="icon" />
-    <span>Drop photo here</span>
-
+    <span style = {{color: "rgba(255, 255, 255, 0.6)",  fontSize: "13px"}} >Drop photo here</span>
     <input
       type="file"
       hidden
@@ -52,7 +51,6 @@ const [residentialProofOptions, setResidentialProofOptions] = useState([
       }}
     />
   </label>
-
   {errors.ownershipPhoto && (
     <small className="error">{errors.ownershipPhoto}</small>
   )}
@@ -262,7 +260,7 @@ const [residentialProofOptions, setResidentialProofOptions] = useState([
 
   <label className={`upload-label ${errors.ownerIdProof ? "input-error" : ""}`}>
     <img src={UploadIcon} alt="icon" />
-    <span>Drop document here</span>
+    <span style={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "16px"}}>Drop document here</span>
 
     <input
       type="file"

@@ -26,7 +26,7 @@ const dashboardData = {
     ],
 
     "2025-2026": [
-      { label: "Invoiced Value", value: "78,56,89,50,12,34,568" },
+      { label: "Invoiced Value", value: "78,56,568" },
       { label: "Outstanding Invoices", value: "10,00,000" },
       { label: "Invoice Count", value: "145" },
       { label: "Completed Payouts", value: "90,00,00" },
@@ -46,8 +46,8 @@ const dashboardData = {
   investorFunds: {
     title: "Investor Funds",
     items: [
-      { label: "Invested Amt.", value: "616777747474747477789777" },
-      { label: "Investors Wallet Amt.", value: "61644444" },
+      { label: "Invested Amt.", value: "78,56,568" },
+      { label: "Investors Wallet Amt.", value: "78,56,568" },
       { label: "Referral Investor Amt.", value: "20" },
     ],
   },

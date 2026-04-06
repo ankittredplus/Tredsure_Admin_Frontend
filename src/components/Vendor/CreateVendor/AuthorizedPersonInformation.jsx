@@ -33,7 +33,7 @@ const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors 
 <label className={`upload-label ${errors.authorizedPersonPhoto ? "input-error" : ""}`}> 
   
     <img src={AuthorizedPhotoIcon} alt="icon" />
-    <span>Drop photo here</span>
+    <span style={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "16px"}}>Drop photo here</span>
     <input
       type="file"
       hidden
@@ -240,7 +240,7 @@ const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors 
 
   <label className={`upload-label ${errors.authorizedIdProof ? "input-error" : ""}`}>
     <img src={UploadIcon} alt="icon" />
-    <span>Drop document here</span>
+    <span style={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "16px"}}>Drop document here</span>
     <input
       type="file"
       hidden

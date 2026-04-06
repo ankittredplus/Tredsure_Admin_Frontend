@@ -234,10 +234,10 @@ input[type="number"] {
   color:#ffffff;
 }
 
-input:-webkit-autofill {
+/* input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #0b0b0b inset !important;
   -webkit-text-fill-color: #fff !important;
-}
+} */
 /* Hide calendar icon */
 input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0;

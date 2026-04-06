@@ -332,7 +332,7 @@ useEffect(() => {
 <div className="button-row">
   <button className="cancel-btn">Cancel</button>
   <button className="submit-btn" onClick={handleCreate}>
-    {isEdit ? "Update Vendor" : "Create Vendor"}
+    Submit
   </button>
 </div>
       </div>

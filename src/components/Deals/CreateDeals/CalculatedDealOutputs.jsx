@@ -57,10 +57,6 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
               className={errors.grossAmount ? "input-error" : ""}
               placeholder="Enter Gross Amount Here"
               value={formData.grossAmount || ""}
-              onChange={(e) => {
-                setFormData({ ...formData, grossAmount: e.target.value });
-                setErrors((prev) => ({ ...prev, grossAmount: "" }));
-              }}
             />
           </div>
           {errors.grossAmount && <small className="error">{errors.grossAmount}</small>}
@@ -76,18 +72,14 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
               className={errors.netAmount ? "input-error" : ""}
               placeholder="Enter Net Amount Here"
               value={formData.netAmount || ""}
-              onChange={(e) => {
-                setFormData({ ...formData, netAmount: e.target.value });
-                setErrors((prev) => ({ ...prev, netAmount: "" }));
-              }}
             />
           </div>
           {errors.netAmount && <small className="error">{errors.netAmount}</small>}
         </div>
 
-        {/* Platform Fees */}
+        {/* Platform Fees With refrrals*/}
         <div className="form-group">
-          <label>Platform Fees <span className="required">*</span></label>
+          <label>Exp. Platform Fees <span className="required">*</span></label>
           <div className="input-with-icon">
             <img src={UploadIcon} alt="icon" />
             <input
@@ -95,29 +87,36 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
               className={errors.platformFees ? "input-error" : ""}
               placeholder="Enter Platform Fees Here"
               value={formData.platformFees || ""}
-              onChange={(e) => {
-                setFormData({ ...formData, platformFees: e.target.value });
-                setErrors((prev) => ({ ...prev, platformFees: "" }));
-              }}
             />
           </div>
           {errors.platformFees && <small className="error">{errors.platformFees}</small>}
         </div>
 
+        {/* Platform Fees Without refrrals*/}
+        <div className="form-group">
+          <label>Exp. Platform Fees (without referrals) <span className="required">*</span></label>
+          <div className="input-with-icon">
+            <img src={UploadIcon} alt="icon" />
+            <input
+              type="number"
+              className={errors.platformFeesWithoutReferrals ? "input-error" : ""}
+              placeholder="Enter Platform Fees Here"
+              value={formData.platformFeesWithoutReferrals || ""}
+            />
+          </div>
+          {errors.platformFeesWithoutReferrals && <small className="error">{errors.platformFeesWithoutReferrals}</small>}
+        </div>
+
         {/* Referral Commission */}
         <div className="form-group">
-          <label>Referral Commission <span className="required">*</span></label>
+          <label>Exp. Referral Commission <span className="required">*</span></label>
           <div className="input-with-icon">
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
               className={errors.referralCommission ? "input-error" : ""}
               placeholder="Enter Referral Commission Here"
-              value={formData.referralCommission || ""}
-              onChange={(e) => {
-                setFormData({ ...formData, referralCommission: e.target.value });
-                setErrors((prev) => ({ ...prev, referralCommission: "" }));
-              }}
+              value={formData.referralCommission || ""}              
             />
           </div>
           {errors.referralCommission && <small className="error">{errors.referralCommission}</small>}
@@ -132,11 +131,7 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
               type="number"
               className={errors.vendorPayable ? "input-error" : ""}
               placeholder="Enter Payable Amount Here"
-              value={formData.vendorPayable || ""}
-              onChange={(e) => {
-                setFormData({ ...formData, vendorPayable: e.target.value });
-                setErrors((prev) => ({ ...prev, vendorPayable: "" }));
-              }}
+              value={formData.vendorPayable || ""}            
             />
           </div>
           {errors.vendorPayable && <small className="error">{errors.vendorPayable}</small>}

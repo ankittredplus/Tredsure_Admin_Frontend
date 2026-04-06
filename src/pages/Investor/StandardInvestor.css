@@ -1,10 +1,18 @@
 /* StandardInvestor.css */
+/* Breakpoints: 320px | 480px | 768px | 1024px | 1280px | 1600px */
+
+/* ===================== PAGE ===================== */
+
 .standard-investor-page {
   color: white;
-  width: 100%;     
+  width: 100%;
   padding: 0;
   box-sizing: border-box;
+  /* CRITICAL: page itself must NOT scroll horizontally */
+  overflow-x: hidden;
 }
+
+/* ===================== HEADER ===================== */
 
 .si-header {
   display: flex;
@@ -21,8 +29,8 @@
 }
 
 .si-invested-card {
-  background: #FFFFFF24; 
-  padding: 24px 34px;   /* ↑ increased */
+  background: #FFFFFF24;
+  padding: 24px 34px;
   border-radius: 12px;
   width: fit-content;
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
@@ -30,47 +38,50 @@
 
 .si-invested-card span {
   font-family: "Saira", sans-serif;
-  font-weight: 400; /* Regular */
+  font-weight: 400;
   font-size: 22px;
   line-height: 100%;
-  letter-spacing: 0%;
   opacity: 0.7;
 }
 
-/* DATE FILTERS */
+/* ===================== DATE FILTERS ===================== */
+
 .si-date-filters {
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
   padding: 10px 12px;
   border-radius: 20px;
   background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
   border: 1px solid rgba(255,255,255,0.1);
 }
+
 .date-row {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .date-field {
   display: flex;
   align-items: center;
   gap: 3px;
 }
+
 .date-title {
   font-family: "Saira", sans-serif;
   font-size: 22px;
   font-weight: 600;
   color: white;
 }
+
 .date-input-wrapper {
   flex: 1;
   display: flex;
   align-items: center;
   padding: 12px 16px;
   border-radius: 14px;
-  border: none;
-  outline: none;
 }
+
 .date-input {
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
   border: 1px solid rgba(255,255,255,0.08);
@@ -80,7 +91,9 @@
   font-weight: 500;
   font-size: 18px;
   color: white;
+  background: transparent;
 }
+
 .date-label {
   font-family: "Saira", sans-serif;
   font-size: 16px;
@@ -88,106 +101,142 @@
   min-width: 40px;
 }
 
-/*---------------------- TABLE CARD -------------------------*/
+/* ===================== TABLE CARD =====================
+   This is the ONLY element that scrolls horizontally.
+   The page and everything outside this card stay fixed.
+   overflow-x: auto here + overflow-x: hidden on the page
+   ensures scroll is contained to just this box.
+====================================================== */
 
 .si-table-card {
+  position: relative;
   border-radius: 16px;
-  padding: clamp(16px, 2vw, 24px);
+  padding: clamp(12px, 2vw, 24px);
   width: 100%;
-  overflow-x: auto;
-  display: block;
   box-sizing: border-box;
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
   backdrop-filter: blur(10px);
+
+  /* Horizontal scroll lives HERE and only here */
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+
+  /* Smooth scrollbar on desktop */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
 }
 
-table {
-  border-collapse: separate;  
-  border-spacing: 0 clamp(4px, 0.6vw, 6px);
-  width: max-content;
-  min-width: 900px;
+/* WebKit scrollbar styling — visible but subtle */
+.si-table-card::-webkit-scrollbar {
+  height: 6px;
 }
+
+.si-table-card::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.04);
+  border-radius: 3px;
+}
+
+.si-table-card::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+
+.si-table-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+.si-table-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ===================== TABLE =====================
+   width: max-content  → table is exactly as wide as it needs to be.
+                          Never squishes content.
+   min-width: 100%     → on large screens it still fills the card.
+   The card clips + scrolls. The page never scrolls.
+====================================================== */
+
+table {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  width: max-content;
+  min-width: 100%;     /* fills card width on large screens */
+}
+
+/* ===================== TH & TD BASE ===================== */
+
+th,
+td {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 14px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;   /* content never wraps — full value always visible */
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 10px;
+  padding-right: 10px;
+  width: 60px;
+}
+
+/* ===================== THEAD ===================== */
 
 thead {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: linear-gradient(
-    135deg,
-    rgba(10, 12, 20, 0.9),
-    rgba(20, 22, 35, 0.85)
-  );
+  background: linear-gradient(135deg, rgba(10,12,20,0.9), rgba(20,22,35,0.85));
   box-shadow:
     0 0 0 1px rgba(255,255,255,0.05),
     0 8px 25px rgba(0,0,0,0.6),
     inset 0 1px 0 rgba(255,255,255,0.08);
 }
 
-thead th:first-child {
-  border-top-left-radius: 16px !important;
-}
-
-thead th:last-child {
-  border-top-right-radius: 16px !important;
-}
-
-thead {
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-th, td {
-  box-sizing: border-box;
-  padding: clamp(10px, 1vw, 14px) clamp(8px, 0.8vw, 12px);
-  text-align: left;
-  vertical-align: middle;
-}
+thead th:first-child { border-top-left-radius: 16px; }
+thead th:last-child  { border-top-right-radius: 16px; }
 
 thead th {
   background: #0C0E16 !important;
-  padding: clamp(12px, 1.4vw, 16px) clamp(10px, 1.2vw, 14px);
-  font-size: clamp(12px, 0.9vw, 14px);
+  padding: 14px 14px;
+  font-size: 13px;
   font-weight: 500;
   color: rgba(255,255,255,0.85);
   white-space: nowrap;
-  vertical-align: top;  
+  vertical-align: top;
   border-top: 1px solid rgba(255,255,255,0.06) !important;
-  border-bottom: 1px solid rgba(255,255,255,0.06)!important;
-  border-right: 1px solid rgba(255,255,255,0.04)!important;
-  padding: clamp(12px, 1.4vw, 16px);
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
 }
 
-tbody td {
-  font-size: clamp(12px, 0.9vw, 14px);
-  color: rgba(255,255,255,0.9);
-
-  text-align: left !important;      
-  vertical-align: middle; 
-}
-/* subtle divider between columns */
 thead th:not(:last-child) {
   border-right: 1px solid rgba(255,255,255,0.04);
 }
 
+/* ===================== TH CONTENT ===================== */
+
 thead th span {
   display: flex;
   align-items: center;
-  justify-content: flex-start !important;  /* ✅ center everything */
-  text-align: left !important;
+  justify-content: flex-start;
   gap: 6px;
-
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: #ffffff;
   white-space: nowrap;
 }
 
 .th-content {
   display: flex;
-  flex-direction: column; /* keeps filter below */
-  gap: 6px;
-  align-items: flex-start !important;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
 }
 
 .th-label {
@@ -197,127 +246,210 @@ thead th span {
   white-space: nowrap;
 }
 
-/* FILTER INPUT */
-.filter-input-wrapper {
+.column-title {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
-  justify-content: flex-start !important;
-  padding: 0 clamp(12px, 1vw, 16px);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: rgba(255,255,255,0.8);
+  white-space: nowrap;
+}
 
-  border-radius: 20px;
+/* ===================== TBODY ===================== */
 
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.03)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
-
-  backdrop-filter: blur(16px);
-
-  box-shadow:
-    inset 0 0 6px rgba(255, 255, 255, 0.05),
-    0 6px 20px rgba(0, 0, 0, 0.45);
+tbody td {
+  font-size: 13px;
+  color: rgba(255,255,255,0.9);
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.4;
 }
 
 tbody tr {
-  transition: all 0.2s ease;
+  transition: background 0.2s ease;
   border-bottom: 1px solid rgba(255,255,255,0.04);
 }
 
-tbody tr:hover {
-  background: rgba(255,255,255,0.05);
-  transform: scale(1.002);
+tbody tr:hover td { color: #ffffff; }
+tbody tr:hover    { background: rgba(255,255,255,0.05); }
+
+/* ===================== FILTER INPUT ===================== */
+
+.filter-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: flex-start;
+  padding: 0 10px;
+  height: 34px;
+  border-radius: 17px;
+  /* width is set per breakpoint below — sized to fit the column */
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 6px rgba(255,255,255,0.05), 0 4px 12px rgba(0,0,0,0.4);
+  box-sizing: border-box;
 }
 
 .filter-icon {
-  width: clamp(12px, 1vw, 14px);
+  width: 12px;
   opacity: 0.7;
+  flex-shrink: 0;
 }
 
 .table-filter {
-  width: 100%;
+  width: 120px;      /* fixed width — input doesn't shrink content */
   height: 100%;
   border: none;
   background: transparent;
   outline: none;
   color: white;
-  font-size: clamp(11px, 0.9vw, 13px); 
-  display: flex;
-  align-items: center; /* ✅ vertical centering */
-}
-.table-filter,
-.dropdown-selected {
+  font-size: 12px;
   line-height: 1;
 }
-/* SORT ICON */
+
+/* ===================== SORT ===================== */
+
 .sort-img {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
-.sort-img.desc {
-  transform: rotate(180deg);
+.sort-img.desc { transform: rotate(180deg); }
+.sortable      { cursor: pointer; }
+
+/* ===================== INVESTOR LINK ===================== */
+
+.investor-link { cursor: pointer; color: #ffffff; }
+.investor-link:hover { color: #22c55e; }
+
+/* ===================== DROPDOWN ===================== */
+
+.investment-dropdown {
+  position: relative;
 }
 
-.sortable {
+.investment-dropdown .dropdown-selected {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #eaeaea;
   cursor: pointer;
+  width: 130px;       /* fixed — predictable column width */
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: inset 0 0 6px rgba(255,255,255,0.05), 0 4px 12px rgba(0,0,0,0.4);
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
-/* LINK */
-.investor-link {
-  cursor: pointer;
+/* Arrow — fixed: was 42px + scaleX(2.2) */
+.arrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
   color: #ffffff;
-}
-.investor-link:hover {
-  color: #22c55e;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
-/* DROPDOWN FIX */
+.arrow.rotate { transform: rotate(180deg); }
+
+/* ===================== INVESTMENT POPUP ===================== */
+
 .investment-popup {
-  z-index: 10;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 400px);
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(20, 22, 35, 0.97);
+  backdrop-filter: blur(28px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7), inset 0 0 30px rgba(255,255,255,0.03);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  z-index: 2000;
 }
 
-/* =========================
-   📱 RESPONSIVE
-   ========================= */
-
-@media (max-width: 768px) {
-  .th-content {
-    gap: 4px;
-  }
-
-  .filter-input-wrapper {
-    padding: 3px 6px;
-  }
-
-  .table-filter {
-    font-size: 11px;
-  }
+.investment-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e5e7eb;
+  background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 0 6px rgba(255,255,255,0.04), 0 6px 16px rgba(0,0,0,0.45);
 }
 
-@media (max-width: 480px) {
-  th, td {
-    padding: 10px 8px;
-  }
-
-  .filter-input-wrapper {
-    gap: 4px;
-  }
-
-  .filter-icon {
-    width: 12px;
-  }
+.investment-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
 }
 
-/* PAGINATION */
+.investment-item.active {
+  background: rgba(255,255,255,0.28);
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.12), 0 8px 20px rgba(0,0,0,0.55);
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ===================== ACTION CELL ===================== */
+
+.action-cell {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.action-icon {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.action-icon:hover { transform: scale(1.1); }
+
+.view-icon {
+  cursor: pointer;
+  font-size: 16px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* ===================== PAGINATION ===================== */
 
 .si-pagination {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -337,427 +469,213 @@ tbody tr:hover {
   font-weight: 600;
 }
 
-.page-btn:hover {
-  background: #f3f4f6;
-}
-.page-number {
-  opacity: 0.7;
-  cursor: pointer;
-}
-.page-number.active {
-  font-weight: 600;
-  opacity: 1;
-}
-.si-pagination span {
-  cursor: pointer;
-  opacity: 0.7;
-}
-.si-pagination .active {
-  opacity: 1;
-  font-weight: bold;
-}
+.page-btn:hover { background: #f3f4f6; }
+
+.page-number        { opacity: 0.7; cursor: pointer; }
+.page-number.active { font-weight: 600; opacity: 1; }
+
+.si-pagination span    { cursor: pointer; opacity: 0.7; }
+.si-pagination .active { opacity: 1; font-weight: bold; }
+
 .items-per-page {
   display: flex;
   align-items: center;
   gap: 8px;
   white-space: nowrap;
 }
+
 .items-per-page select {
   width: 60px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255,255,255,0.08);
   border: none;
   color: white;
   padding: 6px 8px;
   border-radius: 6px;
 }
-.items-per-page span {
-  white-space: nowrap;
-  font-size: 14px;
-  opacity: 0.8;
-}
+
+.items-per-page span { white-space: nowrap; font-size: 14px; opacity: 0.8; }
+
 .page-counter {
   margin-left: auto;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255,255,255,0.06);
   padding: 6px 12px;
   border-radius: 10px;
   font-size: 13px;
 }
-.dots {
-  opacity: 0.5;
-}
-.items {
-  margin-left: 20px;
-  opacity: 0.7;
-}
 
-.investment-dropdown .dropdown-selected,
-.filter-input-wrapper {
-  height: clamp(36px, 3.5vw, 40px);
-}
-.investment-dropdown {
-  margin: 0;
-}
-.filter-input-wrapper,
-.dropdown-selected {
-  display: flex;
-  align-items: left !important;
-}
-/* DATE PICKER DARK THEME */
+.dots  { opacity: 0.5; }
+.items { margin-left: 20px; opacity: 0.7; }
+
+/* ===================== DATE PICKER ===================== */
+
 .react-datepicker {
   background: #0b1220;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.08);
   color: white;
 }
+
 .react-datepicker__header {
   background: #0b1220;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
+
 .react-datepicker__current-month,
 .react-datepicker__day-name,
-.react-datepicker__day {
-  color: white;
-}
-.react-datepicker__day--selected {
-  background: #29a35a;
-}
-.react-datepicker__day:hover {
-  background: rgba(255, 255, 255, 0.1);
+.react-datepicker__day { color: white; }
+
+.react-datepicker__day--selected { background: #29a35a; }
+.react-datepicker__day:hover     { background: rgba(255,255,255,0.1); }
+
+/* =================================================================
+   RESPONSIVE BREAKPOINTS
+   No column hiding. No content clipping.
+   Table scrolls horizontally inside .si-table-card only.
+   Page layout (header, date filters, pagination) adapts cleanly.
+   ================================================================= */
+
+/* ── Large Desktop ≥ 1600px ── */
+@media (min-width: 1600px) {
+  th, td   { padding: 16px 16px; font-size: 15px; }
+  thead th { padding: 16px 16px; font-size: 14px; }
+
+  .table-filter { font-size: 13px; width: 140px; }
+  .investment-dropdown .dropdown-selected { font-size: 13px; width: 150px; }
 }
 
-/* RESPONSIVE BREAKPOINTS */
-@media (max-width: 1200px) {
-  table {
-    min-width: 1240px; 
+/* ── Desktop ≤ 1280px — base values apply ── */
+
+/* ── Laptop ≤ 1024px ── */
+@media (max-width: 1024px) {
+  .standard-investor-page { padding: 0 16px 40px; }
+
+  th, td   { padding: 10px 12px; font-size: 13px; }
+  thead th { padding: 10px 12px; font-size: 12px; }
+
+  .filter-input-wrapper { height: 32px; }
+  .table-filter { font-size: 11px; width: 110px; }
+
+  .investment-dropdown .dropdown-selected {
+    height: 32px;
+    font-size: 11px;
+    width: 120px;
   }
 }
-@media (max-width: 992px) {
-  .standard-investor-page {
-    padding: 0 16px 40px;
-  }
-  table {
-    min-width: 930px;  
-  }
-  th:nth-child(6),
-  td:nth-child(6),
-  th:nth-child(8),
-  td:nth-child(8) {
-    display: none;     
-  }
-}
+
+/* ── Tablet ≤ 768px ── */
 @media (max-width: 768px) {
-  .standard-investor-page {
-    padding: 0 16px 30px;
+  .standard-investor-page { padding: 0 12px 30px; }
+
+  /* Page layout collapses cleanly */
+  .si-header { flex-direction: column; align-items: flex-start; }
+  .si-date-filters { width: 100%; }
+  .date-row { flex-direction: column; width: 100%; }
+  .date-field { width: 100%; }
+  .date-input-wrapper { width: 100%; }
+  .si-pagination { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* Table inside card still scrolls — just smaller text */
+  th, td   { padding: 9px 10px; font-size: 12px; }
+  thead th { padding: 9px 10px; font-size: 11px; }
+
+  .table-filter { font-size: 11px; width: 100px; }
+  .filter-icon  { width: 11px; }
+
+  .filter-input-wrapper { height: 30px; padding: 0 8px; }
+
+  .investment-dropdown .dropdown-selected {
+    height: 30px;
+    font-size: 11px;
+    width: 110px;
+    padding: 0 8px;
   }
-  table {
-    min-width: 790px;  
-  }
-  th:nth-child(7),
-  td:nth-child(7) {
-  display: none;    
-  }
-  .si-pagination {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-}
 
-.dropdown-selected {
-  padding: 0 22px;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  font-size: 16px;
-  font-weight: 500;
-  color: #eaeaea;
-
-  cursor: pointer;
-
-  /* EXACT glass gradient */
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.03)
-  );
-
-  backdrop-filter: blur(14px);
-
-  /* Soft outer glow border */
-  border: 1px solid rgba(255, 255, 255, 0.15);
-
-  box-shadow:
-    inset 0 0 8px rgba(255, 255, 255, 0.05),
-    0 4px 20px rgba(0, 0, 0, 0.4);
-
-  transition: all 0.3s ease;
-}
-.column-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;  /* ✅ center everything */
-  gap: 6px;
-
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.8);
-}
-.arrow {
-  margin-left: 8px;
-}
-
-.investment-dropdown,
-.filter-input-wrapper {
-  width: clamp(100px, 10vw, 140px);
-   display: flex;
-  align-items: center;
-  justify-content: flex-start !important; 
-}
-.filter-input-wrapper {
-  margin-left: 0 !important; 
-}
-
-.investment-dropdown .dropdown-selected {
-  height: 40px;         
-  padding: 0 10px;
-  border-radius: 20px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  font-size: 14px;
-  font-weight: 500;
-  color: #eaeaea;
-
-  cursor: pointer;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.03)
-  );
-
-  backdrop-filter: blur(16px);
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
-
-  box-shadow:
-    inset 0 0 6px rgba(255, 255, 255, 0.05),
-    0 6px 20px rgba(0, 0, 0, 0.45);
-
-  transition: all 0.3s ease;
-}
-
-/* Popup Container */
-.investment-popup {
-  position: absolute;
-  top: 115%;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: min(92vw, 480px);
-  padding: clamp(14px, 2vw, 22px);
-  border-radius: clamp(18px, 2vw, 28px);
-
-  background: rgba(20, 22, 35, 0.78);
-  backdrop-filter: blur(28px);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  box-shadow: 
-    0 25px 60px rgba(0, 0, 0, 0.7),
-    inset 0 0 40px rgba(255, 255, 255, 0.04);
-
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(10px, 1.8vw, 16px);
-
-  z-index: 2000;
-}
-.investment-option {
-  padding: clamp(10px, 1.5vw, 14px);
-  border-radius: 16px;
-
-  font-size: clamp(12px, 1.2vw, 14px);
-  font-weight: 500;
-  text-align: center;
-
-  color: #e5e7eb;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.10),
-    rgba(255, 255, 255, 0.04)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-
-  transition: all 0.25s ease;
-  cursor: pointer;
-}
-
-.investment-option:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
-}
-@media (max-width: 480px) {
   .investment-popup {
-    width: 95vw;
-    padding: 14px;
-    border-radius: 18px;
-
-    /* 🔥 switch to 1 column */
-    grid-template-columns: 1fr;
-  }
-
-  .investment-option {
-    font-size: 13px;
+    width: min(90vw, 340px);
+    grid-template-columns: repeat(2, 1fr);
     padding: 12px;
   }
-
-  /* last item full width */
-  .investment-option:last-child {
-    grid-column: span 1;
-    width: 100%;
-  }
 }
 
-@media (max-width: 768px) {
-  .investment-popup {
-    width: 92vw;
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 1024px) {
-  .investment-popup {
-    width: 420px;
-  }
-}
-
+/* ── Mobile ≤ 480px ── */
 @media (max-width: 480px) {
-  .investment-dropdown,
-  .filter-input-wrapper {
-    width: 100%; /* full width on small screens */
+  .standard-investor-page { padding: 0 8px 20px; }
+
+  .si-left h2       { font-size: 22px; margin-bottom: 10px; }
+  .si-invested-card { padding: 16px 18px; }
+  .si-invested-card span { font-size: 17px; }
+
+  .date-title { font-size: 18px; }
+  .date-label { font-size: 14px; }
+  .date-input { font-size: 15px; }
+
+  /* Table card: tighter padding, scrollbar still visible */
+  .si-table-card { padding: 10px; }
+
+  th, td   { padding: 8px 10px; font-size: 11px; }
+  thead th { padding: 8px 10px; font-size: 11px; }
+
+  .table-filter { font-size: 10px; width: 90px; }
+  .filter-icon  { width: 10px; }
+
+  .filter-input-wrapper { height: 28px; padding: 0 7px; }
+
+  .investment-dropdown .dropdown-selected {
+    height: 28px;
+    font-size: 10px;
+    width: 100px;
+    padding: 0 7px;
   }
 
-  .th-content {
-    width: 100%;
-  }
-}
-/* Range Buttons */
-.investment-item {
-  padding: clamp(10px, 1.4vw, 14px) clamp(12px, 1.6vw, 16px);
-  border-radius: 18px;
-  text-align: center;
-  font-size: clamp(12px, 1.1vw, 14px);
-  font-weight: 500;
-  color: #e5e7eb;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.10),
-    rgba(255, 255, 255, 0.04)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-
-  backdrop-filter: blur(10px);
-
-  cursor: pointer;
-  transition: all 0.25s ease;
-
-  /* soft premium shadow */
-  box-shadow:
-    inset 0 0 6px rgba(255, 255, 255, 0.05),
-    0 8px 20px rgba(0, 0, 0, 0.5);
-}
-
-/* Hover */
-.investment-item:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.18);
-}
-
-/* Active (selected state 🔥) */
-.investment-item.active {
-  background: rgba(255, 255, 255, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow:
-    inset 0 0 10px rgba(255, 255, 255, 0.12),
-    0 10px 25px rgba(0, 0, 0, 0.6);
-
-  transform: translateY(-1px) scale(0.98);
-}
-
-@media (max-width: 480px) {
-  .investment-item {
-    font-size: 13px;
+  .investment-popup {
+    width: min(88vw, 300px);
+    grid-template-columns: 1fr;
     padding: 12px;
     border-radius: 16px;
   }
-}
-.action-cell {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start !important;
-  gap: clamp(8px, 1vw, 14px);
+
+  .investment-item { font-size: 12px; padding: 10px; border-radius: 12px; }
+
+  .page-counter { font-size: 12px; padding: 5px 10px; }
 }
 
-.action-icon {
-  width: clamp(16px, 1.2vw, 20px);
-  height: clamp(16px, 1.2vw, 20px);
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
+/* ── Ultra Mobile ≤ 320px ── */
+@media (max-width: 320px) {
+  .standard-investor-page { padding: 0 6px 16px; }
 
-.action-icon:hover {
-  transform: scale(1.1);
-}
+  .si-left h2       { font-size: 18px; margin-bottom: 8px; }
+  .si-invested-card { padding: 12px 14px; }
+  .si-invested-card span { font-size: 14px; }
 
-.view-icon {
-  cursor: pointer;
-  font-size: clamp(16px, 1vw, 18px);
-  color:#ffffff;
-}
-.arrow {
-  display: inline-block;
-  font-size: 42px;        
-  font-weight: 800;       
-  color: #ffffff;
-  transform: scaleX(2.2);
-  text-shadow: 
-    0 2px 6px rgba(0, 0, 0, 0.6),
-    0 0 6px rgba(255, 255, 255, 0.3);
-}
+  .date-title { font-size: 16px; }
+  .date-label { font-size: 12px; }
+  .date-input { font-size: 13px; }
 
-@media (max-width: 768px) {
-  .si-header {
-    flex-direction: column;
-    align-items: flex-start;
+  .si-table-card { padding: 8px; }
+
+  th, td   { padding: 7px 8px; font-size: 10px; }
+  thead th { padding: 7px 8px; font-size: 10px; }
+
+  .table-filter { font-size: 9px; width: 72px; }
+  .filter-icon  { width: 9px; }
+
+  .filter-input-wrapper { height: 26px; padding: 0 6px; }
+
+  .investment-dropdown .dropdown-selected {
+    height: 26px;
+    font-size: 9px;
+    width: 86px;
+    padding: 0 6px;
   }
 
-  .si-date-filters {
-    width: 100%;
+  .investment-popup {
+    width: 90vw;
+    left: 50%;
+    transform: translateX(-50%);
+    grid-template-columns: 1fr;
+    padding: 10px;
+    border-radius: 14px;
   }
 
-  .date-row {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .date-field {
-    width: 100%;
-  }
-
-  .date-input-wrapper {
-    width: 100%;
-  }
-}
-
-th, td {
-  white-space: nowrap;
+  .page-counter { font-size: 11px; padding: 4px 8px; }
+  .items-per-page span { font-size: 11px; }
 }

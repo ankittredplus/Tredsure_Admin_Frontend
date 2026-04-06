@@ -8,40 +8,21 @@ import AmountIcon from "../../../assets/images/amount.png";
 import PercentIcon from "../../../assets/images/percent.png";
 import DaysIcon from "../../../assets/images/days.png";
 import InvoiceIcon from "../../../assets/images/invoice.png";
-const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {  
-const [vendorOptionsState, setVendorOptionsState] = useState([
-  { label: "Vendor A", value: "Vendor A" },
-  { label: "Vendor B", value: "Vendor B" },
-  { label: "Vendor C", value: "Vendor C" },
-]);
 
-const validate = () => {
-  let newErrors = {};
+const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => { 
 
-  if (!formData.vendor) newErrors.vendor = "Required";
-  if (!formData.dealStartDate) newErrors.dealStartDate = "Required";
-  if (!formData.invoiceFile) newErrors.invoiceFile = "Required";
-
-  if (!formData.dealAmount) newErrors.dealAmount = "Required";
-  if (!formData.netYield) newErrors.netYield = "Required";
-  if (!formData.grossYield) newErrors.grossYield = "Required";
-  if (!formData.referredYield) newErrors.referredYield = "Required";
-  if (!formData.dealDays) newErrors.dealDays = "Required";
-  if (!formData.invoiceNo) newErrors.invoiceNo = "Required";
-  if (!formData.invoiceIssuedBy) newErrors.invoiceIssuedBy = "Required";
-
-  // 🔥 Cross validation
-  if (
-    formData.netYield &&
-    formData.grossYield &&
-    Number(formData.grossYield) <= Number(formData.netYield)
-  ) {
-    newErrors.grossYield = "Enter Gross Yield greater than Net Yield";
-  }
-
-  setErrors(newErrors);
-  return Object.keys(newErrors).length === 0;
-};
+  const [vendorOptionsState, setVendorOptionsState] = useState([
+    { label: "Apex FinCorp Solutions", value: "Apex FinCorp Solutions" },
+    { label: "BlueWave Trading Pvt Ltd", value: "BlueWave Trading Pvt Ltd" },
+    { label: "Zenith Capital Services", value: "Zenith Capital Services" },
+    { label: "Orbit Enterprises", value: "Orbit Enterprises" },
+    { label: "Vertex Financial Group", value: "Vertex Financial Group" },
+  ]);
+  const getTodayLocal = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const localDate = getTodayLocal();
     return (
     <div className="vendor-form-card">
       <h3 className="vendor-form-title">Deal Input Parameters</h3>   
@@ -99,51 +80,49 @@ const validate = () => {
   <div className="input-with-icon">
     <img src={CalendarIcon} alt="icon" />
 
-    <input
-      type="date"
-      min={new Date().toISOString().split("T")[0]}
-      className={errors.dealStartDate ? "input-error" : ""}
-      value={formData.dealStartDate || ""}
+<input
+  type="date"
+  min={localDate}
+  className={errors.dealStartDate ? "input-error" : ""}
+  value={formData.dealStartDate || ""}
+  onClick={(e) => e.target.value = null}
+  onChange={(e) => {
+    const selectedDate = e.target.value;
+    const today = getTodayLocal();
 
-      onChange={(e) => {
-  const selectedDate = e.target.value;
-  const today = new Date().toISOString().split("T")[0];
+    // allow selecting but show error if invalid
+    if (selectedDate < today) {
+      setErrors((prev) => ({
+        ...prev,
+        dealStartDate: "Date cannot be in the past",
+      }));
+    } else {
+      setErrors((prev) => ({
+        ...prev,
+        dealStartDate: "",
+      }));
+    }
 
-  if (selectedDate < today) {
-    setErrors((prev) => ({
-      ...prev,
-      dealStartDate: "Date cannot be in the past",
-    }));
-    return;
-  }
-
-  setFormData({
-    ...formData,
-    dealStartDate: selectedDate,
-  });
-
-  setErrors((prev) => ({
-    ...prev,
-    dealStartDate: "",
-  }));
-}}
-
-      onBlur={(e) => {
-        if (!e.target.value) {
-          setErrors((prev) => ({
-            ...prev,
-            dealStartDate: "This field is required",
-          }));
-        }
-      }}
-    />
+    setFormData({
+      ...formData,
+      dealStartDate: selectedDate,
+    });
+  }}
+  onBlur={(e) => {
+    if (!e.target.value) {
+      setErrors((prev) => ({
+        ...prev,
+        dealStartDate: "This field is required",
+      }));
+    }
+  }}
+/>
   </div>
 
   {errors.dealStartDate && (
     <small className="error">{errors.dealStartDate}</small>
   )}
 </div>
-
 
 <div className="form-group">
   <label>Deal Amount <span className="required">*</span></label>
@@ -213,7 +192,7 @@ const validate = () => {
         setFormData({ ...formData, grossYield: val });
 
         // 🔥 Cross validation
-        if (formData.netYield && val <= formData.netYield) {
+        if (formData.netYield && Number(val) <= Number(formData.netYield)) {
           setErrors((prev) => ({
             ...prev,
             grossYield: "Enter Gross Yield greater than Net Yield",
@@ -373,7 +352,6 @@ const validate = () => {
     <small className="error">{errors.invoiceFile}</small>
   )}
 </div>
-
 
       </div>
     </div>

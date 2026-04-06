@@ -361,20 +361,21 @@ const StandardInvestor = () => {
           <tbody>
             {paginatedInvestors.map((item, i) => (
               <tr key={i}>
-                <td>{item.srNo}</td>
+                <td data-label="Sr No">{item.srNo}</td>
                 <td
+                  data-label="Investor Name"
                   className="investor-link"
                   onClick={() => navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`)}
                 >
                   {item.name}
                 </td>
-                <td>{item.joiningDate}</td>
-                <td>{item.dealsInvested}</td>
-                <td>{item.totalInvestment}</td>
-                <td>{item.panCard}</td>
-                <td>{item.typeOfUser}</td>
-                <td>{item.referralEarnings}</td>
-                <td className="action-cell">
+                <td data-label="Joining Date">{item.joiningDate}</td>
+                <td data-label="Deals">{item.dealsInvested}</td>
+                <td data-label="Total Investment">{item.totalInvestment}</td>
+                <td data-label="PAN">{item.panCard}</td>
+                <td data-label="User Type">{item.typeOfUser}</td>
+                <td data-label="Referral">{item.referralEarnings}</td>
+                <td data-label="Action" className="action-cell">
                   <img
                     src={EditIcon}
                     alt="edit"

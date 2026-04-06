@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import "./CreateDeal.css";
 import DealInputParameters from "../../../components/Deals/CreateDeals/DealInputParameters";
 import CalculatedDealOutputs from "../../../components/Deals/CreateDeals/CalculatedDealOutputs";
-import "./CreateDeal.css";
+import { calculateDeal } from "@/utils/dealCalculator";
 
 const CreateDeal = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +16,13 @@ const CreateDeal = () => {
     invoiceNo: "",
     invoiceIssuedBy: "",
     invoiceFile: null,
+    repaymentDate: "",
+    grossAmount: "",
+    netAmount: "",
+    platformFees: "",
+    platformFeesWithoutReferrals: "",
+    referralCommission: "",
+    vendorPayable: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -23,6 +31,10 @@ const CreateDeal = () => {
     let newErrors = {};
 
     if (!formData.vendor) newErrors.vendor = "This Field is Required";
+    const today = new Date().toISOString().split("T")[0];
+    if (formData.dealStartDate && formData.dealStartDate < today) {
+      newErrors.dealStartDate = "Date must be today or future";
+    }
     if (!formData.dealStartDate) newErrors.dealStartDate = "This Field is Required";
     if (!formData.invoiceFile) newErrors.invoiceFile = "This Field is Required";
     if (!formData.dealAmount) newErrors.dealAmount = "This Field is Required";
@@ -36,6 +48,7 @@ const CreateDeal = () => {
     if (!formData.grossAmount) newErrors.grossAmount = "This Field is Required";
     if (!formData.netAmount) newErrors.netAmount = "This Field is Required";
     if (!formData.platformFees) newErrors.platformFees = "This Field is Required";
+    if (!formData.platformFeesWithoutReferrals) newErrors.platformFeesWithoutReferrals = "This Field is Required";
     if (!formData.referralCommission) newErrors.referralCommission = "This Field is Required";
     if (!formData.vendorPayable) newErrors.vendorPayable = "This Field is Required";
     if (
@@ -59,23 +72,35 @@ const CreateDeal = () => {
   };
 
   const isFutureDeal = () => {
-  if (!formData.dealStartDate) return false;
+    if (!formData.dealStartDate) return false;
 
-  const today = new Date();
-  const selected = new Date(formData.dealStartDate);
+    const today = new Date();
+    const selected = new Date(formData.dealStartDate);
 
-  // remove time part for accurate comparison
-  today.setHours(0, 0, 0, 0);
-  selected.setHours(0, 0, 0, 0);
+    // remove time part for accurate comparison
+    today.setHours(0, 0, 0, 0);
+    selected.setHours(0, 0, 0, 0);
 
-  return selected > today;
-};
-const today = new Date().toISOString().split("T")[0];
+    return selected > today;
+  };
 
-if (formData.dealStartDate && formData.dealStartDate < today) {
-  let newErrors = {};
-  newErrors.dealStartDate = "Date must be today or future";
-}
+  useEffect(() => {
+    const calculated = calculateDeal(formData);
+
+    if (Object.keys(calculated).length === 0) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      ...calculated,
+    }));
+  }, [
+    formData.dealAmount,
+    formData.netYield,
+    formData.grossYield,
+    formData.referredYield,
+    formData.dealDays,
+    formData.dealStartDate,
+  ]);
   return (
     <div className="create-deal-page">
       
@@ -94,8 +119,8 @@ if (formData.dealStartDate && formData.dealStartDate < today) {
       />
       <div className="button-row">
         <button onClick={handleSubmit} className="submit-btn">
-  {isFutureDeal() ? "Schedule Now" : "Submit Deal"}
-</button>
+          {isFutureDeal() ? "Schedule Now" : "Submit Deal"}
+        </button>
         <button className="cancel-btn">Cancel</button>
       </div>
 
