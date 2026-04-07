@@ -1,72 +1,86 @@
-/* ===== PAGE WRAPPER ===== */
+/* ================= PAGE WRAPPER ================= */
 .create-deal-page {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
   gap: 24px;
-  padding: 20px;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* ===== COMPONENT ROW (MAIN PART) ===== */
+/* ================= CARD LAYOUT ================= */
 .create-deal-page > .vendor-form-card {
-  flex: 1;
+  flex: 1 1 calc(50% - 12px); /* 2 cards per row */
   min-width: 0;
 }
 
-/* Wrap both components in one row */
-.create-deal-page {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-/* Force 2 components in one row */
-.create-deal-page > .vendor-form-card {
-  width: calc(50% - 12px);
-}
-
-/* spacing between 2 cards */
-.create-deal-page > .vendor-form-card:nth-child(1) {
-  margin-right: 12px;
-}
-
-.create-deal-page > .vendor-form-card:nth-child(2) {
-  margin-left: 12px;
-}
-
-/* ===== BUTTON ROW ===== */
+/* ================= BUTTON ROW ================= */
 .button-row {
   width: 100%;
   display: flex;
-  justify-content: flex-start;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
 }
 
-/* ===== RESPONSIVE ===== */
+/* ================= BREAKPOINTS ================= */
 
-/* Tablet */
-@media (max-width: 1024px) {
-  .create-deal-page > .vendor-form-card {
-    width: 100%;
-    margin: 0;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
+/* Ultra Mobile (320px) */
+@media (max-width: 479px) {
   .create-deal-page {
-    padding: 12px;
-    gap: 16px;
+    gap: 12px;
+    padding: 10px;
   }
 
-  /* .button-row {
-    flex-direction: column;
-    align-items: stretch;
-  } */
+  .create-deal-page > .vendor-form-card {
+    flex: 1 1 100%; /* single column */
+  }
 
-  /* .cancel-btn,
+  .button-row {
+    flex-direction: column;
+  }
+
+  .cancel-btn,
   .submit-btn {
     width: 100%;
-  } */
+  }
+}
+
+/* Mobile (480px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  .create-deal-page > .vendor-form-card {
+    flex: 1 1 100%;
+  }
+}
+
+/* Tablet (768px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .create-deal-page > .vendor-form-card {
+    flex: 1 1 100%; /* still single column (better UX) */
+  }
+}
+
+/* Laptop (1024px) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .create-deal-page > .vendor-form-card {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+/* Desktop (1280px) */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .create-deal-page > .vendor-form-card {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+/* Large Desktop (1600px+) */
+@media (min-width: 1600px) {
+  .create-deal-page {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .create-deal-page > .vendor-form-card {
+    flex: 1 1 calc(50% - 12px);
+  }
 }

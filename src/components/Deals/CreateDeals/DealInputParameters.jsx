@@ -1,7 +1,8 @@
 import React, { useState} from "react";
 import "../../Vendor/CreateVendor/BusinessInformation.css";
+import "../Deal.css";
 import UploadIcon from "../../../assets/images/upload.png";
-import VendorIcon from "../../../assets/images/vendorIcon.png";
+import BusinessNameIcon from "../../../assets/images/business-name.png";
 import ReusableDropdown from "../../../components/common/ReusableDropdown/ReusableDropdown";
 import CalendarIcon from "../../../assets/images/calendarcreate.png";
 import AmountIcon from "../../../assets/images/amount.png";
@@ -25,7 +26,7 @@ const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {
   const localDate = getTodayLocal();
     return (
     <div className="vendor-form-card">
-      <h3 className="vendor-form-title">Deal Input Parameters</h3>   
+      <h3 className="vendor-form-title" style={{ fontSize: "22px" }}>Deal Input Parameters</h3>   
       <div className="vendor-form-grid">
 
 {/* Vendor Name */}
@@ -35,7 +36,7 @@ const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {
   </label>
 
   <div className="input-with-icon">
-    <img src={VendorIcon} alt="icon" />
+    <img src={BusinessNameIcon} alt="icon" />
 
     <ReusableDropdown
       value={formData.vendor}
@@ -71,6 +72,7 @@ const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {
     <small className="error">{errors.vendor}</small>
   )}
 </div>
+
 {/* Deal Start Date */}
 <div className="form-group">
   <label>
@@ -130,13 +132,24 @@ const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {
     <img src={AmountIcon} alt="icon" />
     <input
       type="number"
+      min={300000}
       className={errors.dealAmount ? "input-error" : ""}
       placeholder="Enter Deal Amount Here"
       value={formData.dealAmount || ""}
       onChange={(e) => {
         const val = e.target.value;
         setFormData({ ...formData, dealAmount: val });
-        setErrors((prev) => ({ ...prev, dealAmount: "" }));
+        if (val && Number(val) < 300000) {
+          setErrors((prev) => ({
+            ...prev,
+            dealAmount: "Minimum amount should be 3,00,000",
+          }));
+        } else {
+          setErrors((prev) => ({
+            ...prev,
+            dealAmount: "",
+          }));
+        }
       }}
       onBlur={(e) => {
         if (!e.target.value) {
@@ -313,7 +326,8 @@ const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {
 
 <div className="form-group">
   <span className="field-label">
-    Upload Invoice <span className="required">*</span>
+    <span style = {{color: "rgba(255, 255, 255, 0.6)"}}>Upload Invoice</span>  
+    <span className="required" >*</span>
   </span>
 
   <label className={`upload-label ${errors.invoiceFile ? "input-error" : ""}`}>

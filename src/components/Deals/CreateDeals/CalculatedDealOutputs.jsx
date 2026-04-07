@@ -23,7 +23,7 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
 
   return (
     <div className="vendor-form-card">
-      <h3 className="vendor-form-title">Calculated Deal Outputs</h3>
+      <h3 className="vendor-form-title" style={{ fontSize: "22px" }}>Calculated Deal Outputs</h3>
       <div className="vendor-form-grid">
 
         {/* Date of Repayment */}

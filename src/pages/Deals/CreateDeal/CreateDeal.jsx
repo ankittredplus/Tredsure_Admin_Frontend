@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./CreateDeal.css";
 import DealInputParameters from "../../../components/Deals/CreateDeals/DealInputParameters";
 import CalculatedDealOutputs from "../../../components/Deals/CreateDeals/CalculatedDealOutputs";
+import RiskMitigationFactors from "../../../components/Deals/CreateDeals/RiskMitigationFactors";
 import { calculateDeal } from "@/utils/dealCalculator";
 
 const CreateDeal = () => {
@@ -37,7 +38,11 @@ const CreateDeal = () => {
     }
     if (!formData.dealStartDate) newErrors.dealStartDate = "This Field is Required";
     if (!formData.invoiceFile) newErrors.invoiceFile = "This Field is Required";
-    if (!formData.dealAmount) newErrors.dealAmount = "This Field is Required";
+    if (!formData.dealAmount) {
+      newErrors.dealAmount = "This Field is Required";
+    } else if (Number(formData.dealAmount) < 300000) {
+      newErrors.dealAmount = "Minimum amount should be 3,00,000";
+    }
     if (!formData.netYield) newErrors.netYield = "This Field is Required";
     if (!formData.grossYield) newErrors.grossYield = "This Field is Required";
     if (!formData.referredYield) newErrors.referredYield = "This Field is Required";
@@ -117,6 +122,8 @@ const CreateDeal = () => {
         errors={errors}
         setErrors={setErrors}
       />
+      <RiskMitigationFactors />
+
       <div className="button-row">
         <button onClick={handleSubmit} className="submit-btn">
           {isFutureDeal() ? "Schedule Now" : "Submit Deal"}

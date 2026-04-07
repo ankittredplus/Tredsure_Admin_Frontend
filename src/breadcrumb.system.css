@@ -1,0 +1,241 @@
+/* ================== BREAKPOINT SYSTEM ================== */
+
+:root {
+  --bp-ultra:   320px;
+  --bp-mobile:  480px;
+  --bp-tablet:  768px;
+  --bp-laptop:  1024px;
+  --bp-desktop: 1280px;
+  --bp-large:   1600px;
+
+  /* Default (Desktop First) */
+  --breadcrumb-height: 40px;
+  --breadcrumb-font:   14px;
+  --crumb-gap:         8px;
+  --crumb-icon:        20px;
+  --crumb-arrow:       20px;
+}
+
+/* ================== SIZE TOKENS — must come FIRST ================== */
+/*
+   ORDER MATTERS: tokens must be declared before any component uses them.
+   Ultra → Mobile → Tablet → Laptop → Desktop → Large
+   Each overrides the previous via cascade (mobile-first within tokens).
+*/
+
+/* Ultra Mobile ≤ 320px */
+@media (max-width: 320px) {
+  :root {
+    --breadcrumb-height: 28px;
+    --breadcrumb-font:   10px;
+    --crumb-gap:         4px;
+    --crumb-icon:        12px;
+    --crumb-arrow:       12px;
+  }
+}
+
+/* Mobile ≤ 480px */
+@media (max-width: 480px) {
+  :root {
+    --breadcrumb-height: 30px;
+    --breadcrumb-font:   11px;
+    --crumb-gap:         5px;
+    --crumb-icon:        14px;
+    --crumb-arrow:       14px;
+  }
+}
+
+/* Tablet ≤ 768px */
+@media (max-width: 768px) {
+  :root {
+    --breadcrumb-height: 34px;
+    --breadcrumb-font:   12px;
+    --crumb-icon:        16px;
+    --crumb-arrow:       16px;
+  }
+}
+
+/* Laptop ≤ 1024px */
+@media (max-width: 1024px) {
+  :root {
+    --breadcrumb-height: 36px;
+    --breadcrumb-font:   13px;
+  }
+}
+
+/* Desktop ≥ 1280px */
+@media (min-width: 1280px) {
+  :root {
+    --breadcrumb-height: 40px;
+    --breadcrumb-font:   14px;
+    --crumb-icon:        20px;
+    --crumb-arrow:       20px;
+  }
+}
+
+/* Large Desktop ≥ 1600px */
+@media (min-width: 1600px) {
+  :root {
+    --breadcrumb-height: 44px;
+    --breadcrumb-font:   15px;
+    --crumb-icon:        22px;
+    --crumb-arrow:       22px;
+  }
+}
+
+/* ================== BASE BREADCRUMB ================== */
+
+.breadcrumb-pill {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+  max-width: 100%;
+
+  gap: var(--crumb-gap);
+  padding: 0 16px;
+
+  height: var(--breadcrumb-height);
+  line-height: 1;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(to right, #070811, #11121B);
+
+  font-size: var(--breadcrumb-font);
+
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+
+  flex: 0 1 auto;
+  min-width: 0;
+
+  gap: var(--crumb-gap);
+
+  font-size: var(--breadcrumb-font);
+  color: #cbd5e1;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumb > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crumb.active {
+  color: #ffffff;
+}
+
+.crumb-icon {
+  flex-shrink: 0;
+  width: var(--crumb-icon);
+  height: var(--crumb-icon);
+}
+
+.crumb-arrow {
+  flex-shrink: 0;
+  font-size: var(--crumb-arrow);
+  color: #9ca3af;
+}
+
+/* ================== VISIBILITY SYSTEM ================== */
+/*
+   Two locations render the breadcrumb:
+     A) .navbar .nav-left .breadcrumb-pill   → desktop only  (≥ 769px)
+     B) .page-bar .breadcrumb-pill           → mobile+tablet (≤ 768px)
+
+   FIX: The original code used two separate max/min ranges with no
+   overlap. Any global default of display:none on .breadcrumb-pill
+   (from navbar resets or base styles) would win at 481–768px because
+   neither rule covered that range defensively.
+
+   Solution: set display:none as the BASE state for each location,
+   then explicitly enable with display:flex / display:inline-flex
+   inside the correct range. This way specificity + cascade are both
+   fully controlled here, no external rule can silently win.
+*/
+
+/* --- Navbar pill: hidden by default, shown only on desktop --- */
+.navbar .nav-left .breadcrumb-pill {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .navbar .nav-left .breadcrumb-pill {
+    display: inline-flex;
+  }
+}
+
+/* --- Page-bar pill: hidden by default, shown on mobile + tablet ---
+   FIX: range is 0–768px. Previously the rule stopped at max-width:768px
+   but relied on cascade position to beat the min-width:769px rule.
+   Now we explicitly cover the full range with a clean min+max pair,
+   so 481px–768px is unambiguously included.
+*/
+.page-bar .breadcrumb-pill {
+  display: none;
+}
+
+/* Ultra mobile + Mobile + Tablet: 0 → 768px  ← THE FIX */
+@media (max-width: 768px) {
+  .page-bar .breadcrumb-pill {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+/* ================== PAGE-BAR MULTILINE (mobile + tablet) ================== */
+/*
+   On small screens the pill must wrap long paths instead of clipping.
+   Applied only up to 1023px (covers mobile + tablet, not laptop).
+*/
+/* ================== PAGE-BAR MULTILINE (mobile + tablet) ================== */
+@media (max-width: 1023px) {
+  .page-bar .breadcrumb-pill {
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow: visible;
+    height: auto;
+    padding: 8px 12px;
+    row-gap: 6px;
+    align-items: center;
+  }
+
+  .page-bar .crumb {
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  .page-bar .crumb > * {
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  /* Hide real arrows */
+  .page-bar .crumb-arrow {
+    display: none;
+  }
+
+  /* Arrow attached to crumb via ::after so it breaks WITH its crumb */
+  .page-bar .crumb:not(:last-child)::after {
+    content: '›';
+    font-size: var(--crumb-arrow);
+    color: #9ca3af;
+    margin-left: var(--crumb-gap);
+    flex-shrink: 0;
+  }
+}

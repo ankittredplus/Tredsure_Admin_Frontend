@@ -149,7 +149,6 @@ const MainLayout = () => {
   return (
     <div className="min-h-screen bg-[#05060F]">
     
-        /* DEFAULT LAYOUT */
         <div className="flex w-full">
           {!hideSidebar && (
             <div className="xl:w-[260px] lg:shrink-0">

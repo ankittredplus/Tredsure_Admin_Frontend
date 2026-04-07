@@ -1,25 +1,27 @@
+import "../../breadcrumb.system.css";
 import "./Navbar.css";
 import { useState, useEffect, useRef} from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiChevronLeft } from "react-icons/fi";
-// import ScheduleIcon from "../../assets/images/Schedule.png";
-// import DashboardIcon from "../../assets/images/dashboard.png";
-// import ProfileIcon from "../../assets/images/profile.png";
-// import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Notification from "../../assets/images/dash_notification.png";
 import Calender from "../../assets/images/dash_calander.png";
 import Message from "../../assets/images/dash_msg.png";
 import Ankit from "../../assets/images/ankit.png";
 import Add from "../../assets/images/adddata.png";
 import Left from "../../assets/images/arrowleft.png";
-import VendorIcon from "../../assets/images/VendorIcon.png";
-import EditIcon from "../../assets/images/edit.png";
-import InvestorIcon from "../../assets/images/investorIcon.png";
-import DealIcon from "../../assets/images/dealicon.png";
 import Search01BarIcon from "../../assets/images/search01.png";
-import PersonCardIcon from "../../assets/images/personcard.png";
-import RepaymentIcon from "../../assets/images/repayment.png";
-import LockKeyIcon from "../../assets/images/lockkey.png";
+// import ScheduleIcon from "../../assets/images/Schedule.png";
+// import DashboardIcon from "../../assets/images/dashboard.png";
+// import ProfileIcon from "../../assets/images/profile.png";
+// import SearchBarIcon from "../../assets/images/Searchbar.png";
+// import VendorIcon from "../../assets/images/VendorIcon.png";
+// import EditIcon from "../../assets/images/edit.png";
+// import InvestorIcon from "../../assets/images/investorIcon.png";
+// import DealIcon from "../../assets/images/dealicon.png";
+// import PersonCardIcon from "../../assets/images/personcard.png";
+// import RepaymentIcon from "../../assets/images/repayment.png";
+// import LockKeyIcon from "../../assets/images/lockkey.png";
+import GlobalBreadcrumb from "@/components/GlobalBreadcrumb/GlobalBreadcrumb";
 
 const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
@@ -101,8 +103,46 @@ const Navbar = ({ setSidebarOpen }) => {
     const isProfile = location.pathname === "/profile";
     const [searchQuery, setSearchQuery] = useState("");
     const isInvestorPage = location.pathname.startsWith("/investor");
-    const refereeData = location.state;
-    const [position, setPosition] = useState({ top: 0, left: 0 });
+    const shouldHideTitle = (pathname) => {
+      return (
+        pathname.includes("referee") ||
+        pathname.includes("/payout/repayment/past") ||
+        pathname.includes("/payout/repayment/detail") ||
+        pathname.includes("/payout/earlyrepayment/past") ||
+        pathname.includes("/payout/earlyrepayment/detail") ||
+        pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/) ||
+        pathname.match(/^\/vendors\/edit\/[^/]+$/) ||
+        pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/) ||
+        pathname.includes("/financials") ||
+        pathname.match(/^\/deals\/(present|past|future)\/detail\//) ||
+        pathname === "/vendors/create" ||
+        pathname === "/notification" ||
+        pathname === "/profile" ||
+        pathname === "/broadcast-center" ||
+        pathname === "/broadcast-history" ||
+        pathname === "/broadcast-schedule" ||
+        pathname === "/broadcast-add-category" ||
+        pathname === "/calendar" ||
+        pathname === "/deals/create" ||
+        pathname === "/permission/useraccess"
+      );
+    };
+
+    const getPageTitle = (pathname) => {    
+      if (shouldHideTitle(pathname)) return null;
+      // ✅ Special hardcoded titles
+      if (pathname === "/investor/standard") return "Standard Investor";
+      if (pathname === "/investor/master") return "Master Investor";
+      if (pathname === "/investor/referrals") return "Referrals Investor";
+
+      // ✅ Deals detail page
+      if (pathname.match(/^\/deals\/(present|past|future)\/detail\/\d+$/)) {
+        return "Deal Detail";
+      }
+    
+      // ✅ Default (dynamic)
+      return formatTitle(pathname);
+    };
 
     return (
       <>  
@@ -126,6 +166,8 @@ const Navbar = ({ setSidebarOpen }) => {
             {/* ===== BREADCRUMB ROW (MOVED HERE) ===== */}
             <div className="nav-left">
 
+                <GlobalBreadcrumb />
+
                 {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/) && (
                   <div className="nav-deal-title">
                     <button
@@ -142,7 +184,7 @@ const Navbar = ({ setSidebarOpen }) => {
                   </div>
                 )}
 
-                {(location.pathname === "/vendors/create") && (
+                {/* {(location.pathname === "/vendors/create") && (
                     <div className="breadcrumb-pill">
                         <div className="crumb clickable" onClick={() => navigate("/vendor/assured-vendors")}>
                             <img src={VendorIcon} className="crumb-icon" />
@@ -154,9 +196,9 @@ const Navbar = ({ setSidebarOpen }) => {
                             Create Vendor
                         </div>
                     </div>
-                )}
+                )} */}
 
-                {(
+                {/* {(
                   location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/) ||
                   location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
                 ) && (() => {
@@ -196,9 +238,9 @@ const Navbar = ({ setSidebarOpen }) => {
                   
                     </div>
                   );
-                })()}
+                })()} */}
 
-                {location.pathname.match(/\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/financials\/\d{4}-\d{2}/) && (() => {
+                {/* {location.pathname.match(/\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/financials\/\d{4}-\d{2}/) && (() => {
                   const segments = location.pathname.split("/");
                   const vendorType = segments[2];
                   const id = segments[3];
@@ -241,12 +283,12 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                   );
                 
-                })()}
+                })()} */}
 
                 {/* ===== MASTER INVESTOR BREADCRUMBS ===== */}
 
                 {/* 1. MASTER DETAILS */}
-                {location.pathname === "/investor/details/master" &&
+                {/* {location.pathname === "/investor/details/master" &&
                  location.state?.type === "master" && (
                   <div className="breadcrumb-pill">
                   
@@ -266,10 +308,10 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}                
+                )}                 */}
 
                 {/* 2. MASTER DEALS */}
-                {location.pathname === "/investor/details/deals" &&
+                {/* {location.pathname === "/investor/details/deals" &&
                  location.state?.type === "master" && (
                   <div className="breadcrumb-pill">
                   
@@ -299,10 +341,10 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
                 {/* 3. MASTER LISTING */}
-                {location.pathname === "/investor/listing" &&
+                {/* {location.pathname === "/investor/listing" &&
                  location.state?.type === "master" && (
                   <div className="breadcrumb-pill">
                   
@@ -332,10 +374,10 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
                 {/* ===== REFERRAL DETAILS ===== */}
-                {location.pathname === "/investor/details/referrals" && (
+                {/* {location.pathname === "/investor/details/referrals" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -354,10 +396,10 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
                 {/* ===== REFERRAL DEALS ===== */}
-                {location.pathname === "/investor/referral/details/deals" && (
+                {/* {location.pathname === "/investor/referral/details/deals" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -386,10 +428,10 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
                 {/* ===== REFERRAL LISTING ===== */}
-                {location.pathname === "/investor/referral/listing" && (
+                {/* {location.pathname === "/investor/referral/listing" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -418,9 +460,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/payout/repayment/past" && (
+                {/* {location.pathname === "/payout/repayment/past" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -439,9 +481,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/payout/repayment/past/detail" && (
+                {/* {location.pathname === "/payout/repayment/past/detail" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -467,9 +509,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/payout/repayment/detail" && (
+                {/* {location.pathname === "/payout/repayment/detail" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -488,9 +530,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}               
+                )}                */}
 
-                {location.pathname === "/payout/earlyrepayment/past" && (
+                {/* {location.pathname === "/payout/earlyrepayment/past" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -509,9 +551,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/payout/earlyrepayment/past/detail" && (
+                {/* {location.pathname === "/payout/earlyrepayment/past/detail" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -537,9 +579,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/payout/earlyrepayment/detail" && (
+                {/* {location.pathname === "/payout/earlyrepayment/detail" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -558,9 +600,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/permission/useraccess" && (
+                {/* {location.pathname === "/permission/useraccess" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -579,9 +621,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/investor/details/deals" &&
+                {/* {location.pathname === "/investor/details/deals" &&
                   location.state?.type !== "master" && (
                   <div className="breadcrumb-pill">
                   
@@ -611,9 +653,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname.match(/^\/investor\/details\/(individual|company|nri)$/) && (
+                {/* {location.pathname.match(/^\/investor\/details\/(individual|company|nri)$/) && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -632,9 +674,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
                 
-                {location.pathname === "/investor/submission" && (
+                {/* {location.pathname === "/investor/submission" && (
                   <div className="breadcrumb-pill">
                     <div className="crumb clickable" onClick={() => navigate("/investor/standard")}>
                       <img src={InvestorIcon} className="crumb-icon" />
@@ -651,9 +693,9 @@ const Navbar = ({ setSidebarOpen }) => {
                       View Submission
                     </div>
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/investor/referral-listing" && (
+                {/* {location.pathname === "/investor/referral-listing" && (
                   <div className="breadcrumb-pill">
                     <div
                       className="crumb clickable"
@@ -676,9 +718,9 @@ const Navbar = ({ setSidebarOpen }) => {
                       Referral Listing
                     </div>
                   </div>
-                )}   
+                )}    */}
 
-                {location.pathname === "/investor/referral/listing/referee" && (
+                {/* {location.pathname === "/investor/referral/listing/referee" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -717,9 +759,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname === "/investor/referral-listing/referee" && (
+                {/* {location.pathname === "/investor/referral-listing/referee" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -758,9 +800,9 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
 
-                {location.pathname.match(/^\/deals\/(present|past|future)\/detail\/\d+$/) && (() => {
+                {/* {location.pathname.match(/^\/deals\/(present|past|future)\/detail\/\d+$/) && (() => {
                 
                   const type = location.pathname.split("/")[2];
                 
@@ -773,7 +815,6 @@ const Navbar = ({ setSidebarOpen }) => {
                   return (
                     <div className="breadcrumb-pill">
                     
-                      {/* Listing */}
                       <div
                         className="crumb clickable"
                         onClick={() => navigate(`/deals/${type}`)}
@@ -784,7 +825,6 @@ const Navbar = ({ setSidebarOpen }) => {
                   
                       <span className="crumb-arrow">›</span>
                   
-                      {/* Detail */}
                       <div className="crumb active">
                         <img src={PersonCardIcon} className="crumb-icon" />
                         Deal Detail
@@ -792,7 +832,7 @@ const Navbar = ({ setSidebarOpen }) => {
                   
                     </div>
                   );
-                })()}
+                })()} */}
 
                 {location.pathname === "/investor/standard" ? (
                   <h2 className="nav-title">Standard Investor</h2>
@@ -826,7 +866,7 @@ const Navbar = ({ setSidebarOpen }) => {
                   && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
                 )}
 
-                {location.pathname === "/deals/create" && (
+                {/* {location.pathname === "/deals/create" && (
                   <div className="breadcrumb-pill">
                   
                     <div
@@ -845,8 +885,12 @@ const Navbar = ({ setSidebarOpen }) => {
                     </div>
                 
                   </div>
-                )}
+                )} */}
                 
+
+                {/* ----------------no need to copy from below 5 code------------------- */}
+
+
                 {/* {location.pathname === "/profile" && (
                   <div className="breadcrumb-pill">
                     <div 
@@ -1048,45 +1092,10 @@ const Navbar = ({ setSidebarOpen }) => {
         {/* FOR MOBILE AND TABLET ONLY */}           
         <div className="page-bar">
           <div className="page-bar-content">
-            <div className="page-bar">
-              <h1 style={{ color: "red" }}>TEST PAGE BAR</h1>
-            </div>
+            <GlobalBreadcrumb />
             <h2 className="page-title">
-              {/* {location.pathname === "/investor/standard" ? (
-                  <h2 className="nav-title">Standard Investor</h2>
-                ) : location.pathname === "/investor/master" ? (
-                  <h2 className="nav-title">Master Investor</h2>
-                ) : location.pathname === "/investor/referrals" ? (
-                  <h2 className="nav-title">Referrals Investor</h2>
-                ) : (
-                  !isInvestorPage &&
-                  !isVendorDetailsPage &&
-                  !location.pathname.includes("referee") &&
-                  !location.pathname.includes("/payout/repayment/past") &&
-                  !location.pathname.includes("/payout/repayment/detail") &&
-                  !location.pathname.includes("/payout/earlyrepayment/past") &&
-                  !location.pathname.includes("/payout/earlyrepayment/detail") &&                 
-                  !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+(\/edit)?$/)
-                  && !location.pathname.match(/^\/vendors\/edit\/[^/]+$/)
-                  && !location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/)
-                  && !location.pathname.includes("/financials")
-                  && !location.pathname.match(/^\/deals\/(present|past|future)\/detail\//)
-                  && location.pathname !== "/vendors/create"
-                  && location.pathname !== "/notification"
-                  && location.pathname !== "/profile"
-                  && location.pathname !== "/broadcast-center"
-                  && location.pathname !== "/broadcast-history"
-                  && location.pathname !== "/broadcast-schedule"
-                  && location.pathname !== "/broadcast-add-category"
-                  && location.pathname !== "/calendar"
-                  && location.pathname !== "/deals/create"
-                  && location.pathname !== "/permission/useraccess"
-                  && (<h2 className="nav-title">{formatTitle(location.pathname)}</h2>)
-              )} */}
-            </h2>
-            <p className="page-path">
-              / {location.pathname.split("/").filter(Boolean).join(" / ")}
-            </p>
+             {getPageTitle(location.pathname)}
+            </h2>  
           </div>
         </div>
 

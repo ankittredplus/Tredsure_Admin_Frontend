@@ -1,0 +1,61 @@
+/* Wrapper tweak */
+.risk-card {
+  padding: 24px;
+  border-radius: 16px;
+}
+
+/* Title */
+.risk-title {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+/* Container */
+.risk-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Each block */
+.risk-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Green headings */
+.risk-heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #22c55e; /* green */
+}
+
+/* Description text */
+.risk-text {
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  line-height: 1.6;
+}
+
+/* ----------------------input---------------------- */
+
+/* Default (no value) → grey */
+/* .form-group input[type="date"] {
+  color: rgba(255, 255, 255, 0.5);
+} */
+
+/* When user has selected a date → white */
+/* .form-group input[type="date"]:valid {
+  color: #ffffff;
+} */
+
+/* For better consistency (Chrome fix) */
+/* .form-group input[type="date"]::-webkit-datetime-edit {
+  color: inherit;
+} */
+
+/* Optional: calendar icon color (Chrome) */
+/* .form-group input[type="date"]::-webkit-calendar-picker-indicator { */
+  /* filter: invert(1); */
+/* } */

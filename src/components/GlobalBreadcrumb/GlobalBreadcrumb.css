@@ -1,29 +1,21 @@
-.global-breadcrumb {
+/* .global-breadcrumb {
   padding: 16px 24px 0 24px;
 }
 
 .breadcrumb-pill {
-  display: flex;                 /* ❗ change from inline-flex */
+  display: flex;               
   align-items: center;
-
-  width: 100%;                   /* ❗ important */
   max-width: 100%;
-
   gap: clamp(6px, 1vw, 12px);
   padding: 0 clamp(10px, 1.5vw, 18px);
-
   height: clamp(32px, 4vw, 40px);
   line-height: 1;
-
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.12);
   background: linear-gradient(to right, #070811, #11121B);
-
   margin: 8px 0 16px 4px;
-
   font-size: clamp(11px, 1vw, 14px);
-
-  overflow: hidden;              /* 🔥 must */
+  overflow: hidden;     
 }
 
 .crumb-icon {
@@ -38,8 +30,8 @@
   display: flex;
   align-items: center;
 
-  flex: 0 1 auto;                      /* ❗ THIS is missing */
-  min-width: 0;                  /* ❗ critical */
+  flex: 0 1 auto;                   
+  min-width: 0;              
 
   gap: clamp(4px, 0.8vw, 8px);
 
@@ -54,7 +46,7 @@
 }
 
 .crumb > * {
-  min-width: 0;                  /* ❗ MOST IMPORTANT */
+  min-width: 0;                
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -75,18 +67,17 @@
   flex-shrink: 0;
   font-size: 20px;
   color: #9ca3af;
-}
+} */
 /* 📱 Mobile → allow shrinking */
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   .crumb {
-    flex: 1;              /* shrink + ellipsis */
+    flex: 1;             
   }
 }
 
-/* 💻 Desktop → allow full text */
 @media (min-width: 769px) {
   .crumb {
-    flex: 0 0 auto;       /* no forced shrinking */
-    overflow: visible;    /* show full text */
+    flex: 0 0 auto;     
+    overflow: visible;   
   }
-}
+} */

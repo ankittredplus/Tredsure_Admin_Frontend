@@ -17,37 +17,37 @@ const VendorDetails = () => {
       {/* Header Card */}
       <div className="vendor-details-header">
         <div className="vendor-basic-info">
-  <div className="vendor-logo">LOGO</div>
+          <div className="vendor-logo">LOGO</div>
 
-  <div>
-    <h2>Dinjan Infotech Private Limited</h2>
+          <div>
+            <h2 style={{ fontSize: "18px"}}>Dinjan Infotech Private Limited</h2>
 
-    <p>
-      <span className="label">Vendor Wallet Balance  </span>
-      <span className="value">₹10,12,052.56</span>
-    </p>
+            <p>
+              <span className="label">Vendor Wallet Balance  </span>
+              <span className="value">₹10,12,052.56</span>
+            </p>
 
-    <p>
-      <span className="label">Business Category  </span>
-      <span className="value">Sole Proprietorship</span>
-    </p>
+            <p>
+              <span className="label">Business Category  </span>
+              <span className="value">Sole Proprietorship</span>
+            </p>
 
-    <p>
-      <span className="label">Founded Date  </span>
-      <span className="value">18/06/2023</span>
-    </p>
+            <p>
+              <span className="label">Founded Date  </span>
+              <span className="value">18/06/2023</span>
+            </p>
 
-    <p>
-      <span className="label">Registered with Tredsure Date  </span>
-      <span className="value">25/5/2025</span>
-    </p>
+            <p>
+              <span className="label">Registered with Tredsure Date  </span>
+              <span className="value">25/5/2025</span>
+            </p>
 
-    <p>
-      <span className="label">Tredsure Score  </span>
-      <span className="value">08/10</span>
-    </p>
-  </div>
-</div>
+            <p>
+              <span className="label">Tredsure Score  </span>
+              <span className="value">08/10</span>
+            </p>
+          </div>
+        </div>
 
         <div className="vendor-header-actions">
 <button
@@ -95,6 +95,7 @@ const VendorDetails = () => {
 
       {/* Content Grid */}
       <div className="vendor-details-grid">
+
 <div className="vendor-card">
   <h3 className="vendor-card-title">More Details about Company</h3>
 
@@ -252,6 +253,7 @@ const VendorDetails = () => {
 
   </div>
 </div>
+
         </div>
         <WithdrawalModal
           open={openWithdrawModal}
