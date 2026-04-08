@@ -5,8 +5,10 @@ import "./VendorDetails.css";
 import { useNavigate } from "react-router-dom";
 import WithdrawalModal from "../../components/Vendor/WithdrawalModal";
 import InfoRow from "./InfoRow";
+import FinancialDocumentsModal from "../../components/FinancialDocumentsModal";
 const VendorDetails = () => {
     const navigate = useNavigate();
+    const [openFYModal, setOpenFYModal] = useState(false);
     const [openFinancialModal, setOpenFinancialModal] = useState(false);
     const [openWithdrawModal, setOpenWithdrawModal] = useState(false);
     const { vendorType, id } = useParams();
@@ -53,14 +55,14 @@ const VendorDetails = () => {
 <button
   ref={btnRef}
   onClick={() => setOpenFYModal(true)}
-  classname="primary-btn"
+  className="primary-btn"
 >
   Upload New FY Document
 </button>
 
 <button
   onClick={() => navigate(`/vendor/${vendorType}/${id}/deals`)}
-  classname="primary-btn"
+  className="primary-btn"
 >
   List of Deals
 </button>
@@ -68,7 +70,7 @@ const VendorDetails = () => {
 <button
   ref={btnRef}
   onClick={() => setOpenFinancialModal(true)}
-  classname="primary-btn"
+  className="primary-btn"
 >
   Vendor Documents 
   {/* Company Financial Details */}
@@ -258,6 +260,11 @@ const VendorDetails = () => {
         <WithdrawalModal
           open={openWithdrawModal}
           onClose={() => setOpenWithdrawModal(false)}
+        />
+
+        <FinancialDocumentsModal
+          open={openFYModal}
+          onClose={() => setOpenFYModal(false)}
         />
     </div>
     

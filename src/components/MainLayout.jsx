@@ -151,7 +151,7 @@ const MainLayout = () => {
     
         <div className="flex w-full">
           {!hideSidebar && (
-            <div className="xl:w-[260px] lg:shrink-0">
+            <div className="w-0 md:w-[220px] xl:w-[260px] shrink-0">
               <Sidebar
                 sidebarOpen={sidebarOpen}
                 setSidebarOpen={setSidebarOpen}

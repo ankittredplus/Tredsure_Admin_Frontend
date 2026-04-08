@@ -1,6 +1,7 @@
 /* ---------------------------FOR MOBILE AND TABLET ONLY--------------------- */
 .page-bar {
   display: none;
+  overflow: visible !important;
 }
 
 .page-title {
@@ -375,23 +376,21 @@ justify-content:center;
 }
 /*---------------------------------- BREADCRUMB------------------------------------- */
 
-.breadcrumb-pill{
+/* .breadcrumb-pill{
   min-width:0;
   flex-wrap:nowrap;
-}
+} */
 
 /* this below is working */
-.breadcrumb-pill {
-  display: flex;                 /* ❗ change from inline-flex */
+/* .breadcrumb-pill {
+  display: flex;               
   align-items: center;
-
-   /* width: 100%;                    */
   max-width: 100%;
 
   gap: clamp(6px, 1vw, 12px);
   padding: 0 clamp(10px, 1.5vw, 18px);
 
-  height: clamp(32px, 4vw, 40px);
+  height: var(--breadcrumb-height) !important;
   line-height: 1;
 
   border-radius: 999px;
@@ -404,14 +403,21 @@ justify-content:center;
 
   overflow: hidden;  
   white-space:nowrap;          
-}
+} */
 
-.crumb {
+/* @media (max-width: 768px) {
+  .page-bar .breadcrumb-pill {
+    height: auto !important;
+    overflow: visible !important;
+  }
+} */
+
+/* .crumb {
   display: flex;
   align-items: center;
 
-  flex: 0 1 auto;                      /* ❗ THIS is missing */
-  min-width: 0;                  /* ❗ critical */
+  flex: 0 1 auto;                    
+  min-width: 0;                  
 
   gap: clamp(4px, 0.8vw, 8px);
 
@@ -426,7 +432,7 @@ justify-content:center;
 }
 
 .crumb > * {
-  min-width: 0;                  /* ❗ MOST IMPORTANT */
+  min-width: 0;                 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -447,7 +453,7 @@ justify-content:center;
   flex-shrink: 0;
   font-size: 20px;
   color: #9ca3af;
-}
+} */
 
 .nav-deal-title {
   display: flex;
@@ -592,9 +598,14 @@ justify-content:center;
   }
 
 }
+@media (max-width: 767px) {
+.mobile-menu-btn {
+    display: block;
+  }
+}
 
 @media (max-width:768px) {
-
+  
   .nav-img{
     width: 18px;
     height: 18px;
@@ -612,9 +623,9 @@ justify-content:center;
   .nav-left {
     margin-top: 2px;
   }
-  .crumb {
+  /* .crumb {
     flex: 1;              
-  }
+  } */
 
   .profile-name{
     font-size:14px;
@@ -624,19 +635,19 @@ justify-content:center;
     font-size:10px;
   }
 
-  .breadcrumb-pill {
+  /* .breadcrumb-pill {
     flex-wrap: nowrap;
     overflow:hidden;
-  }
+  } */
 
-  .crumb {
+  /* .crumb {
     font-size: 12px;
-  }
+  } */
 
-  .crumb-icon {
+  /* .crumb-icon {
     width: 16px;
     height: 16px;
-  }
+  } */
 
   .nav-right {
     gap: 8px;
@@ -682,11 +693,8 @@ justify-content:center;
 
 }
 
-@media (max-width: 1024px) {
 
-  .mobile-menu-btn {
-    display: block;
-  }
+@media (max-width: 1024px) {
 
   .nav-left {
     flex: 1;
@@ -698,19 +706,19 @@ justify-content:center;
     font-size: 18px;
     text-align: left;
   }
-
+/* 
   .breadcrumb-pill {
     padding: 5px 14px;
-  }
+  } */
 
-  .crumb {
+  /* .crumb {
     font-size: 14px;
-  }
+  } */
 
-  .crumb-icon {
+  /* .crumb-icon {
     width: 18px;
     height: 18px;
-  }
+  } */
 
   .navbar-search{
     width:clamp(200px,35vw,380px);
@@ -729,9 +737,9 @@ justify-content:center;
 
 @media (max-width:1280px){
 
-  .crumb {
+  /* .crumb {
     font-size: 15px;
-  }
+  } */
 
   .nav-right {
     gap: 12px;
@@ -775,9 +783,9 @@ justify-content:center;
 
 }
 
-@media (min-width: 769px) {
+/* @media (min-width: 769px) {
   .crumb {
-    flex: 0 0 auto;       /* no forced shrinking */
-    overflow: visible;    /* show full text */
+    flex: 0 0 auto;      
+    overflow: visible;    
   }
-}
+} */

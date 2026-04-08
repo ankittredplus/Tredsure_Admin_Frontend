@@ -6,18 +6,18 @@ import ArrowUp from "../../assets/images/arrowup.png";
 import ArrowDown from "../../assets/images/arrowdown.png";
 import ArrowLine from "../../assets/images/arrowline.png";
 import ArrowLineGreen from "../../assets/images/arrowlinegreen.png";
-import Notification from "../../assets/images/dash_notification.png";
-import Calender from "../../assets/images/dash_calander.png";
-import Message from "../../assets/images/dash_msg.png";
+// import Notification from "../../assets/images/dash_notification.png";
+// import Calender from "../../assets/images/dash_calander.png";
+// import Message from "../../assets/images/dash_msg.png";
 import { SidebarData } from "./SidebarData";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     const [openMenu, setOpenMenu] = useState(null);
     const navigate = useNavigate();
     const location = useLocation();
-    const [open, setOpen] = useState(false);
+    // const [open, setOpen] = useState(false);
     const menuRef = useRef(null);
-    const isProfile = location.pathname === "/profile";
+    // const isProfile = location.pathname === "/profile";
     const handleToggle = (label) => {
         setOpenMenu(openMenu === label ? null : label);
     };

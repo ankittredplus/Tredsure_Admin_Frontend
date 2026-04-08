@@ -6,15 +6,25 @@
     flex-direction: column;
     background: linear-gradient(180deg, #070811 0%, #11121b 100%);
     padding: 24px 16px;
-    margin: 24px 0 0 24px;
+    /* margin: 24px 0 0 24px; */
+    margin-top: 29px;
+    margin-bottom: 29px; 
     border-radius: 28px;
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
     transition: transform 0.3s ease-in-out;
     border: 1px solid rgba(255,255,255,0.05);
 }
 
+@media (min-width: 769px) {
+  .sidebar {
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+}
+
 /* 📱 Mobile + Tablet (<=1024px) */
-@media (max-width: 1024px) {
+@media (max-width:767px) {
 
   .sidebar {
     position: fixed;
@@ -39,6 +49,21 @@
   .sidebar.sidebar-open {
     transform: translateX(0);
   }
+/* 
+  .sidebar {
+      position: fixed;
+      left: -100%;
+  }     */
+  /* .sidebar.sidebar-open {
+      left: 0;
+  }     */
+  .sidebar-mobile-icons{
+      display:flex;
+  }
+  .mobile-only{
+      display:block;
+  }
+
 }
 
 /* 💻 Large Desktop */
@@ -76,17 +101,6 @@ font-size:15px;
 
 .mobile-only{
 display:none;
-}
-
-/* show only on mobile */
-@media (max-width:768px){
-
-.sidebar-mobile-icons{
-display:flex;
-}
-.mobile-only{
-display:block;
-}
 }
 
 .sidebar-logo {

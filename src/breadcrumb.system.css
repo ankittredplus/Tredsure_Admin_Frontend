@@ -108,6 +108,7 @@
   white-space: nowrap;
 }
 
+
 .crumb {
   display: flex;
   align-items: center;
@@ -188,9 +189,16 @@
 /* Ultra mobile + Mobile + Tablet: 0 → 768px  ← THE FIX */
 @media (max-width: 768px) {
   .page-bar .breadcrumb-pill {
-    display: flex;
-    width: fit-content;
-    max-width: 100%;
+    display: flex !important;
+    width: 100% !important;       
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    row-gap: 6px !important;
+    box-sizing: border-box !important;
   }
 }
 
@@ -204,8 +212,8 @@
   .page-bar .breadcrumb-pill {
     flex-wrap: wrap;
     white-space: normal;
-    overflow: visible;
-    height: auto;
+    overflow: visible !important;
+    height: auto !important;
     padding: 8px 12px;
     row-gap: 6px;
     align-items: center;

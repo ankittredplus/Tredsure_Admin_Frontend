@@ -5,10 +5,8 @@ const GlobalModalHandler = () => {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    console.log("GLOBAL MODAL MOUNTED ✅");
 
     const handleOpenModal = (e) => {
-      console.log("MODAL EVENT RECEIVED ✅");
       setShowModal(true);
     };
 

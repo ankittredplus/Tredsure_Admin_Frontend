@@ -124,7 +124,8 @@ const Navbar = ({ setSidebarOpen }) => {
         pathname === "/broadcast-add-category" ||
         pathname === "/calendar" ||
         pathname === "/deals/create" ||
-        pathname === "/permission/useraccess"
+        pathname === "/permission/useraccess" ||
+        pathname === "/investor/details/deals"
       );
     };
 

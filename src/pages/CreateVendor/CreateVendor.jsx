@@ -53,7 +53,7 @@ authorizedContact: "",
 authorizedAlternateContact: "",
 authorizedEmail: "",
 authorizedAddress: "",
-residentialProof: "",
+authorizedresidentialProof: "",
 authorizedPersonPhoto: null,
 authorizedIdProof: null,
 
@@ -103,7 +103,7 @@ secondaryBranch: "",
 
 // FILE UPLOADS
 companyPhotos: null,
-authorizedPersonPhoto: null,
+// authorizedPersonPhoto: null,
 productCatalogues: null,
 certificateOfIncorporation: null,
 directorPanCards: null,
@@ -180,7 +180,7 @@ const requiredFields = [
 "authorizedAlternateContact",
 "authorizedEmail",
 "authorizedAddress",
-"residentialProof",
+"authorizedresidentialProof",
 "authorizedPersonPhoto",
 "authorizedIdProof",
 

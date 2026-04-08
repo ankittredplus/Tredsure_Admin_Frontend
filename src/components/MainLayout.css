@@ -32,7 +32,7 @@ flex-wrap:nowrap;
     padding: 20px;
     gap: 20px;
     box-sizing: border-box;
-    align-items: stretch;   /* Important */
+    align-items: flex-start;   /* Important */
 }
 
 .layout-main::-webkit-scrollbar {
@@ -296,10 +296,6 @@ flex-wrap:nowrap;
         width: 290px;
     }
 
-    .desktop-only {
-        display: none;
-    }
-
     .lg-hidden {
         display: block;
     }
@@ -312,9 +308,9 @@ flex-wrap:nowrap;
         padding: 20px;
     }
 
-    .layout-main-content {
+    /* .layout-main-content {
         margin: 0;
-    }
+    } */
 
     .layout-main-content {
         margin-left: 0;
@@ -323,10 +319,28 @@ flex-wrap:nowrap;
 
 }
 
-@media (max-width: 768px) {
-    .layout-container {
-        flex-direction: column;
+@media (min-width: 1025px) {
+    .desktop-only {
+        display: flex;
     }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .desktop-only {
+        display: flex; 
+    }
+
+    .layout-main-content {
+        margin-left: 220px; 
+    }
+
+}
+
+@media (max-width: 767px) {
+    /* .layout-container {
+        flex-direction: column;
+    } */
 
     .layout-container .sidebar {
         width: 50%;
@@ -338,11 +352,18 @@ flex-wrap:nowrap;
     .layout-main {
         padding: 15px;
     }
-}
-@media (max-width: 768px) {
-  .profile-layout .sidebar {
+
+    .desktop-only {
+        display: none;
+    }
+
+    .profile-layout .sidebar {
       top: 70px;
-  }
+    }
+
+    .layout-main-content {
+        margin-left: 0;
+    }
 }
 /* ===== PROFILE PAGE SIDEBAR FIX ===== */
 /* ===== PROFILE PAGE SIDEBAR FIX ===== */

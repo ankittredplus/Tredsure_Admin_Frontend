@@ -12,7 +12,7 @@ import AuthorizedPhotoIcon from "../../../assets/images/upload.png";
 import ReusableDropdown from "../../../components/common/ReusableDropdown/ReusableDropdown";
 
 const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors }) => {
-  const [residentialProofOptions, setResidentialProofOptions] = useState([
+  const [authorizedresidentialProofOptions, setauthorizedresidentialProofOptions] = useState([
   { label: "Voter Id Card", value: "Voter Id Card" },
   { label: "Aadhar Card", value: "Aadhar Card" },
   { label: "Pan Card", value: "Pan Card" },
@@ -192,24 +192,24 @@ const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors 
     <img src={IdCardIcon} alt="icon" />
 
     <ReusableDropdown
-      value={formData.residentialProof}
-      options={residentialProofOptions}
+      value={formData.authorizedresidentialProof}
+      options={authorizedresidentialProofOptions}
       placeholder="Select proof"
       onChange={(val) => {
         setFormData({
           ...formData,
-          residentialProof: val,
+          authorizedresidentialProof: val,
         });
 
         setErrors((prev) => ({
           ...prev,
-          residentialProof: "",
+          authorizedresidentialProof: "",
         }));
       }}
-      className={errors.residentialProof ? "rd-error" : ""}
+      className={errors.authorizedresidentialProof ? "rd-error" : ""}
       addOptionLabel="Add Proof"
       onAddOptionClick={(newVal) => {
-        const exists = residentialProofOptions.some(
+        const exists = authorizedresidentialProofOptions.some(
           (opt) => opt.value.toLowerCase() === newVal.toLowerCase()
         );
 
@@ -217,11 +217,11 @@ const AuthorizedPersonInformation = ({ formData, setFormData, errors, setErrors 
 
         const newOption = { label: newVal, value: newVal };
 
-        setResidentialProofOptions((prev) => [...prev, newOption]);
+        setauthorizedresidentialProofOptions((prev) => [...prev, newOption]);
 
         setFormData({
           ...formData,
-          residentialProof: newVal,
+          authorizedresidentialProof: newVal,
         });
       }}
     />
