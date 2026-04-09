@@ -1,6 +1,6 @@
 import "../../breadcrumb.system.css";
 import { useState, useEffect, useRef} from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import VendorIcon from "../../assets/images/VendorIcon.png";
 import EditIcon from "../../assets/images/edit.png";
 import InvestorIcon from "../../assets/images/investorIcon.png";
@@ -71,7 +71,7 @@ const GlobalBreadcrumb = () => {
   if (location.pathname.match(/\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/financials\/\d{4}-\d{2}/) ) {
     const segments = location.pathname.split("/");
     const vendorType = segments[2];
-    const id = segmen
+    const id = segments[3];
     const vendorLabel =
       vendorType === "assured-vendors"
         ? "Assured Vendors"

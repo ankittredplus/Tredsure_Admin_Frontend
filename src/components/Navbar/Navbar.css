@@ -160,6 +160,36 @@ justify-content:center;
   font-size: clamp(20px, 2vw, 26px);
 }
 
+.nav-deal-wrapper {
+  display: flex;
+  align-items: center;
+
+  /* spacing */
+  gap: clamp(8px, 1.5vw, 20px);
+
+  /* size behavior */
+  width: fit-content;
+  max-width: 100%;
+
+  /* padding from figma */
+  padding: clamp(8px, 1vw, 12px) clamp(10px, 1.2vw, 15px);
+
+  /* glass UI */
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.06),
+    rgba(255,255,255,0.02)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: clamp(10px, 1vw, 15px);
+
+  backdrop-filter: blur(10px);
+
+  /* prevent overflow issues */
+  min-width: 0;
+}
+
 /*----------------------------------- RIGHT PART OF NAVBAR---------------------------- */
 
 .nav-right {
@@ -462,26 +492,28 @@ justify-content:center;
 }
 
 .nav-back-square {
-  width: 44px;
-  height: 44px;
+  width: clamp(28px, 2.4vw, 34px);
+  height: clamp(28px, 2.4vw, 34px);
+  border-radius: clamp(6px, 0.8vw, 12px);
   background: #22c55e;
-  border-radius: 14px;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0; 
 }
 
 .nav-back-icon {
-  font-size: 22px;
+  font-size: clamp(16px, 1.5vw, 22px);
   color: white;
 }
 
 .nav-title-deals {
-  font-size: 18px;
+  font-size: clamp(16px, 1.5vw, 20px);
   font-weight: 600;
   color: #e5e7eb;
+  white-space: nowrap;
 }
 
 .crumb-icon-schedule {

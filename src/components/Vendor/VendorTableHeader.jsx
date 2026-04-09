@@ -14,7 +14,7 @@ const VendorTableHeader = ({ filters, onFilterChange, sortOrder, toggleSort}) =>
           </div>
         </th>
 
-        <th className="sortable" onClick={toggleSort}>
+        <th className="sortable" >
           <div className="th-content">
             <span className="th-label">
               Vendor Name
@@ -23,6 +23,7 @@ const VendorTableHeader = ({ filters, onFilterChange, sortOrder, toggleSort}) =>
                   src={SortIcon}
                   alt="sort"
                   className={`sort-img ${sortOrder}`}
+                  onClick={toggleSort}
                 />
               </span>
             </span>

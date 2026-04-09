@@ -173,35 +173,37 @@ const VendorTable = () => {
     setVendors((prev) => prev.filter((v) => v.vendorCode !== code));
   };
 
-  return (
-    <div className="standard-investor-page">
-      
-      {/* TABLE */}
-      <div className="si-table-card">
-        <table>
-          <thead>
-            <VendorTableHeader
-              filters={filters}
-              onFilterChange={handleFilterChange}
-              sortOrder={sortOrder}
-              toggleSort={toggleSort}
-            />
-          </thead>
+return (
+  <div className="standard-investor-page">
+    <div className="page-wrapper">
 
-          <tbody>
-            {paginatedData.map((row, index) => (
-              <VendorTableRow
-                key={row.vendorCode}
-                data={row}
-                index={startIndex + index}
-                onDelete={handleDeleteVendor}
+      {/* TABLE SCROLL WRAPPER — only this scrolls */}
+      <div className="si-table-scroll-outer">
+        <div className="si-table-card">
+          <table>
+            <thead>
+              <VendorTableHeader
+                filters={filters}
+                onFilterChange={handleFilterChange}
+                sortOrder={sortOrder}
+                toggleSort={toggleSort}
               />
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {paginatedData.map((row, index) => (
+                <VendorTableRow
+                  key={row.vendorCode}
+                  data={row}
+                  index={startIndex + index}
+                  onDelete={handleDeleteVendor}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      {/* PAGINATION */}
+      {/* PAGINATION — outside scroll, always full width */}
       <div className="si-pagination">
         <div className="pagination-controls">
           <button className="page-btn">«</button>
@@ -242,7 +244,8 @@ const VendorTable = () => {
             }}
           >
             <option value={50}>50</option>
-            <option value={25}>25</option>
+            <option value={30}>30</option>
+            <option value={20}>20</option>
             <option value={10}>10</option>
           </select>
           <span>Items Per Page</span>
@@ -254,7 +257,8 @@ const VendorTable = () => {
       </div>
 
     </div>
-  );
+  </div>
+);
 };
 
 export default VendorTable;

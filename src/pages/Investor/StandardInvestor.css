@@ -8,8 +8,6 @@
   width: 100%;
   padding: 0;
   box-sizing: border-box;
-  /* CRITICAL: page itself must NOT scroll horizontally */
-  overflow-x: hidden;
 }
 
 /* ===================== HEADER ===================== */
@@ -103,10 +101,52 @@
 
 /* ===================== TABLE CARD =====================
    This is the ONLY element that scrolls horizontally.
-   The page and everything outside this card stay fixed.
-   overflow-x: auto here + overflow-x: hidden on the page
-   ensures scroll is contained to just this box.
 ====================================================== */
+/* .page-wrapper {
+  display: flex;
+  flex-direction: column;
+} */
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.si-table-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* height: auto;  */
+}
+
+.si-table-scroll-outer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+
+  /* Scrollbar always visible */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.35) rgba(255,255,255,0.05);
+}
+
+.si-table-scroll-outer::-webkit-scrollbar {
+  height: 8px;
+}
+.si-table-scroll-outer::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+.si-table-scroll-outer::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.35);
+  border-radius: 4px;
+}
+.si-table-scroll-outer::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.55);
+}
 
 .si-table-card {
   position: relative;
@@ -116,34 +156,9 @@
   box-sizing: border-box;
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
   backdrop-filter: blur(10px);
-
-  /* Horizontal scroll lives HERE and only here */
-  overflow-x: auto;
-  overflow-y: visible;
-  -webkit-overflow-scrolling: touch;
-
-  /* Smooth scrollbar on desktop */
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.2) transparent;
-}
-
-/* WebKit scrollbar styling — visible but subtle */
-.si-table-card::-webkit-scrollbar {
-  height: 6px;
-}
-
-.si-table-card::-webkit-scrollbar-track {
-  background: rgba(255,255,255,0.04);
-  border-radius: 3px;
-}
-
-.si-table-card::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.2);
-  border-radius: 3px;
-}
-
-.si-table-card::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,0.35);
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
 }
 
 .si-table-card::before {
@@ -153,18 +168,13 @@
   pointer-events: none;
 }
 
-/* ===================== TABLE =====================
-   width: max-content  → table is exactly as wide as it needs to be.
-                          Never squishes content.
-   min-width: 100%     → on large screens it still fills the card.
-   The card clips + scrolls. The page never scrolls.
-====================================================== */
+/* ===================== TABLE ===================== */
 
 table {
   border-collapse: separate;
-  border-spacing: 0 6px;
+  border-spacing: 0 2px;
   width: max-content;
-  min-width: 100%;     /* fills card width on large screens */
+  min-width: 1100px;     /* fills card width on large screens */
 }
 
 /* ===================== TH & TD BASE ===================== */
@@ -219,6 +229,7 @@ thead th:not(:last-child) {
 }
 
 /* ===================== TH CONTENT ===================== */
+
 
 thead th span {
   display: flex;
@@ -451,6 +462,9 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+  padding: 12px 16px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .pagination-controls {
@@ -485,15 +499,26 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
 }
 
 .items-per-page select {
-  width: 60px;
-  background: rgba(255,255,255,0.08);
-  border: none;
-  color: white;
-  padding: 6px 8px;
-  border-radius: 6px;
+  background-color: #0e1628;
+  color: #fff;
+  border: 1px solid #1e2a44;
+  border-radius: 8px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
 }
 
-.items-per-page span { white-space: nowrap; font-size: 14px; opacity: 0.8; }
+.items-per-page select option {
+  background-color: #0e1628;
+  color: #fff;
+}
+
+.items-per-page span { 
+  white-space: nowrap; 
+  font-size: 14px; 
+  color: #ffffff;
+  opacity :1
+}
 
 .page-counter {
   margin-left: auto;
@@ -676,6 +701,6 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
     border-radius: 14px;
   }
 
-  .page-counter { font-size: 11px; padding: 4px 8px; }
+  .page-counter { font-size: 11px; padding: 4px 8px; color:#ffffff; opacity:1}
   .items-per-page span { font-size: 11px; }
 }

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import SortIcon from "../../assets/images/sort.png";
 import "./VendorDeals.css";
 
 const mockDeals = [
@@ -144,18 +145,14 @@ const toggleSort = () => {
 
                 <div className="deals-table-header">
                   <span>Sr no.</span>
-<span className="sortable-header" onClick={toggleSort}>
-  Date of Deal
-
-  <span className="caret-stack">
-    <span className={`caret up ${sortOrder === "asc" ? "active" : ""}`}>
-      ^
-    </span>
-    <span className={`caret down ${sortOrder === "desc" ? "active" : ""}`}>
-      ^
-    </span>
-  </span>
-</span>
+                  <span className="sortable-header" onClick={toggleSort}>
+                    Date of Deal                   
+                    <img
+                      src={SortIcon}
+                      alt="sort"
+                      className={`sort-icon ${sortOrder}`}
+                    />
+                  </span>
                   <span>Invoice raised by</span>
                   <span>Invoice No.</span>
                   <span className="text-right">Deal Amount</span>

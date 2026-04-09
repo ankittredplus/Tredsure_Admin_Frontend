@@ -2,6 +2,7 @@
   padding: 0;
   color: #e5e7eb;
 }
+
 .deals-pagination {
   display: flex;
   justify-content: space-between;
@@ -188,13 +189,14 @@
   color: white;
 }
 .deals-table-header {
-  font-size: 16px;
+  font-size: clamp(13px, 1vw, 16px);
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  padding-top: 16px;
-  padding-bottom: 16px;
-  margin: 0 16px;
+  background: linear-gradient(90deg, #070811 0%, #11121B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: clamp(10px, 1vw, 16px);
+  padding: clamp(12px, 1.2vw, 16px) clamp(16px, 2vw, 28px);
+  margin: 0 clamp(8px, 1vw, 16px);
+  backdrop-filter: blur(10px); 
 }
 .deals-table-row {
   font-size: 14px;

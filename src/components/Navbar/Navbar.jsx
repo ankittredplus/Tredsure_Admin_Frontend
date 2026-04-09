@@ -128,20 +128,14 @@ const Navbar = ({ setSidebarOpen }) => {
         pathname === "/investor/details/deals"
       );
     };
-
     const getPageTitle = (pathname) => {    
       if (shouldHideTitle(pathname)) return null;
-      // ✅ Special hardcoded titles
       if (pathname === "/investor/standard") return "Standard Investor";
       if (pathname === "/investor/master") return "Master Investor";
       if (pathname === "/investor/referrals") return "Referrals Investor";
-
-      // ✅ Deals detail page
       if (pathname.match(/^\/deals\/(present|past|future)\/detail\/\d+$/)) {
         return "Deal Detail";
       }
-    
-      // ✅ Default (dynamic)
       return formatTitle(pathname);
     };
 
@@ -171,6 +165,7 @@ const Navbar = ({ setSidebarOpen }) => {
 
                 {location.pathname.match(/^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+\/deals(\/.*)?$/) && (
                   <div className="nav-deal-title">
+                    <div className="nav-deal-wrapper">
                     <button
                       className="nav-back-square"
                       onClick={() => {
@@ -182,6 +177,7 @@ const Navbar = ({ setSidebarOpen }) => {
                     <FiChevronLeft className="nav-back-icon" />
                     </button>                  
                     <h2 className="nav-title-deals">List of Deals</h2>
+                    </div>
                   </div>
                 )}
 
@@ -1090,7 +1086,7 @@ const Navbar = ({ setSidebarOpen }) => {
 
         </nav>
 
-        {/* FOR MOBILE AND TABLET ONLY */}           
+        {/* ------ FOR MOBILE AND TABLET ONLY ------- PAGE BAR ------- */}           
         <div className="page-bar">
           <div className="page-bar-content">
             <GlobalBreadcrumb />
