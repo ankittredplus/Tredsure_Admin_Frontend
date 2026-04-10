@@ -180,6 +180,7 @@ return (
       {/* TABLE SCROLL WRAPPER — only this scrolls */}
       <div className="si-table-scroll-outer">
         <div className="si-table-card">
+          <div className="si-table-inner">   
           <table>
             <thead>
               <VendorTableHeader
@@ -200,6 +201,7 @@ return (
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
 

@@ -4,13 +4,13 @@ import AuthLogo from '../../../assets/images/auth_logo.png';
 
 const OtpVerification = () => {
     const inputRefs = useRef([]);
-    const [timeLeft, setTimeLeft] = useState(10);
+    const [timeLeft, setTimeLeft] = useState(59);
     const [resendEnabled, setResendEnabled] = useState(false);
 
 
     // Handle typing
     const handleChange = (e, index) => {
-        const value = e.target.value.replace(/[^0-9]/g, ""); // only digits
+        const value = e.target.value.replace(/[^0-9]/g, "");
         e.target.value = value;
 
         if (value && index < inputRefs.current.length - 1) {
@@ -57,7 +57,7 @@ const OtpVerification = () => {
     const handleResend = () => {
         if (resendEnabled) {
             console.log("Resending OTP...");
-            setTimeLeft(10);
+            setTimeLeft(59);
             setResendEnabled(false);
         }
     };
@@ -80,6 +80,7 @@ const OtpVerification = () => {
 
             <div className="login-container">
                 <div className="login-card">
+                    <div className="login-form">
                     <div className="otp-input-container" onPaste={handlePaste}>
                         {[0, 1, 2, 3].map((_, index) => (
                             <input
@@ -108,6 +109,7 @@ const OtpVerification = () => {
                         >
                             Didn’t get OTP? Resend
                         </span>
+                    </div>
                     </div>
                 </div>
             </div>

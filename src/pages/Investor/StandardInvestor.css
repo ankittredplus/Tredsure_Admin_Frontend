@@ -112,6 +112,7 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
+  min-height: 0;
 }
 
 .si-table-container {
@@ -125,10 +126,10 @@
 .si-table-scroll-outer {
   width: 100%;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
+  display: block;
   -webkit-overflow-scrolling: touch;
-
-  /* Scrollbar always visible */
+  max-width: 100%;
   scrollbar-width: thin;
   scrollbar-color: rgba(255,255,255,0.35) rgba(255,255,255,0.05);
 }
@@ -151,14 +152,12 @@
 .si-table-card {
   position: relative;
   border-radius: 16px;
-  padding: clamp(12px, 2vw, 24px);
-  width: 100%;
+  padding: 0;
+  width: max-content;
+  min-width: 100%;
   box-sizing: border-box;
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
   backdrop-filter: blur(10px);
-  flex: 1;
-  min-height: 0;
-  overflow: visible;
 }
 
 .si-table-card::before {
@@ -173,8 +172,8 @@
 table {
   border-collapse: separate;
   border-spacing: 0 2px;
-  width: max-content;
-  min-width: 1100px;     /* fills card width on large screens */
+  width: max-content !important;
+  min-width: 1400px;
 }
 
 /* ===================== TH & TD BASE ===================== */
@@ -186,7 +185,8 @@ td {
   font-size: 14px;
   text-align: left;
   vertical-align: middle;
-  white-space: nowrap;   /* content never wraps — full value always visible */
+  white-space: nowrap !important; 
+  min-width: 160px;
 }
 
 th:first-child,
@@ -460,11 +460,13 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
 .si-pagination {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 6px;
   padding: 12px 16px;
   width: 100%;
   box-sizing: border-box;
+  justify-content: space-between;
 }
 
 .pagination-controls {
@@ -473,6 +475,11 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
   gap: 10px;
 }
 
+.pagination-controls,
+.items-per-page,
+.page-counter {
+  flex-shrink: 0;
+}
 .page-btn {
   background: white;
   color: #111827;
@@ -521,7 +528,6 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
 }
 
 .page-counter {
-  margin-left: auto;
   background: rgba(255,255,255,0.06);
   padding: 6px 12px;
   border-radius: 10px;
@@ -589,14 +595,21 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
 /* ── Tablet ≤ 768px ── */
 @media (max-width: 768px) {
   .standard-investor-page { padding: 0 12px 30px; }
-
-  /* Page layout collapses cleanly */
   .si-header { flex-direction: column; align-items: flex-start; }
   .si-date-filters { width: 100%; }
   .date-row { flex-direction: column; width: 100%; }
   .date-field { width: 100%; }
   .date-input-wrapper { width: 100%; }
-  .si-pagination { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .si-pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    gap: 10px; 
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    }
 
   /* Table inside card still scrolls — just smaller text */
   th, td   { padding: 9px 10px; font-size: 12px; }

@@ -106,8 +106,10 @@
     width: 100%;
   } */
 
-}html, body {
-  overflow-x: hidden;
+}
+
+html, body {
+  overflow-x: auto;
   width: 100%;
 }input,
 select,

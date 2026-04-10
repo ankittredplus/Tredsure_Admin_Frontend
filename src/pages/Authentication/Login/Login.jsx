@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLogo from '../../../assets/images/auth_logo.png';
 import emailIcon from "../../../assets/images/email_icon.png";
-import lockIcon from "../../../assets/images/lock_icon.png";
+import lockIcon from "../../../assets/images/lock.png";
 import eyeOpenIcon from "../../../assets/images/eyeopen_icon.png";
 import eyeCloseIcon from "../../../assets/images/eyeclose_icon.png";
 import LoginUnder from "../../../assets/images/login_under.png";

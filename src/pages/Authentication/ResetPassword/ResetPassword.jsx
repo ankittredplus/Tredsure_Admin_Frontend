@@ -7,9 +7,33 @@ import ResetUnder from "../../../assets/images/reset_under.png";
 
 const ResetPassword = () => {
 
+    const [newPassword, setNewPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [errors, setErrors] = useState({});
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const validate = () => {
+        let newErrors = {};
 
+        if (!newPassword) {
+            newErrors.newPassword = "Password is required";
+        } else if (newPassword.length < 6) {
+            newErrors.newPassword = "Password must be at least 6 characters";
+        }
+
+        if (!confirmPassword) {
+            newErrors.confirmPassword = "Please confirm your password";
+        } else if (newPassword !== confirmPassword) {
+            newErrors.confirmPassword = "Passwords do not match";
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+    const handleSubmit = () => {
+        if (!validate()) return;
+        // api integration
+    };
     return (
         <div className="main-bg">
             <div className="auth-logo">
@@ -19,7 +43,7 @@ const ResetPassword = () => {
             <p className="login-subtitle">Enter New Password</p>
             <div className="login-container">
                 <div className="login-card">
-
+                <div className="login-form">
                     {/* New Password */}
                     <div className="input-group">
                         <label>New Password</label>
@@ -28,6 +52,11 @@ const ResetPassword = () => {
                             <input
                                 type={showNewPassword ? "text" : "password"}
                                 placeholder="Enter Your Password"
+                                value={newPassword}
+                                onChange={(e) => {
+                                    setNewPassword(e.target.value);
+                                    setErrors((prev) => ({ ...prev, newPassword: "" }));
+                                }}
                             />
                             <img
                                 src={showNewPassword ? eyeOpenIcon : eyeCloseIcon}
@@ -36,6 +65,11 @@ const ResetPassword = () => {
                                 onClick={() => setShowNewPassword(!showNewPassword)}
                             />
                         </div>
+                            {errors.newPassword && (
+                                <p style={{ color: "red", marginTop: "6px" }}>
+                                    {errors.newPassword}
+                                </p>
+                            )}                        
                     </div>
 
                     {/* Confirm Password */}
@@ -46,6 +80,11 @@ const ResetPassword = () => {
                             <input
                                 type={showConfirmPassword ? "text" : "password"}
                                 placeholder="Enter Your Password Again"
+                                value={confirmPassword}
+                                onChange={(e) => {
+                                    setConfirmPassword(e.target.value);
+                                    setErrors((prev) => ({ ...prev, confirmPassword: "" }));
+                                }}
                             />
                             <img
                                 src={showConfirmPassword ? eyeOpenIcon : eyeCloseIcon}
@@ -54,9 +93,15 @@ const ResetPassword = () => {
                                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                             />
                         </div>
+                            {errors.confirmPassword && (
+                                <p style={{ color: "red", marginTop: "6px" }}>
+                                    {errors.confirmPassword}
+                                </p>
+                            )}                        
                     </div>
 
-                    <button className="auth-btn">Submit</button>
+                        <button className="auth-btn" onClick={handleSubmit}>Submit</button>
+                    </div>
                 </div>
             </div>
 

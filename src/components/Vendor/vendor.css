@@ -5,7 +5,11 @@
 .vendor-table {
   width: 100%;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: auto;
+}
+
+.si-table-inner {
+  padding: clamp(12px, 2vw, 24px);
 }
 
 /* =========================================
@@ -16,15 +20,12 @@
   position: sticky;
   top: 0;
   z-index: 10;
-
   padding: 26px 0 18px 0;
-
   background: linear-gradient(
     180deg,
     rgba(15, 17, 26, 0.98),
     rgba(15, 17, 26, 0.95)
   );
-
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
