@@ -452,7 +452,7 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
   cursor: pointer;
   font-size: 16px;
   color: #ffffff;
-  flex-shrink: 0;
+  flex-shrink: 0;          
 }
 
 /* ===================== PAGINATION ===================== */
