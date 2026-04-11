@@ -10,6 +10,8 @@
 
 .si-table-inner {
   padding: clamp(12px, 2vw, 24px);
+    height: auto;
+    min-height: fit-content;
 }
 
 /* =========================================

@@ -123,6 +123,102 @@ const mockData = [
     contact: "+91 9654321876",
     liveDeal: "02",
     totalDeal: "36",
+  },
+  {
+    vendorName: "ReNew Energy Global",
+    vendorCode: "VNRK1013",
+    authorizedPerson: "Varun Khanna",
+    contact: "+91 9090909090",
+    liveDeal: "06",
+    totalDeal: "88",
+  },
+  {
+    vendorName: "BHEL Power Projects",
+    vendorCode: "VNRK1014",
+    authorizedPerson: "Suresh Kumar",
+    contact: "+91 9785612345",
+    liveDeal: "03",
+    totalDeal: "47",
+  },
+  {
+    vendorName: "Hindustan Power Ltd",
+    vendorCode: "VNRK1015",
+    authorizedPerson: "Manish Gupta",
+    contact: "+91 9654321876",
+    liveDeal: "02",
+    totalDeal: "36",
+  },
+  {
+    vendorName: "ReNew Energy Global",
+    vendorCode: "VNRK1013",
+    authorizedPerson: "Varun Khanna",
+    contact: "+91 9090909090",
+    liveDeal: "06",
+    totalDeal: "88",
+  },
+  {
+    vendorName: "BHEL Power Projects",
+    vendorCode: "VNRK1014",
+    authorizedPerson: "Suresh Kumar",
+    contact: "+91 9785612345",
+    liveDeal: "03",
+    totalDeal: "47",
+  },
+  {
+    vendorName: "Hindustan Power Ltd",
+    vendorCode: "VNRK1015",
+    authorizedPerson: "Manish Gupta",
+    contact: "+91 9654321876",
+    liveDeal: "02",
+    totalDeal: "36",
+  },  
+  {
+    vendorName: "ReNew Energy Global",
+    vendorCode: "VNRK1013",
+    authorizedPerson: "Varun Khanna",
+    contact: "+91 9090909090",
+    liveDeal: "06",
+    totalDeal: "88",
+  },
+  {
+    vendorName: "BHEL Power Projects",
+    vendorCode: "VNRK1014",
+    authorizedPerson: "Suresh Kumar",
+    contact: "+91 9785612345",
+    liveDeal: "03",
+    totalDeal: "47",
+  },
+  {
+    vendorName: "Hindustan Power Ltd",
+    vendorCode: "VNRK1015",
+    authorizedPerson: "Manish Gupta",
+    contact: "+91 9654321876",
+    liveDeal: "02",
+    totalDeal: "36",
+  },  
+  {
+    vendorName: "ReNew Energy Global",
+    vendorCode: "VNRK1013",
+    authorizedPerson: "Varun Khanna",
+    contact: "+91 9090909090",
+    liveDeal: "06",
+    totalDeal: "88",
+  },
+  {
+    vendorName: "BHEL Power Projects",
+    vendorCode: "VNRK1014",
+    authorizedPerson: "Suresh Kumar",
+    contact: "+91 9785612345",
+    liveDeal: "03",
+    totalDeal: "47",
+  },
+  {
+    vendorName: "Hindustan Power Ltd",
+    vendorCode: "VNRK1015",
+    authorizedPerson: "Manish Gupta",
+    contact: "+91 9654321876",
+    liveDeal: "02",
+    totalDeal: "36",
   }
 ];
 
@@ -205,8 +301,10 @@ return (
         </div>
       </div>
 
-      {/* PAGINATION — outside scroll, always full width */}
       <div className="si-pagination">
+        {/* LEFT SIDE WRAPPER */}
+      <div className="si-pagination-left"> 
+
         <div className="pagination-controls">
           <button className="page-btn">«</button>
 
@@ -252,7 +350,10 @@ return (
           </select>
           <span>Items Per Page</span>
         </div>
+        
+      </div>
 
+      {/* RIGHT SIDE WRAPPER */}
         <div className="page-counter">
           {endIndex}/{totalItems}
         </div>
