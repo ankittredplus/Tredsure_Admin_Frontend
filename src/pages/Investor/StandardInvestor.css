@@ -644,7 +644,7 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
 
   .items-per-page {
     margin-left:0 !important;
-    widt:auto;
+    width:auto;
   }
 }
 
