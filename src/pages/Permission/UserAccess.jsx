@@ -1,79 +1,51 @@
 import "./UserAccess.css";
-import { useState } from "react";
+import { useState, useEffect, useContext } from "react";
+import { useLocation } from "react-router-dom";
 import DotIcon from "../../assets/images/dot.png";
-
-const permissionsConfig = [
-  { name: "Dashboard", actions: ["view"] },
-
-  {
-    name: "Vendor",
-    actions: ["view"],
-    subModules: ["Assured Vendors", "Unassured Vendors", "Black listed"],
-    subActions: ["add", "view", "edit", "delete"],
-  },
-
-  {
-    name: "Investor",
-    actions: ["view"],
-    subModules: ["Standard Investor", "Master Investor", "Referral"],
-    subActions: ["add", "view", "edit", "delete"],
-  },
-
-  {
-    name: "Deal",
-    actions: ["view"],
-    subModules: ["Present Deals", "Past Deals", "Future Deals"],
-    subActions: ["add", "view", "edit", "delete"],
-  },
-
-  {
-    name: "Payout",
-    actions: ["view"],
-    subModules: ["Repayment", "Early Repayment", "Admin Wallet"],
-    subActions: ["add", "view", "edit", "delete"],
-  },
-
-  { name: "Net Earnings", actions: ["view"] },
-  { name: "Transaction Ledger", actions: ["view"] },
-  { name: "Setting", actions: ["view", "edit", "delete"] },
-  { name: "Contact & Support", actions: ["view", "edit", "delete"] },
-  { name: "Report", actions: ["view", "edit", "delete"] },
-];
+import { UserContext } from "../../context/UserContext";
+import { permissionsConfig } from "../../config/permissionsConfig";
 
 const UserAccess = () => {
-  const [permissions, setPermissions] = useState(() => {
+  const location = useLocation();
+  const selectedUser = location.state;
+  if (!selectedUser) {
+    return <div>No user selected</div>;
+  }
+  const { updateUserPermissions } = useContext(UserContext);
+  const createDefaultPermissions = () => {
     const initial = {};
 
     permissionsConfig.forEach((item) => {
       initial[item.name] = {};
 
-      // ✅ Parent actions
       if (item.actions) {
         item.actions.forEach((action) => {
-          initial[item.name][action] = true;
+          initial[item.name][action] = false;
         });
       }
 
-      // ✅ Sub modules
       if (item.subModules) {
         item.subModules.forEach((sub) => {
           initial[item.name][sub] = {};
 
           item.subActions.forEach((action) => {
-            initial[item.name][sub][action] = true;
+            initial[item.name][sub][action] = false;
           });
         });
       }
     });
 
     return initial;
-  });
-
-  // ✅ Toggle function (added)
+  };
+  const [permissions, setPermissions] = useState(
+    selectedUser?.permissions || createDefaultPermissions()
+  );
   const togglePermission = (module, action, subModule = null) => {
     setPermissions((prev) => {
+      let updated;
+
       if (subModule) {
-        return {
+        updated = {
           ...prev,
           [module]: {
             ...prev[module],
@@ -84,7 +56,7 @@ const UserAccess = () => {
           },
         };
       } else {
-        return {
+        updated = {
           ...prev,
           [module]: {
             ...prev[module],
@@ -92,9 +64,16 @@ const UserAccess = () => {
           },
         };
       }
+      updateUserPermissions(selectedUser.srNo, updated);
+
+      return updated;
     });
   };
-
+  useEffect(() => {
+    if (selectedUser?.permissions) {
+      setPermissions(selectedUser.permissions);
+    }
+  }, [selectedUser]);
   return (
     <div className="ua-container">
       <h2 className="ua-title">User Access Permissions</h2>
@@ -110,7 +89,7 @@ const UserAccess = () => {
                 <span className="ua-name">{item.name}</span>
               </div>
 
-              {/* ✅ Parent actions (FIXED HERE) */}
+              {/*  Parent actions (FIXED HERE) */}
               {item.actions && (
                 <div className="ua-actions">
                   {item.actions.map((action) => (
@@ -142,7 +121,7 @@ const UserAccess = () => {
                 >
                   {/* LEFT */}
                   <div className="ua-left  ua-sub-left">
-                    <span className="ua-name">{sub}</span>
+                    <span className="ua-subname">{sub}</span>
                     <img src={DotIcon} alt="dot" className="ua-dot" />
                   </div>
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useContext } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import "./Sidebar.css";
 import AuthLogo from "../../assets/images/auth_logo.png";
@@ -10,14 +10,15 @@ import ArrowLineGreen from "../../assets/images/arrowlinegreen.png";
 // import Calender from "../../assets/images/dash_calander.png";
 // import Message from "../../assets/images/dash_msg.png";
 import { SidebarData } from "./SidebarData";
+import { UserContext } from "../../context/UserContext";
+import { hasPermission } from "../../utils/hasPermission";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
+   const { currentUser } = useContext(UserContext);
     const [openMenu, setOpenMenu] = useState(null);
     const navigate = useNavigate();
     const location = useLocation();
-    // const [open, setOpen] = useState(false);
     const menuRef = useRef(null);
-    // const isProfile = location.pathname === "/profile";
     const handleToggle = (label) => {
         setOpenMenu(openMenu === label ? null : label);
     };
@@ -47,6 +48,20 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         setOpenMenu(activeMenu.label);
       }
     }, [location.pathname]);
+    
+    const filteredSidebar = SidebarData.filter(item => {
+      const hasModuleAccess = hasPermission(
+        currentUser,
+        item.module || item.label,
+        "view"
+      );
+      if (!hasModuleAccess) return false;
+      if (!item.children) return true;
+      const visibleChildren = item.children.filter(child =>
+        hasPermission(currentUser, item.module || item.label, "view", child.subModule)
+      );
+      return visibleChildren.length > 0;
+    });
 
     return (
       <div
@@ -112,7 +127,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                       </div>
                     </li> */}
 
-                    {SidebarData.map((item, index) => {                     
+                    {filteredSidebar.map((item, index) => {                     
                         const isActive = 
                         location.pathname === item.path || 
                         (item.children && item.children.some((child) => child.path === location.pathname));
@@ -150,7 +165,11 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
 
                                 {item.children && openMenu === item.label && (
                                     <ul className="dropdown-sidebar">
-                                        {item.children.map((child, i) => (
+                                        {item.children
+.filter(child =>
+  hasPermission(currentUser, item.module || item.label, "view", child.subModule)
+)
+.map((child, i) => (
                                             <li
                                                 key={i}
                                                 className={`dropdown-item ${location.pathname === child.path ? "active" : ""

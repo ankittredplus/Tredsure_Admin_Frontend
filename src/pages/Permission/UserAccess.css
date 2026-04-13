@@ -55,7 +55,11 @@
 }
 
 .ua-name {
-  font-size: 14px;
+  font-size: 18px;
+}
+
+.ua-subname {
+  font-size: 16px;
 }
 
 /* RIGHT */

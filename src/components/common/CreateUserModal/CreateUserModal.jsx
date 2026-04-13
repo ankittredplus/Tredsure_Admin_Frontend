@@ -1,6 +1,6 @@
 import "./CreateUserModal.css";
-import { useState } from "react";
-
+import { useState, useContext } from "react";
+import { UserContext } from "../../../context/UserContext";
 import UserIcon from "../../../assets/images/user.png";
 import LockIcon from "../../../assets/images/lock.png";
 import MailIcon from "../../../assets/images/mail.png";
@@ -10,6 +10,7 @@ import ManIcon from "../../../assets/images/man.png";
 import DesignationIcon from "../../../assets/images/designation.png";
 
 const CreateUserModal = ({ onClose }) => {
+  const { addUser } = useContext(UserContext);
   const [form, setForm] = useState({
     name: "",
     employeeId: "",
@@ -73,13 +74,17 @@ const CreateUserModal = ({ onClose }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  // 🔥 Submit
+  //Submit
   const handleSubmit = () => {
     if (!validate()) return;
 
-    console.log("Form Data:", form);
+    addUser({
+      user: form.name,
+      email: form.email,
+      designation: form.designation,
+      mobile: form.mobile,
+    });
 
-    // API call here
     onClose();
   };
 
