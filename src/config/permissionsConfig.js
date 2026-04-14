@@ -14,19 +14,19 @@ export const permissionsConfig = [
   {
     name: "Investor",
     actions: ["view"],
-    subModules: ["StandardInvestor", "MasterInvestor", "Referral"],
+    subModules: ["StandardInvestor", "MasterInvestor", "Referrals"],
     subActions: ["add", "view", "edit", "delete"],
   },
 
   {
     name: "Deal",
     actions: ["view"],
-    subModules: ["PresentDeals", "PastDeals", "FutureDeals"],
+    subModules: ["present", "past", "future"],
     subActions: ["add", "view", "edit", "delete"],
   },
 
   {
-    name: "Payout",
+    name: "Payouts",
     actions: ["view"],
     subModules: ["Repayment", "EarlyRepayment", "AdminWallet"],
     subActions: ["add", "view", "edit", "delete"],
@@ -34,8 +34,8 @@ export const permissionsConfig = [
 
   { name: "NetEarnings", actions: ["view"] },
   { name: "TransactionLedger", actions: ["view"] },
-  { name: "Permission", actions: ["add"] },
+  { name: "Permission", actions: ["add","edit","delete"] },
   { name: "Setting", actions: ["view", "edit", "delete"] },
   { name: "Contact&Support", actions: ["view", "edit", "delete"] },
-  { name: "Report", actions: ["view", "edit", "delete"] },
+  { name: "Reports", actions: ["view", "edit", "delete"] },
 ];

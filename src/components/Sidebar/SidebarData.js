@@ -22,7 +22,7 @@ import ContactActiveIcon from "../../assets/images/ContactActiveIcon.png";
 import ReportActiveIcon from "../../assets/images/ReportActiveIcon.png";
 
 export const SidebarData = [
-    { label: "Dashboard", icon: DashboardIcon, activeIcon: DashboardActiveIcon, path: "/dashboard" },
+    { label: "Dashboard", module: "Dashboard", icon: DashboardIcon, activeIcon: DashboardActiveIcon, path: "/dashboard" },
     {
         label: "Vendor",
         module: "Vendor",
@@ -51,9 +51,9 @@ export const SidebarData = [
         icon: DealIcon,
         activeIcon: DealActiveIcon,
         children: [
-            { label: "Present Deals", subModule: "PresentDeals", path: "/deals/present" },
-            { label: "Past Deals", subModule: "PastDeals", path: "/deals/past" },
-            { label: "Future Deals", subModule: "FutureDeals", path: "/deals/future" },
+            { label: "Present Deals", subModule: "present", path: "/deals/present" },
+            { label: "Past Deals", subModule: "past", path: "/deals/past" },
+            { label: "Future Deals", subModule: "future", path: "/deals/future" },
         ],
     },
     {

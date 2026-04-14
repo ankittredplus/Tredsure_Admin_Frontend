@@ -5,6 +5,15 @@ import { hasPermission } from "../utils/hasPermission";
 const ProtectedRoute = ({ module, subModule, children }) => {
     const { currentUser } = useContext(UserContext);
 
+    // Wait for user
+    if (!currentUser) return <div>Loading...</div>;
+
+    // Super Admin bypass
+    if (currentUser.designation === "Super Admin") {
+        return children;
+    }
+
+    // Check permission
     const allowed = subModule
         ? hasPermission(currentUser, module, "view", subModule)
         : hasPermission(currentUser, module, "view");

@@ -14,7 +14,7 @@ import { UserContext } from "../../context/UserContext";
 import { hasPermission } from "../../utils/hasPermission";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
-   const { currentUser } = useContext(UserContext);
+    const { currentUser } = useContext(UserContext);
     const [openMenu, setOpenMenu] = useState(null);
     const navigate = useNavigate();
     const location = useLocation();
@@ -22,21 +22,22 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     const handleToggle = (label) => {
         setOpenMenu(openMenu === label ? null : label);
     };
-    useEffect(() => {
-        const handleClickOutside = (e) => {
-            if (menuRef.current && !menuRef.current.contains(e.target)) {
-                setOpen(false);
-            }
-        };
 
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
+    useEffect(() => {
+      const handleClickOutside = (e) => {
+        if (menuRef.current && !menuRef.current.contains(e.target)) {
+          setOpen(null);
+        }
+      };
+  
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
     useEffect(() => {
-        setSidebarOpen(false);
+      setSidebarOpen(false);
     }, [location.pathname]);
-    
+
     useEffect(() => {
       const activeMenu = SidebarData.find((item) =>
         item.children?.some((child) =>
@@ -48,27 +49,13 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         setOpenMenu(activeMenu.label);
       }
     }, [location.pathname]);
-    
-    const filteredSidebar = SidebarData.filter(item => {
-      const hasModuleAccess = hasPermission(
-        currentUser,
-        item.module || item.label,
-        "view"
-      );
-      if (!hasModuleAccess) return false;
-      if (!item.children) return true;
-      const visibleChildren = item.children.filter(child =>
-        hasPermission(currentUser, item.module || item.label, "view", child.subModule)
-      );
-      return visibleChildren.length > 0;
-    });
 
     return (
-      <div
-        className={`sidebar 
-          ${sidebarOpen ? "sidebar-open" : ""} 
-        `}
-      >
+      <div className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
+        {!currentUser ? (
+          <div style={{ padding: "20px", color: "white" }}>Loading...</div>
+        ) : (
+          <>
             <Link to="/dashboard">
                 <div
                     className="sidebar-logo"
@@ -127,7 +114,17 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                       </div>
                     </li> */}
 
-                    {filteredSidebar.map((item, index) => {                     
+                    {SidebarData
+  .filter((item) => {
+    // Wait until user is ready
+    if (!currentUser) return false;
+
+    // Super Admin → full access
+    if (currentUser.designation === "Super Admin") return true;
+
+    return hasPermission(currentUser, item.module, "view");
+  })
+  .map((item, index) => {                     
                         const isActive = 
                         location.pathname === item.path || 
                         (item.children && item.children.some((child) => child.path === location.pathname));
@@ -166,10 +163,13 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                                 {item.children && openMenu === item.label && (
                                     <ul className="dropdown-sidebar">
                                         {item.children
-.filter(child =>
-  hasPermission(currentUser, item.module || item.label, "view", child.subModule)
-)
-.map((child, i) => (
+                                  .filter((child) => {
+                                    if (!currentUser) return false;
+                                    if (currentUser?.designation === "Super Admin") return true;
+
+                                    return hasPermission(currentUser, item.module, "view", child.subModule);
+                                  })
+                                  .map((child, i) => (
                                             <li
                                                 key={i}
                                                 className={`dropdown-item ${location.pathname === child.path ? "active" : ""
@@ -197,6 +197,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                     })}
                 </ul>
             </div>
+          </>
+        )}            
         </div>
     );
 };

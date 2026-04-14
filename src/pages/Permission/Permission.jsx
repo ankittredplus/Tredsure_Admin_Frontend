@@ -13,15 +13,14 @@ const Permission = () => {
   const [emailFilter, setEmailFilter] = useState("");
   const [designationFilter, setDesignationFilter] = useState("");
   const [mobileFilter, setMobileFilter] = useState("");
-  const filteredData = users.filter(
-    (item) =>
-      item.user.toLowerCase().includes(userFilter.toLowerCase()) &&
-      item.email.toLowerCase().includes(emailFilter.toLowerCase()) &&
-      item.designation
-        .toLowerCase()
-        .includes(designationFilter.toLowerCase()) &&
-      item.mobile.includes(mobileFilter)
-  );
+  const filteredData = (users || []).filter((item) => {
+    return (
+      (item.user || item?.name || "").toLowerCase().includes(userFilter?.toLowerCase() || "") &&
+      (item.email || "").toLowerCase().includes(emailFilter?.toLowerCase() || "") &&
+      (item.designation || "").toLowerCase().includes(designationFilter?.toLowerCase() || "") &&
+      (item.mobile || "").includes(mobileFilter || "")
+    );
+  });
 
   return (
     <div className="standard-investor-page">
@@ -109,7 +108,7 @@ const Permission = () => {
             {filteredData.map((item, i) => (
               <tr key={item.srNo}>
                 <td>{item.srNo}</td>
-                <td>{item.user}</td>
+                <td>{item.user || item.name}</td>
                 <td>{item.email}</td>
                 <td>{item.designation}</td>
                 <td>{item.mobile}</td>
@@ -125,7 +124,8 @@ const Permission = () => {
                         Manage Access
                       </button>
                     )}
-                    {hasPermission(currentUser, "Permission", "delete") && (
+                    {item.designation !== "Super Admin" &&
+                      hasPermission(currentUser, "Permission", "delete") && (
                       <img
                         src={DeleteIcon}
                         alt="delete"

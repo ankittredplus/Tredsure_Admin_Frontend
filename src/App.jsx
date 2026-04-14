@@ -101,7 +101,15 @@ function App() {
             <Route path="/vendors/edit/:id" element={<CreateVendor />} />
             <Route path="/broadcast-center" element={<BroadcastCenter />} />
             <Route path="/notification" element={<NotificationPage />} />
-            <Route path="/investor/standard" element={<StandardInvestor />} />
+
+            <Route
+              path="/investor/standard"
+              element={
+                <ProtectedRoute module="Investor" subModule="StandardInvestor">
+                  <StandardInvestor />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/investor/details" element={<StandardInvestor />} />
             <Route path="/investor/details/individual" element={<InvestorDetails />} />
             <Route path="/investor/details/company" element={<InvestorDetailsCompany />} />
@@ -110,37 +118,128 @@ function App() {
             <Route path="/investor/submission" element={<InvestorSubmission />} />
             <Route path="/investor/referral-listing" element={<ReferralListing />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/investor/master" element={<MasterInvestor />} />
+            <Route
+              path="/investor/master"
+              element={
+                <ProtectedRoute module="Investor" subModule="MasterInvestor">
+                  <MasterInvestor />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/broadcast-history" element={<BroadcastHistory />} />
             <Route path="/broadcast-schedule" element={<BroadcastSchedule />} />
             <Route path="/broadcast-add-category" element={<BroadcastAddCategory />} />
             <Route path="/Calendar" element={<CalendarPage />} />      
-            <Route path="/vendor/unassured-vendors" element={<UnassuredVendors />} />
-            <Route path="/vendor/blacklisted-vendors" element={<BlacklistedVendors />} />
+            <Route
+              path="/vendor/unassured-vendors"
+              element={
+                <ProtectedRoute module="Vendor" subModule="UnassuredVendors">
+                  <UnassuredVendors />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/vendor/blacklisted-vendors"
+              element={
+                <ProtectedRoute module="Vendor" subModule="Blacklisted">
+                  <BlacklistedVendors />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/investor/referral-listing/referee" element={<Referee />} />
             <Route path="/investor/details/master" element={<InvestorDetails />} />
             <Route path="/investor/details/referrals" element={<InvestorDetails />} />
             <Route path="/investor/listing" element={<InvestorListing />} />
-            <Route path="/investor/referrals" element={<ReferralInvestor />} />
+            <Route
+              path="/investor/referrals"
+              element={
+                <ProtectedRoute module="Investor" subModule="Referrals">
+                  <ReferralInvestor />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/investor/referral/details/deals" element={<InvestorDeals />} />
             <Route path="/investor/referral/listing" element={<ReferralListingOfReferralInvestor />} />
             <Route path="/investor/referral/listing/referee" element={<Referee />} />
-            <Route path="/deals/:type" element={<DealsListing />} />
+            <Route
+              path="/deals/:type"
+              element={
+                <ProtectedRoute module="Deals">
+                  <DealsListing />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/deals/:type/detail/:id" element={<DealDetail />} />
             <Route path="/deals/create" element={<CreateDeal />} />
-            <Route path="/transaction-ledger" element={<TransactionLedger />} />
-            <Route path="/wallet" element={<AdminWallet />} />
-            <Route path="/payout/repayment" element={<Repayment />} />
+            <Route
+              path="/transaction-ledger"
+              element={
+                <ProtectedRoute module="TransactionLedger">
+                  <TransactionLedger />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/wallet"
+              element={
+                <ProtectedRoute module="Payouts" subModule="AdminWallet">
+                  <AdminWallet />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/payout/repayment"
+              element={
+                <ProtectedRoute module="Payouts" subModule="Repayment">
+                  <Repayment />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/payout/repayment/detail" element={<RepaymentDetail />} />
             <Route path="/payout/repayment/past" element={<PastRepayment />} />
-            <Route path="/payout/earlyrepayment" element={<EarlyRepayment />} />
+            <Route
+              path="/payout/earlyrepayment"
+              element={
+                <ProtectedRoute module="Payouts" subModule="EarlyRepayment">
+                  <EarlyRepayment />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/payout/earlyrepayment/past" element={<PastEarlyRepayment />} />
             <Route path="/payout/earlyrepayment/detail" element={<EarlyRepaymentDetail />} />
-            <Route path="/contactsupport" element={<ContactSupport />} />
-            <Route path="/permission" element={<Permission />} />
+            <Route
+              path="/contactsupport"
+              element={
+                <ProtectedRoute module="Contact&Support">
+                  <ContactSupport />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/permission"
+              element={
+                <ProtectedRoute module="Permission">
+                  <Permission />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/permission/useraccess" element={<UserAccess />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/settings" element={<Settings />} />
+            <Route
+              path="/reports"
+              element={
+                <ProtectedRoute module="Reports">
+                  <Reports />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                <ProtectedRoute module="Setting">
+                  <Settings />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/payout/repayment/past/detail" element={<PastRepaymentDetail />} />
             <Route path="/payout/earlyrepayment/past/detail" element={<PastEarlyRepaymentDetail />} />
           </Route>
