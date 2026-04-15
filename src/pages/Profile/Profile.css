@@ -218,6 +218,7 @@ input {
   border: none;
   background: #2c2f3a;
   color: white;
+  cursor: pointer;
 }
 
 .btn-save {
@@ -227,8 +228,13 @@ input {
   border: none;
   background: #27AE60;
   color: white;
+  cursor: pointer;
 }
 
+.modal-box h2,
+.modal-box p {
+  text-align: center;
+}
 /* RESPONSIVE */
 @media (max-width: 1024px) {
     .profile-layout {

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { UserContext } from "../../../context/UserContext"; 
 import AuthLogo from '../../../assets/images/auth_logo.png';
 import emailIcon from "../../../assets/images/email_icon.png";
 import lockIcon from "../../../assets/images/lock.png";
@@ -9,6 +10,7 @@ import LoginUnder from "../../../assets/images/login_under.png";
 
 const Login = () => {
     const navigate = useNavigate();
+    const { setCurrentUser } = useContext(UserContext);
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -31,8 +33,15 @@ const Login = () => {
     const handleLogin = () => {
         if (!validate()) return;
 
-        // TEMP LOGIN (replace with API later)
-        if (email === "admin@test.com" && password === "123456") {
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+
+        const foundUser = users.find(
+            (u) => u.email === email && password === "123456" // temp same password
+        );
+
+        if (foundUser) {
+            localStorage.setItem("currentUser", JSON.stringify(foundUser));
+            setCurrentUser(foundUser);
             navigate("/dashboard");
         } else {
             setErrors({ general: "Invalid email or password" });
@@ -88,9 +97,11 @@ const Login = () => {
                             <p style={{ color: "red" }}>{errors.password}</p>
                         )}
 
-                        <Link to="/forgot-password" className="forgot">
-                            <span className="forgot">Forgot password</span>
-                        </Link>
+                            <div className="forgot-wrapper">
+                                <Link to="/forgot-password" className="forgot">
+                                    Forgot password?
+                                </Link>
+                            </div>
                     </div>
                     <button className="auth-btn" onClick={handleLogin}>
                         Login

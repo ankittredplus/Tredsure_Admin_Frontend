@@ -107,13 +107,38 @@
     width: 100%;
 }
 
+.forgot-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
 .forgot {
     color: rgba(255, 255, 255, 1);
     font-weight: 500;
     font-size: 16px;
     margin-top: 10px;
-    float: right;
     cursor: pointer;
+    text-decoration: none;
+    position: relative;   
+    display: inline-block; 
+}
+
+.forgot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+
+    width: 0;
+    height: 2px;
+    background: currentColor;
+
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.forgot:hover::after {
+    width: 100%;
 }
 
 .auth-btn {

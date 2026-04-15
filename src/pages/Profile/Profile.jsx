@@ -4,6 +4,8 @@ import Ankit from "../../assets/images/ankit.png";
 import EditIcon from "../../assets/images/edit.png";
 import LoginPassword from "./LoginPassword";
 const Profile = () => {
+  const [showModal, setShowModal] = useState(false);
+  const [modalType, setModalType] = useState("confirm");
     const [name, setName] = useState("");
     const [designation, setDesignation] = useState("");
     const [gender, setGender] = useState("Male");
@@ -28,6 +30,7 @@ const Profile = () => {
         console.log("Form Submitted");
       }
     };
+    
   return (
     <div className="profile-wrapper">
     <div className="profile-page">
@@ -65,7 +68,15 @@ const Profile = () => {
     Connected Devices
   </div>
 
-  <div className="tab">Logout</div>
+  <div
+    className="tab"
+    onClick={() => {
+      setModalType("confirm");
+      setShowModal(true);
+    }}
+  >
+    Logout
+  </div>
 </div>
       </div>
 {/* RIGHT OUTER GLASS BOX */}
@@ -243,6 +254,63 @@ const Profile = () => {
     </div>
 
   </div>
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="modal-box">
+
+            <h2>Are you logging out?</h2>
+
+            <p>
+              You’re about to log out from this device. Any unsaved changes will be
+              lost, and you’ll need to sign in again to access the admin panel.
+            </p>
+
+            <div className="action-buttons">
+              {modalType === "confirm" ? (
+                <>
+                  <button
+                    className="btn-cancel"
+                    onClick={() => {
+                      setModalType("logout");
+                    }}
+                  >
+                    Discard Changes
+                  </button>
+
+                  <button
+                    className="btn-save"
+                    onClick={() => {
+                      setModalType("logout");
+                    }}
+                  >
+                    Save Changes
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    className="btn-cancel"
+                    onClick={() => setShowModal(false)}
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    className="btn-save"
+                    onClick={() => {
+                      console.log("LOGOUT");
+                      setShowModal(false);
+                    }}
+                  >
+                    Logout
+                  </button>
+                </>
+              )}
+            </div>
+
+          </div>
+        </div>
+      )}
 </div>
   );
 };

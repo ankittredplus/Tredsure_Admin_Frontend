@@ -6,9 +6,6 @@ import ArrowUp from "../../assets/images/arrowup.png";
 import ArrowDown from "../../assets/images/arrowdown.png";
 import ArrowLine from "../../assets/images/arrowline.png";
 import ArrowLineGreen from "../../assets/images/arrowlinegreen.png";
-// import Notification from "../../assets/images/dash_notification.png";
-// import Calender from "../../assets/images/dash_calander.png";
-// import Message from "../../assets/images/dash_msg.png";
 import { SidebarData } from "./SidebarData";
 import { UserContext } from "../../context/UserContext";
 import { hasPermission } from "../../utils/hasPermission";
@@ -68,63 +65,19 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
             <div className="sidebar-scroll">
                 {/* Menu */}
                 <ul className="sidebar-menu">
-                    {/* MOBILE NAVBAR ICONS */}
-                    {/* <li className="mobile-only">
-                      <div
-                        className="menu-item"
-                        onClick={() => {
-                          navigate("/broadcast-center");
-                          setSidebarOpen(false);
-                        }}
-                      >
-                        <div className="menu-left">
-                          <img src={Message} className="menu-icon" />
-                          <span className="menu-label">Broadcast</span>
-                        </div>
-                      </div>
-                    </li>
-                      
-                    <li className="mobile-only">
-                      <div
-                        className="menu-item"
-                        onClick={() => {
-                          navigate("/calendar");
-                          setSidebarOpen(false);
-                        }}
-                      >
-                        <div className="menu-left">
-                          <img src={Calender} className="menu-icon" />
-                          <span className="menu-label">Calendar</span>
-                        </div>
-                      </div>
-                    </li>
-                      
-                    <li className="mobile-only">
-                      <div
-                        className="menu-item"
-                        onClick={() => {
-                          navigate("/notification");
-                          setSidebarOpen(false);
-                        }}
-                      >
-                        <div className="menu-left">
-                          <img src={Notification} className="menu-icon" />
-                          <span className="menu-label">Notification</span>
-                        </div>
-                      </div>
-                    </li> */}
+                  {SidebarData
+                    .filter((item) => {
+                      // Wait until user is ready
+                      if (!currentUser) return false;
 
-                    {SidebarData
-  .filter((item) => {
-    // Wait until user is ready
-    if (!currentUser) return false;
+                      // Super Admin → full access
+                      if (currentUser.designation === "Super Admin") return true;
 
-    // Super Admin → full access
-    if (currentUser.designation === "Super Admin") return true;
-
-    return hasPermission(currentUser, item.module, "view");
-  })
-  .map((item, index) => {                     
+                      console.log("Checking:", item.module, currentUser.permissions?.[item.module]); 
+                    
+                      return currentUser.permissions?.[item.module]?.view === true;
+                    })
+                    .map((item, index) => {                    
                         const isActive = 
                         location.pathname === item.path || 
                         (item.children && item.children.some((child) => child.path === location.pathname));

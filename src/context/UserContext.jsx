@@ -4,10 +4,8 @@ export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
     const [currentUser, setCurrentUser] = useState(() => {
-        const storedUsers = localStorage.getItem("users");
-        const parsedUsers = storedUsers ? JSON.parse(storedUsers) : [];
-
-        return parsedUsers.length > 0 ? parsedUsers[0] : null;
+        const storedUser = localStorage.getItem("users");
+        return storedUser ? JSON.parse(storedUser) : null;
     });
     const getDefaultPermissions = () => {
         const initial = {};
@@ -83,16 +81,8 @@ export const UserProvider = ({ children }) => {
         setUsers((prev) => prev.filter((u) => u.srNo !== srNo));
     };
     useEffect(() => {
-        if (users.length > 0 && !currentUser) {
-            setCurrentUser(users[0]);
-        }
-    }, [users]);
-    useEffect(() => {
         localStorage.setItem("users", JSON.stringify(users));
     }, [users]);
-    useEffect(() => {
-        console.log("CURRENT USER:", currentUser);
-    }, [currentUser]);
     return (
         <UserContext.Provider
             value={{
