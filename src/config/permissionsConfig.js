@@ -34,7 +34,7 @@ export const permissionsConfig = [
 
   { name: "NetEarnings", actions: ["view"] },
   { name: "TransactionLedger", actions: ["view"] },
-  { name: "Permission", actions: ["add","edit","delete"] },
+  { name: "Permission", actions: ["view","edit","delete"] },
   { name: "Setting", actions: ["view", "edit", "delete"] },
   { name: "Contact&Support", actions: ["view", "edit", "delete"] },
   { name: "Reports", actions: ["view", "edit", "delete"] },

@@ -7,11 +7,14 @@ import { permissionsConfig } from "../../config/permissionsConfig";
 
 const UserAccess = () => {
   const location = useLocation();
-  const selectedUser = location.state;
+  const locationUser = location.state;
+  const { users, updateUserPermissions, currentUser, setCurrentUser } = useContext(UserContext);
+  const selectedUser = users.find(
+    (u) => u.srNo === locationUser?.srNo
+  );
   if (!selectedUser) {
     return <div>No user selected</div>;
   }
-  const { updateUserPermissions } = useContext(UserContext);
   const createDefaultPermissions = () => {
     const initial = {};
 
@@ -64,8 +67,16 @@ const UserAccess = () => {
           },
         };
       }
+      // SAVE TO CONTEXT
       updateUserPermissions(selectedUser.srNo, updated);
 
+      // SYNC CURRENT USER
+      if (currentUser?.srNo === selectedUser.srNo) {
+        setCurrentUser({
+          ...currentUser,
+          permissions: updated,
+        });
+      }
       return updated;
     });
   };
@@ -73,7 +84,7 @@ const UserAccess = () => {
     if (selectedUser?.permissions) {
       setPermissions(selectedUser.permissions);
     }
-  }, [selectedUser]);
+  }, [users]);
   return (
     <div className="ua-container">
       <h2 className="ua-title">User Access Permissions</h2>

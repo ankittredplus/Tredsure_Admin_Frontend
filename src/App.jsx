@@ -1,5 +1,7 @@
 import "./Common.css";
 import "@fontsource/saira";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import StandardInvestor from "./pages/Investor/StandardInvestor";
@@ -245,6 +247,17 @@ function App() {
           </Route>
        </Routes>
       </Suspense>
+      <ToastContainer
+        position="bottom-left"
+        autoClose={2500}
+        hideProgressBar
+        closeButton={false}
+        toastStyle={{
+          background: "transparent",
+          boxShadow: "none",
+          padding: 0,
+        }}
+      />
     </Router>
   );
 }

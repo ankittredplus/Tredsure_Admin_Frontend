@@ -1,8 +1,13 @@
-import { useContext } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useContext, useEffect } from "react";
+import { toast } from "react-toastify";
 import { UserContext } from "../context/UserContext";
 import { hasPermission } from "../utils/hasPermission";
+import CustomToast from "../components/common/CustomToast/CustomToast";
 
 const ProtectedRoute = ({ module, subModule, children }) => {
+    const navigate = useNavigate();
+    const location = useLocation();
     const { currentUser } = useContext(UserContext);
 
     // Wait for user
@@ -18,7 +23,23 @@ const ProtectedRoute = ({ module, subModule, children }) => {
         ? hasPermission(currentUser, module, "view", subModule)
         : hasPermission(currentUser, module, "view");
 
-    if (!allowed) return <div>No Access</div>;
+    useEffect(() => {
+        if (!allowed) {
+            toast(
+                <CustomToast message="You don’t have access" type="error" />,
+                { toastId: "no-access" }
+            );
+
+            if (window.history.length > 1) {
+                navigate(-1, { replace: true });
+            } else {
+                navigate("/dashboard", { replace: true });
+            }
+        }
+    }, [allowed, navigate]);
+
+    // IMPORTANT: block rendering
+    if (!allowed) return null;
 
     return children;
 };
