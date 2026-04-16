@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import { useContext, useEffect } from "react";
 import { toast } from "react-toastify";
 import { UserContext } from "../context/UserContext";
@@ -9,15 +9,14 @@ const ProtectedRoute = ({ module, subModule, children }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const { currentUser } = useContext(UserContext);
-
-    // Wait for user
-    if (!currentUser) return <div>Loading...</div>;
-
+    // when user logout 
+    if (!currentUser) {
+        return <Navigate to="/" replace />;
+    }
     // Super Admin bypass
     if (currentUser.designation === "Super Admin") {
         return children;
     }
-
     // Check permission
     const allowed = subModule
         ? hasPermission(currentUser, module, "view", subModule)

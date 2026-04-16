@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserContext } from "../../../context/UserContext"; 
 import AuthLogo from '../../../assets/images/auth_logo.png';
@@ -7,6 +7,7 @@ import lockIcon from "../../../assets/images/lock.png";
 import eyeOpenIcon from "../../../assets/images/eyeopen_icon.png";
 import eyeCloseIcon from "../../../assets/images/eyeclose_icon.png";
 import LoginUnder from "../../../assets/images/login_under.png";
+import { getDefaultRoute } from "../../../utils/permissionRoutes";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -42,11 +43,20 @@ const Login = () => {
         if (foundUser) {
             localStorage.setItem("currentUser", JSON.stringify(foundUser));
             setCurrentUser(foundUser);
-            navigate("/dashboard");
+            navigate(getDefaultRoute(foundUser.permissions, foundUser));
         } else {
             setErrors({ general: "Invalid email or password" });
         }
     };
+    // //  Logged in user → cannot go back to login page, Always stays inside app 
+    // useEffect(() => {
+    //     const user = localStorage.getItem("currentUser");
+
+    //     if (user) {
+    //         const parsedUser = JSON.parse(user);
+    //         navigate(getDefaultRoute(parsedUser.permissions, parsedUser), { replace: true });
+    //     }
+    // }, []);
 
     return (
         <div className="main-bg">

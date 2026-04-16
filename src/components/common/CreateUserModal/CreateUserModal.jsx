@@ -74,15 +74,28 @@ const CreateUserModal = ({ onClose }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  //Submit
-  const handleSubmit = () => {
-    if (!validate()) return;
+  const convertToBase64 = (file) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = (error) => reject(error);
+    });
+  };
 
+  //Submit
+  const handleSubmit = async () => {
+    if (!validate()) return;
+    let photoBase64 = null;
+    if (form.photo) {
+      photoBase64 = await convertToBase64(form.photo);
+    }
     addUser({
-      user: form.name,
+      name: form.name,
       email: form.email,
       designation: form.designation,
       mobile: form.mobile,
+      profileImage: photoBase64,
     });
 
     onClose();

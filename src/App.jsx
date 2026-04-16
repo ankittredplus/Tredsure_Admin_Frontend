@@ -56,9 +56,8 @@ const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
 const ForgotPassword = lazy(() => import("./pages/Authentication/ForgotPassword/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/Authentication/ResetPassword/ResetPassword"));
 const OtpVerification = lazy(() => import("./pages/Authentication/OtpVerification/OtpVerification"));
-const AssuredVendors = lazy(() =>
-  import("./pages/AssuredVendors/AssuredVendors")
-);
+const AssuredVendors = lazy(() => import("./pages/AssuredVendors/AssuredVendors"));
+const NoAccess = lazy(() => import("./pages/Authentication/NoAccess/NoAccess"));
 
 function App() {
   return (
@@ -70,6 +69,7 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/otp-verification" element={<OtpVerification />} />
+          <Route path="/no-access" element={<NoAccess />} />
           {/* APP ROUTES WITH SIDEBAR */}
           <Route element={<MainLayout />}>
             <Route 
@@ -103,7 +103,6 @@ function App() {
             <Route path="/vendors/edit/:id" element={<CreateVendor />} />
             <Route path="/broadcast-center" element={<BroadcastCenter />} />
             <Route path="/notification" element={<NotificationPage />} />
-
             <Route
               path="/investor/standard"
               element={
@@ -166,7 +165,7 @@ function App() {
             <Route
               path="/deals/:type"
               element={
-                <ProtectedRoute module="Deals">
+                <ProtectedRoute module="Deal">
                   <DealsListing />
                 </ProtectedRoute>
               }

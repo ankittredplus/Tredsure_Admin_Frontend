@@ -67,6 +67,13 @@ export const UserProvider = ({ children }) => {
             )
         );
     };
+    const updateUser = (updatedUser) => {
+        setUsers((prev) =>
+            prev.map((user) =>
+                user.srNo === updatedUser.srNo ? updatedUser : user
+            )
+        );
+    };
     const addUser = (user) => {
         setUsers((prev) => [
             ...prev,
@@ -85,9 +92,21 @@ export const UserProvider = ({ children }) => {
     }, [users]);
     useEffect(() => {
         if (currentUser) {
+            const updatedUser = users.find(
+                (u) => u.srNo === currentUser.srNo
+            );
+
+            if (updatedUser) {
+                setCurrentUser(updatedUser);
+            }
+        }
+    }, [users]);
+    useEffect(() => {
+        if (currentUser) {
             localStorage.setItem("currentUser", JSON.stringify(currentUser));
         }
     }, [currentUser]);
+    
     return (
         <UserContext.Provider
             value={{
@@ -96,7 +115,8 @@ export const UserProvider = ({ children }) => {
                 deleteUser,
                 currentUser,          
                 setCurrentUser,      
-                updateUserPermissions
+                updateUserPermissions,
+                updateUser
             }}
         >
             {children}

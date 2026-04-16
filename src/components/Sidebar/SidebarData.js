@@ -32,7 +32,7 @@ export const SidebarData = [
             { label: "Assured Vendors", subModule: "AssuredVendors", path: "/vendor/assured-vendors" },
             { label: "Unassured Vendors", subModule: "UnassuredVendors", path: "/vendor/unassured-vendors" },
             { label: "Blacklisted", subModule: "Blacklisted", path: "/vendor/blacklisted-vendors" },
-        ],
+        ],    
     },
     {
         label: "Investor",

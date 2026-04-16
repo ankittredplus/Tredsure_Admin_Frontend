@@ -1,6 +1,6 @@
 import "../../breadcrumb.system.css";
 import "./Navbar.css";
-import { useState, useEffect, useRef} from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiChevronLeft } from "react-icons/fi";
 import Notification from "../../assets/images/dash_notification.png";
@@ -21,19 +21,20 @@ import Search01BarIcon from "../../assets/images/search01.png";
 // import PersonCardIcon from "../../assets/images/personcard.png";
 // import RepaymentIcon from "../../assets/images/repayment.png";
 // import LockKeyIcon from "../../assets/images/lockkey.png";
+import defaultAvatar from "../../assets/images/default-avatar.png";
 import GlobalBreadcrumb from "@/components/GlobalBreadcrumb/GlobalBreadcrumb";
+import { UserContext } from "../../context/UserContext";
 
 const Navbar = ({ setSidebarOpen }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const addBtnRef = useRef(null);
+    const { currentUser, setCurrentUser } = useContext(UserContext);
     const currentPath = location.pathname;
-
     const isVendorDetailsPage =
      location.pathname.match(
       /^\/vendor\/(assured-vendors|unassured-vendors|blacklisted-vendors)\/[^/]+$/
     );
-
     const isBroadcastOrNotification =
       location.pathname === "/broadcast-center" ||
       location.pathname === "/notification";
@@ -137,6 +138,13 @@ const Navbar = ({ setSidebarOpen }) => {
         return "Deal Detail";
       }
       return formatTitle(pathname);
+    };
+    const getProfileImage = (user) => {
+      if (user?.designation === "Super Admin") {
+        return Ankit;
+      }
+  
+      return user?.profileImage || defaultAvatar;
     };
 
     return (
@@ -1072,11 +1080,16 @@ const Navbar = ({ setSidebarOpen }) => {
                         style={{ cursor: "pointer" }}
                       >
                             <div className="profile-avatar">
-                            <img src={Ankit} alt="profile" className="profile-img" />
+                            <img 
+                            className="profile-img" 
+                            src={getProfileImage(currentUser)}
+                            onError={(e) => (e.target.src = defaultAvatar)} 
+                            alt="profile" 
+                            />
                             </div>
                             <div className="profile-text">
-                            <p className="profile-name">Ankit Mishra</p>
-                            <p className="profile-role">Super Admin</p>
+                    <p className="profile-name">{currentUser?.name}</p>
+                    <p className="profile-role">{currentUser?.designation}</p>
                             </div>
                       </div>
                   </div>

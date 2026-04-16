@@ -12,6 +12,7 @@ import { hasPermission } from "../../utils/hasPermission";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     const { currentUser } = useContext(UserContext);
+    if (!currentUser) return null;
     const [openMenu, setOpenMenu] = useState(null);
     const navigate = useNavigate();
     const location = useLocation();
@@ -49,9 +50,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
 
     return (
       <div className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
-        {!currentUser ? (
-          <div style={{ padding: "20px", color: "white" }}>Loading...</div>
-        ) : (
           <>
             <Link to="/dashboard">
                 <div
@@ -150,8 +148,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                     })}
                 </ul>
             </div>
-          </>
-        )}            
+          </>          
         </div>
     );
 };
