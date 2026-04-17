@@ -21,10 +21,10 @@ export const UserProvider = ({ children }) => {
 
             if (item.subModules) {
                 item.subModules.forEach((sub) => {
-                    initial[item.name][sub] = {};
+                    initial[item.name][sub.name] = {};
 
-                    item.subActions.forEach((action) => {
-                        initial[item.name][sub][action] = false;
+                    sub.actions.forEach((action) => {
+                        initial[item.name][sub.name][action] = false;
                     });
                 });
             }

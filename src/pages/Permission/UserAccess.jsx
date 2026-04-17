@@ -29,10 +29,10 @@ const UserAccess = () => {
 
       if (item.subModules) {
         item.subModules.forEach((sub) => {
-          initial[item.name][sub] = {};
+          initial[item.name][sub.name] = {};
 
-          item.subActions.forEach((action) => {
-            initial[item.name][sub][action] = false;
+          sub.actions.forEach((action) => {
+            initial[item.name][sub.name][action] = false;
           });
         });
       }
@@ -132,13 +132,13 @@ const UserAccess = () => {
                 >
                   {/* LEFT */}
                   <div className="ua-left  ua-sub-left">
-                    <span className="ua-subname">{sub}</span>
+                    <span className="ua-subname">{sub.name}</span>
                     <img src={DotIcon} alt="dot" className="ua-dot" />
                   </div>
 
                   {/* RIGHT */}
                   <div className="ua-actions">
-                    {item.subActions.map((action) => (
+                    {sub.actions.map((action) => (
                       <div className="ua-action" key={action}>
                         <span className="ua-label">
                           {action.charAt(0).toUpperCase() + action.slice(1)}
@@ -146,12 +146,12 @@ const UserAccess = () => {
 
                         <div
                           className={`ua-toggle ${
-                            permissions[item.name]?.[sub]?.[action]
+                            permissions[item.name]?.[sub.name]?.[action]
                               ? "active"
                               : ""
                           }`}
                           onClick={() =>
-                            togglePermission(item.name, action, sub)
+                            togglePermission(item.name, action, sub.name)
                           }
                         >
                           <div className="ua-toggle-circle"></div>
