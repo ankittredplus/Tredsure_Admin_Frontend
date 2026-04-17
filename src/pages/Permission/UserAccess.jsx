@@ -45,41 +45,67 @@ const UserAccess = () => {
   );
   const togglePermission = (module, action, subModule = null) => {
     setPermissions((prev) => {
-      let updated;
+      let updated = { ...prev };
 
+      //  SUBMODULE
       if (subModule) {
-        updated = {
-          ...prev,
-          [module]: {
-            ...prev[module],
-            [subModule]: {
-              ...prev[module][subModule],
-              [action]: !prev[module][subModule][action],
-            },
-          },
-        };
-      } else {
-        updated = {
-          ...prev,
-          [module]: {
-            ...prev[module],
-            [action]: !prev[module][action],
-          },
-        };
-      }
-      // SAVE TO CONTEXT
-      updateUserPermissions(selectedUser.srNo, updated);
+        const currentSub = prev[module]?.[subModule] || {};
+        const newValue = !currentSub[action];
 
-      // SYNC CURRENT USER
-      if (currentUser?.srNo === selectedUser.srNo) {
-        setCurrentUser({
-          ...currentUser,
-          permissions: updated,
-        });
+        let updatedSub = {
+          ...currentSub,
+          [action]: newValue,
+        };
+
+        // If submodule view OFF → all OFF
+        if (action === "view" && newValue === false) {
+          Object.keys(updatedSub).forEach((key) => {
+            updatedSub[key] = false;
+          });
+        }
+
+        updated[module] = {
+          ...prev[module],
+          [subModule]: updatedSub,
+        };
       }
+
+      //  MODULE LEVEL
+      else {
+        const newValue = !prev[module][action];
+
+        updated[module] = {
+          ...prev[module],
+          [action]: newValue,
+        };
+
+        //  If module view OFF → all submodules OFF
+        if (action === "view" && newValue === false) {
+          Object.keys(updated[module]).forEach((key) => {
+            if (typeof updated[module][key] === "object") {
+              Object.keys(updated[module][key]).forEach((subKey) => {
+                updated[module][key][subKey] = false;
+              });
+            }
+          });
+        }
+      }
+
       return updated;
     });
   };
+  useEffect(() => {
+    if (!selectedUser) return;
+
+    updateUserPermissions(selectedUser.srNo, permissions);
+
+    if (currentUser?.srNo === selectedUser.srNo) {
+      setCurrentUser({
+        ...currentUser,
+        permissions,
+      });
+    }
+  }, [permissions]);
   useEffect(() => {
     if (selectedUser?.permissions) {
       setPermissions(selectedUser.permissions);

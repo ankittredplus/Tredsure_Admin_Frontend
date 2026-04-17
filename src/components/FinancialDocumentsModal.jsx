@@ -1,5 +1,5 @@
 import React from "react";
-import "./WithdrawalModal/WithdrawalModal.css";
+import "./common/WithdrawalModal/WithdrawalModal.css";
 
 const FinancialDocumentsModal = ({ open, onClose }) => {
   if (!open) return null;

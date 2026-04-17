@@ -1,13 +1,14 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./BroadcastCenter.css";
-import CustomDropdown from "../../components/common/CustomDropdown";
-import RecipientDropdown from "../../components/common/RecipientDropdown";
+import CustomDropdown from "../../components/common/CustomDropdown/CustomDropdown";
+import RecipientDropdown from "../../components/common/RecipientDropdown/RecipientDropdown";
 import ScheduleIcon from "../../assets/images/Schedule.png";
 import SearchBarIcon from "../../assets/images/Searchbar.png";
 import Calender from "../../assets/images/dash_calander.png";
 import Clock from "../../assets/images/clock.png";  
 import AddressIcon from "../../assets/images/address.png";  
+
 const BroadcastCenter = () => {
   const [category, setCategory] = useState("Festival");
   const [salutation, setSalutation] = useState("Dear Sir/Ma'am");
@@ -69,12 +70,12 @@ const BroadcastCenter = () => {
           </div>
 
           <div className="form-group">
-  <label>Select Recipient</label>
-  <RecipientDropdown
-    value="Select Recipient"
-    onChange={setRecipient}
-  />
-</div>
+            <label>Select Recipient</label>
+            <RecipientDropdown
+              value="Select Recipient"
+              onChange={setRecipient}
+            />
+          </div>
 
 
           <div className="form-group">

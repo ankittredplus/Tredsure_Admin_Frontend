@@ -1,11 +1,11 @@
-import React, { useState, useRef } from "react";
-import FinancialYearModal from "../../components/Vendor/FinancialYearModal";
-import { useParams } from "react-router-dom";
 import "./VendorDetails.css";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import FinancialYearModal from "../../components/Vendor/FinancialYearModal";
 import WithdrawalModal from "../../components/Vendor/WithdrawalModal";
-import InfoRow from "./InfoRow";
 import FinancialDocumentsModal from "../../components/FinancialDocumentsModal";
+import InfoRow from "./InfoRow";
+
 const VendorDetails = () => {
     const navigate = useNavigate();
     const [openFYModal, setOpenFYModal] = useState(false);
