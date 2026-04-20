@@ -5,7 +5,7 @@ import { useRef, useEffect, useState} from "react";
 import EditIcon from "../../assets/images/edit.png";
 import EmailIcon from "../../assets/images/emailblack.png"; 
 import CallCallingIcon from "../../assets/images/callcalling.png";
-import WithdrawalModal from "../../components/WithdrawalModal/WithdrawalModal";
+import WithdrawalModal from "../../components/common/WithdrawalModal/WithdrawalModal";
 import InvestorIcon from "../../assets/images/InvestorIcon.png";
 const InvestorDetails = () => {
 const anchorRef = useRef(null);

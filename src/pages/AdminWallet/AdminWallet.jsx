@@ -2,7 +2,7 @@ import "../Investor/InvestorDetails.css";
 import "./AdminWallet.css";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import WithdrawalModal from "../../components/WithdrawalModal/WithdrawalModal";
+import WithdrawalModal from "../../components/common/WithdrawalModal/WithdrawalModal";
 import ThreeDot from "../../assets/images/threedot.png";
 import RedirectIcon from "../../assets/images/redirect.png";
 

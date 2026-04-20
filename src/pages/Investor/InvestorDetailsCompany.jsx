@@ -5,7 +5,7 @@ import VerifiedIcon from "../../assets/images/verified.png";
 import EmailIcon from "../../assets/images/emailblack.png"; 
 import CallCallingIcon from "../../assets/images/callcalling.png"; 
 import EditIcon from "../../assets/images/edit.png";
-import WithdrawalModal from "../../components/WithdrawalModal/WithdrawalModal";
+import WithdrawalModal from "../../components/common/WithdrawalModal/WithdrawalModal";
 
 const InvestorDetailsCompany = () => {
 const navigate = useNavigate();
