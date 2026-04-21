@@ -1,11 +1,20 @@
 import "./Profile.css";
 import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import LoginPassword from "./LoginPassword";
+import { UserContext } from "../../context/UserContext";
 import Ankit from "../../assets/images/ankit.png";
 import EditIcon from "../../assets/images/edit.png";
 import defaultAvatar from "../../assets/images/default-avatar.png";
-import LoginPassword from "./LoginPassword";
-import { UserContext } from "../../context/UserContext";
+import VerifiedLong from "../../assets/images/verifiedlong.png";
+import ArrowRight from "../../assets/images/arrowright.png";
+import UserIcon from "../../assets/images/user.png";
+import DesignationIcon from "../../assets/images/user.png";
+import MailIcon from "../../assets/images/mail.png";
+import LocationIcon from "../../assets/images/address.png";
+import AddressIcon from "../../assets/images/address.png";
+import PhoneIcon from "../../assets/images/phone.png";
+import CalendarIcon from "../../assets/images/calendarcreate.png";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -16,14 +25,14 @@ const Profile = () => {
   const [designation, setDesignation] = useState("");
   const [gender, setGender] = useState("Male");
   const [email, setEmail] = useState("");
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState("Maple tred Center, Memnagar, Ahmedabad");
   const [phone, setPhone] = useState("");
-  const [dob, setDob] = useState(null);
-  const [location, setLocation] = useState("");
-  const [postal, setPostal] = useState("");
+  const [dob, setDob] = useState("");
+  const [location, setLocation] = useState("Maple tred Center, Memnagar, Ahmedabad");
+  const [postal, setPostal] = useState("380052");
   const [errors, setErrors] = useState({});
   const [activeTab, setActiveTab] = useState("personal");
-  const [emailVerified, setEmailVerified] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(true);
   const convertToBase64 = (file) => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -55,12 +64,12 @@ const Profile = () => {
   };
   const handleSubmit = () => {
     let newErrors = {};
-  
+
     if (!name) newErrors.name = "Name is required";
     if (!email.includes("@")) newErrors.email = "Invalid email";
-  
+
     setErrors(newErrors);
-  
+
     if (Object.keys(newErrors).length === 0) {
       console.log("Form Submitted");
     }
@@ -81,10 +90,10 @@ const Profile = () => {
             {/* LEFT PROFILE CARD (OUTSIDE BOX) */}
             <div className="profile-sidebar-card">
               <div className="avatar-wrapper">
-                <img 
-                  src={getProfileImage(currentUser)} 
+                <img
+                  src={getProfileImage(currentUser)}
                   onError={(e) => (e.target.src = defaultAvatar)}
-                  alt="profile" 
+                  alt="profile"
                 />
                 <input
                   type="file"
@@ -106,21 +115,24 @@ const Profile = () => {
                   className={`tab ${activeTab === "personal" ? "active" : ""}`}
                   onClick={() => setActiveTab("personal")}
                 >
-                  Personal Information
+                  <span>Personal Information</span>
+                  <img src={ArrowRight} alt="arrow" className="arrow-icon" />
                 </div>
 
                 <div
                   className={`tab ${activeTab === "login" ? "active" : ""}`}
                   onClick={() => setActiveTab("login")}
                 >
-                  Login & Password
+                  <span>Login & Password</span>
+                  <img src={ArrowRight} className="arrow-icon" />
                 </div>
 
                 <div
                   className={`tab ${activeTab === "devices" ? "active" : ""}`}
                   onClick={() => setActiveTab("devices")}
                 >
-                  Connected Devices
+                  <span>Connected Devices</span>
+                  <img src={ArrowRight} className="arrow-icon" />
                 </div>
 
                 <div
@@ -130,7 +142,8 @@ const Profile = () => {
                     setShowModal(true);
                   }}
                 >
-                  Logout
+                  <span>Logout</span>
+                  <img src={ArrowRight} className="arrow-icon" />
                 </div>
               </div>
             </div>
@@ -144,47 +157,57 @@ const Profile = () => {
                       {/* Name */}
                       <div className="form-group">
                         <label>Name</label>
-                        <input
-                          type="text"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                        />
+                        <div className="input-with-icon">
+                          <img src={UserIcon} alt="" className="input-icon" />
+                          <input
+                            type="text"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                          />
+                        </div>
                         {errors.name && <span className="error">{errors.name}</span>}
                       </div>
 
                       {/* Designation */}
                       <div className="form-group">
-                        <label>Designations</label>
-                        <input
-                          type="text"
-                          value={designation}
-                          onChange={(e) => setDesignation(e.target.value)}
-                        />
+                        <label>Designation</label>
+                        <div className="input-with-icon">
+                          <img src={DesignationIcon} alt="" className="input-icon" />
+
+                          <input
+                            type="text"
+                            value={designation}
+                            onChange={(e) => setDesignation(e.target.value)}
+                          />
+                        </div>
                       </div>
 
                       {/* Gender */}
                       <div className="form-group">
                         <label>Gender</label>
-                        <div className="gender-box">
-                          <span
-                            className={`gender ${gender === "Male" ? "active" : ""}`}
-                            onClick={() => setGender("Male")}
-                          >
-                            Male
-                          </span>
-                          <span
-                            className={`gender ${gender === "Female" ? "active" : ""}`}
-                            onClick={() => setGender("Female")}
-                          >
-                            Female
-                          </span>
+                        <div className="gender-container">
+                          {["Male", "Female", "Other"].map((g) => (
+                            <div
+                              key={g}
+                              className={`gender-option ${gender === g ? "active" : ""}`}
+                              onClick={() => setGender(g)}
+                            >
+                              <span className="radio-icon">
+                                <span className="inner-dot"></span>
+                              </span>
+                              {g}
+                            </div>
+                          ))}
                         </div>
                       </div>
 
                       {/* Mail */}
                       <div className="form-group full">
                         <label>Mail Id</label>
-                        <div className="input-with-badge">
+
+                        <div className="input-with-icon">
+                          <img src={MailIcon} alt="" className="input-icon" />
+
                           <input
                             type="email"
                             value={email}
@@ -194,73 +217,99 @@ const Profile = () => {
                             }}
                           />
 
-                          {emailVerified && (
-                            <span className="verified-badge">✔ Verified</span>
-                          )}
+                          {/* {emailVerified && (
+                            <img
+                              src={VerifiedLong}
+                              alt="verified"
+                              className="verified-img"
+                            />
+                          )} */}
                         </div>
+
                         {errors.email && <span className="error">{errors.email}</span>}
                       </div>
 
                       {/* Address */}
                       <div className="form-group full">
                         <label>Address</label>
-                        <input
-                          type="text"
-                          value={address}
-                          onChange={(e) => setAddress(e.target.value)}
-                        />
+
+                        <div className="input-with-icon">
+                          <img src={AddressIcon} alt="" className="input-icon" />
+
+                          <input
+                            type="text"
+                            value={address}
+                            onChange={(e) => setAddress(e.target.value)}
+                          />
+                        </div>
                       </div>
 
-                      {/* Phone */}
-                      <div className="form-group">
-                        <label>Phone Number</label>
-                        <input
-                          type="text"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                        />
+                      <div className="two-col-group">
+
+                        {/* Phone */}
+                        <div className="form-group">
+                          <label>Phone Number</label>
+                          <div className="input-with-icon">
+                            <img src={PhoneIcon} alt="" className="input-icon" />
+                            <input
+                              type="text"
+                              value={phone}
+                              onChange={(e) => setPhone(e.target.value)}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Date of Birth */}
+                        <div className="form-group">
+                          <label>Date of Birth</label>
+                          <div className="input-with-icon">
+                            <img src={CalendarIcon} alt="" className="input-icon" />
+                            <input
+                              type="date"
+                              className={`dob-input ${dob ? "date-filled" : ""}`}
+                              value={dob}                             
+                              onChange={(e) => setDob(e.target.value)}
+                              max={new Date().toISOString().split("T")[0]}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Location */}
+                        <div className="form-group">
+                          <label>Location</label>
+                          <div className="input-with-icon">
+                            <img src={LocationIcon} alt="" className="input-icon" />
+                            <input
+                              type="text"
+                              value={location}
+                              onChange={(e) => setLocation(e.target.value)}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Postal Code */}
+                        <div className="form-group">
+                          <label>Postal Code</label>
+                          <div className="input-with-icon">
+                            <img src={LocationIcon} alt="" className="input-icon" />
+                            <input
+                              type="text"
+                              value={postal}
+                              onChange={(e) => setPostal(e.target.value)}
+                            />
+                          </div>
+                        </div>
+
                       </div>
-
-                      {/* Date of Birth */}
-                      <div className="form-group">
-                        <label>Date of Birth</label>
-                        <input
-                          type="date"
-                          className="date-input"
-                          max={new Date().toISOString().split("T")[0]}
-                        />
+                      <div className="action-buttons">
+                        <button className="btn-cancel">Discard Changes</button>
+                        <button className="btn-save" onClick={handleSubmit}>
+                          Save Changes
+                        </button>
                       </div>
-
-                      {/* Location */}
-                      <div className="form-group">
-                        <label>Location</label>
-                        <input
-                          type="text"
-                          value={location}
-                          onChange={(e) => setLocation(e.target.value)}
-                        />
-                      </div>
-
-                      {/* Postal Code */}
-                      <div className="form-group">
-                        <label>Postal Code</label>
-                        <input
-                          type="text"
-                          value={postal}
-                          onChange={(e) => setPostal(e.target.value)}
-                        />
-                      </div>
-
-                    </div>
-
-                    <div className="action-buttons">
-                      <button className="btn-cancel">Discard Changes</button>
-                      <button className="btn-save" onClick={handleSubmit}>
-                        Save Changes
-                      </button>
-                    </div>
-                  </>)}
-
+                    </div>  {/* ✅ closes form-grid */}
+                  </>
+                )}
                 {activeTab === "login" && <LoginPassword />}
                 {activeTab === "devices" && (
                   <div className="devices-card">
@@ -305,9 +354,7 @@ const Profile = () => {
             </div>
 
           </div>
-
         </div>
-
       </div>
       {showModal && (
         <div className="modal-overlay">
@@ -316,8 +363,8 @@ const Profile = () => {
             <h2>Are you logging out?</h2>
 
             <p>
-              You’re about to log out from this device. Any unsaved changes will be
-              lost, and you’ll need to sign in again to access the admin panel.
+              You're about to log out from this device. Any unsaved changes will be
+              lost, and you'll need to sign in again to access the admin panel.
             </p>
 
             <div className="action-buttons">
@@ -364,7 +411,6 @@ const Profile = () => {
                 </>
               )}
             </div>
-
           </div>
         </div>
       )}

@@ -234,17 +234,11 @@ input[type="number"] {
   color:#ffffff;
 }
 
-/* input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #0b0b0b inset !important;
-  -webkit-text-fill-color: #fff !important;
-} */
-/* Hide calendar icon */
 input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0;
   display: none;
 }
 
-/* Optional: remove inner spin buttons */
 input[type="date"]::-webkit-inner-spin-button {
   display: none;
 }
@@ -258,21 +252,17 @@ input[type="date"]::-webkit-inner-spin-button {
   color:#ffffff;
 }
 
-input[type="date"] {
-  color: rgba(255, 255, 255, 0.45);
-}
-
 .form-group select,
 .form-group input[type="date"] {
-  color:#ffffff;
+  -webkit-text-fill-color: #aaa;
+    height: 52px;
+    padding: 0 16px 0 40px;
 }
 
-.form-group select:not([value=""]),
-.form-group input[type="date"]:valid {
-  color: #ffffff;
-  height: 52px;
-  padding: 0 16px 0 40px;
+.form-group input[type="date"].date-filled {
+  -webkit-text-fill-color: #ffffff;
 }
+
 @media (max-width: 600px) {
 
   .vendor-form-title {
@@ -339,13 +329,18 @@ input[type="date"] {
 .upload-label.placeholder .upload-text {
   color: rgba(255,255,255,0.6);
 }
+
 .form-group input[type="date"]:valid {
   font-family: 'Saira', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.6);
+}
+
+.form-group input[type="date"].date-filled {
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
 }
 
 .form-group input::placeholder,
