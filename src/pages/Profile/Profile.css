@@ -430,11 +430,12 @@ input {
 /* Outer box */
 .gender-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   padding: 14px 20px;
   border-radius: 12px;
   background: linear-gradient(145deg, #070811, #11121B);
+  gap: 60px;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -522,4 +523,134 @@ input {
 .input-with-icon input[type="email"] {
   padding-right: 140px;
   width: 100%;
+}
+
+.form-group.gender-full {
+  grid-column: span 2;
+}
+
+/* ── Ultra mobile (320px) ── */
+@media (max-width: 480px) {
+  .profile-glass {
+    padding: 12px;
+  }
+
+  .two-col-group {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-cancel,
+  .btn-save {
+    width: 100%;
+  }
+
+  .devices-header,
+  .devices-row {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  /* hide Location + Last Active columns on tiny screens */
+  .devices-header span:nth-child(3),
+  .devices-row span:nth-child(3),
+  .devices-header span:nth-child(4),
+  .devices-row span:nth-child(4) {
+    display: none;
+  }
+}
+
+/* ── Tablet (768px–1024px): side-by-side not yet, but 2-col form ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-group.full {
+    grid-column: span 2;
+  }
+
+  .two-col-group {
+    grid-column: span 2;
+  }
+}
+
+/* ── Laptop (1024px+): sidebar + content side by side ── */
+@media (min-width: 1024px) {
+  .profile-layout {
+    flex-wrap: nowrap;
+  }
+
+  .profile-sidebar-card {
+    flex: 0 0 220px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-group.full {
+    grid-column: span 2;
+  }
+
+  .two-col-group {
+    grid-column: span 2;
+  }
+}
+
+/* ── Desktop (1280px+): restore 3-col form ── */
+@media (min-width: 1280px) {
+  .profile-sidebar-card {
+    flex: 0 0 240px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .form-group.full {
+    grid-column: span 3;
+  }
+
+  .two-col-group {
+    grid-column: span 3;
+  }
+
+  .form-group.gender-full {
+    grid-column: span 3;
+  }
+}
+
+/* ── Large desktop (1600px+) ── */
+@media (min-width: 1600px) {
+  .profile-sidebar-card {
+    flex: 0 0 280px;
+  }
+
+  .profile-glass {
+    padding: 48px;
+  }
+}
+
+/* Fix Name + Designation equal width */
+.name-designation-row {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+  .name-designation-row {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .name-designation-row {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
 }

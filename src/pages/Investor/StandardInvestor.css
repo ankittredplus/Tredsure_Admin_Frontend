@@ -603,6 +603,7 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
   .date-row { flex-direction: column; width: 100%; }
   .date-field { width: 100%; }
   .date-input-wrapper { width: 100%; }
+  .date-input { width: 100%; }
   th, td   { padding: 9px 10px; font-size: 12px; }
   thead th { padding: 9px 10px; font-size: 11px; }
   .table-filter { font-size: 11px; width: 100px; }
@@ -619,7 +620,9 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
     grid-template-columns: repeat(2, 1fr);
     padding: 12px;
   }
-
+  .si-invested-card {
+    width: 100%;
+  }
 }
 
 /* only for Pagination I had used this media query */
@@ -655,6 +658,7 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
   .si-left h2       { font-size: 22px; margin-bottom: 10px; }
   .si-invested-card { padding: 16px 18px; }
   .si-invested-card span { font-size: 17px; }
+  .si-invested-card h3 { font-size: 20px; }
 
   .date-title { font-size: 18px; }
   .date-label { font-size: 14px; }
@@ -697,6 +701,7 @@ tbody tr:hover    { background: rgba(255,255,255,0.05); }
   .si-left h2       { font-size: 18px; margin-bottom: 8px; }
   .si-invested-card { padding: 12px 14px; }
   .si-invested-card span { font-size: 14px; }
+  .si-invested-card h3 { font-size: 20px; }
 
   .date-title { font-size: 16px; }
   .date-label { font-size: 12px; }

@@ -154,36 +154,28 @@ const Profile = () => {
                   <>
                     <h2>Personal Information</h2>
                     <div className="form-grid">
-                      {/* Name */}
-                      <div className="form-group">
-                        <label>Name</label>
-                        <div className="input-with-icon">
-                          <img src={UserIcon} alt="" className="input-icon" />
-                          <input
-                            type="text"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                          />
+                      {/* Replace the two separate Name and Designation form-groups with: */}
+                      <div className="name-designation-row">
+                        <div className="form-group">
+                          <label>Name</label>
+                          <div className="input-with-icon">
+                            <img src={UserIcon} alt="" className="input-icon" />
+                            <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+                          </div>
+                          {errors.name && <span className="error">{errors.name}</span>}
                         </div>
-                        {errors.name && <span className="error">{errors.name}</span>}
-                      </div>
 
-                      {/* Designation */}
-                      <div className="form-group">
-                        <label>Designation</label>
-                        <div className="input-with-icon">
-                          <img src={DesignationIcon} alt="" className="input-icon" />
-
-                          <input
-                            type="text"
-                            value={designation}
-                            onChange={(e) => setDesignation(e.target.value)}
-                          />
+                        <div className="form-group">
+                          <label>Designation</label>
+                          <div className="input-with-icon">
+                            <img src={DesignationIcon} alt="" className="input-icon" />
+                            <input type="text" value={designation} onChange={(e) => setDesignation(e.target.value)} />
+                          </div>
                         </div>
                       </div>
 
                       {/* Gender */}
-                      <div className="form-group">
+                      <div className="form-group gender-full">
                         <label>Gender</label>
                         <div className="gender-container">
                           {["Male", "Female", "Other"].map((g) => (
