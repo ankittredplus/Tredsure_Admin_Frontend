@@ -162,11 +162,19 @@
 .deals-table-row {
   display: grid;
   grid-template-columns:
-    80px 150px 2fr 1.8fr 1.2fr 1.2fr 1.2fr;
+    100px 200px minmax(220px, 2.7fr)
+    minmax(180px, 2.4fr)
+    minmax(150px, 2.2fr)
+    minmax(150px, 2.2fr)
+    minmax(150px, 2fr);
   padding: 18px 28px;
   align-items: center;
+  column-gap: 16px;
 }
 
+.deals-table-header span {
+  white-space: nowrap;
+}
 .table-inner {
   padding: 0 16px;
 }

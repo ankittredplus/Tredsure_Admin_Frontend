@@ -176,7 +176,7 @@ const VendorDeals = () => {
             </div>
           </div>
 
-          {/* ✅ PAGINATION MOVED INSIDE CARD */}
+          {/* PAGINATION MOVED INSIDE CARD */}
           <div className="deals-pagination">
 
             <div className="pagination-left">
