@@ -253,79 +253,6 @@
   cursor: pointer;
 }
 
-/* .breadcrumb-pill {
-  display: flex;           
-  align-items: center;
-  max-width: 100%;
-  gap: clamp(6px, 1vw, 12px);
-  padding: 0 clamp(10px, 1.5vw, 18px);
-  height: clamp(32px, 4vw, 40px);
-  line-height: 1;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: linear-gradient(to right, #070811, #11121B);
-  margin: 8px 0 16px 4px;
-  font-size: clamp(11px, 1vw, 14px);
-  overflow: hidden;             
-} */
-
-/* .crumb {
-  display: flex;
-  align-items: center;
-
-  flex: 0 1 auto;                     
-  min-width: 0;                   */
-
-  /* gap: clamp(4px, 0.8vw, 8px);
-
-  font-size: clamp(12px, 1vw, 16px);
-  color: #cbd5e1;
-
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-
-  line-height: 1;
-}
-
-.crumb > * {
-  min-width: 0;                 
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.crumb.active {
-  color: #ffffff;
-}
-
-.crumb-icon {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  opacity: 0.9;
-}
-
-.crumb-arrow {
-  flex-shrink: 0;
-  font-size: 20px;
-  color: #9ca3af;
-}
-
-@media (max-width: 768px) {
-  .crumb {
-    flex: 1;            
-  }
-}
-
-
-@media (min-width: 769px) {
-  .crumb {
-    flex: 0 0 auto;    
-    overflow: visible;  
-  }
-} */
-
 
 /* =========================
    FINANCIAL CARD ISOLATION
@@ -463,5 +390,17 @@
 
   .vendor-card.financial-card .financial-label {
     white-space: normal;
+  }
+}
+
+/* Tablet range → 2x2 layout */
+@media (min-width: 972px) and (max-width: 1199px) {
+  .vendor-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vendor-header-actions button {
+    width: 100%;
   }
 }

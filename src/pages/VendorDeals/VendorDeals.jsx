@@ -116,22 +116,22 @@ const mockDeals = [
 
 const VendorDeals = () => {
   const navigate = useNavigate();
-  const [sortOrder, setSortOrder] = useState("asc"); 
+  const [sortOrder, setSortOrder] = useState("asc");
   const parseDate = (dateStr) => {
-  const [day, month, year] = dateStr.split("/");
-  return new Date(`${year}-${month}-${day}`);
-};
-const sortedDeals = [...mockDeals].sort((a, b) => {
-  const dateA = parseDate(a.date);
-  const dateB = parseDate(b.date);
+    const [day, month, year] = dateStr.split("/");
+    return new Date(`${year}-${month}-${day}`);
+  };
+  const sortedDeals = [...mockDeals].sort((a, b) => {
+    const dateA = parseDate(a.date);
+    const dateB = parseDate(b.date);
 
-  return sortOrder === "asc"
-    ? dateA - dateB
-    : dateB - dateA;
-});
-const toggleSort = () => {
-  setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-};
+    return sortOrder === "asc"
+      ? dateA - dateB
+      : dateB - dateA;
+  });
+  const toggleSort = () => {
+    setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
+  };
   return (
     <div className="vendor-deals-page">
       <div className="vendor-deals-container">
@@ -146,7 +146,7 @@ const toggleSort = () => {
                 <div className="deals-table-header">
                   <span>Sr no.</span>
                   <span className="sortable-header" onClick={toggleSort}>
-                    Date of Deal                   
+                    Date of Deal
                     <img
                       src={SortIcon}
                       alt="sort"
@@ -206,7 +206,7 @@ const toggleSort = () => {
             </div>
 
             <div className="pagination-right">
-               <div className="page-info">50/248</div>
+              <div className="page-info">50/248</div>
             </div>
 
           </div>

@@ -52,8 +52,9 @@
     font-size: 13px;
   }
 }
-.form-group.full {
-  grid-column: span 3;
+
+.vendor-form-grid .form-group.full {
+  grid-column: span 2 !important;
 }
 
 .form-group label {

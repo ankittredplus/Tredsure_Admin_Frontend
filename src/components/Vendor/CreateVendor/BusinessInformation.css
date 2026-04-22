@@ -59,37 +59,33 @@
   right:0;
 }
 
+/* Ultra Mobile + Mobile → 1 column */
 .vendor-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 16px;
   width: 100%;
 }
 
-/* Laptop */
-@media (max-width: 1200px) {
+/* Tablet (768px) → 1 column */
+@media (min-width: 768px) {
   .vendor-form-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Laptop (1024px) → 2 columns */
+@media (min-width: 1024px) {
+  .vendor-form-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
 }
 
-/* Tablet */
-@media (max-width: 900px) {
+/* Desktop+ (1280px+) → 2 columns */
+@media (min-width: 1280px) {
   .vendor-form-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .vendor-form-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-   .form-group.full {
-    grid-column: span 1 !important; 
   }
 }
 /* Wrapper */
@@ -160,13 +156,14 @@
 .vendor-form-grid > * {
   min-width: 0;
 }
-.form-group.full {
-  grid-column: span 2;
+
+.vendor-form-grid .form-group.full {
+  grid-column: span 2 !important;
 }
 
 @media (max-width: 1200px) {
-  .form-group.full {
-    grid-column: span 2;
+.vendor-form-grid .form-group.full {
+    grid-column: span 2 !important;
   }
 }
 
@@ -184,6 +181,7 @@ input[type="number"]::-webkit-inner-spin-button {
 
 /* Firefox */
 input[type="number"] {
+  appearance: textfield;
   -moz-appearance: textfield;
 }
 .vendor-form-card .vendor-form-grid .form-group > label {
@@ -383,7 +381,7 @@ input[type="date"]::-webkit-inner-spin-button {
   height: clamp(42px, 5vw, 52px);
   font-size: clamp(12px, 1.2vw, 14px);
   box-sizing: border-box;
-  padding-top: 56px;
+  padding-top: 0;
 }
 
 .input-with-icon.textarea {
@@ -472,13 +470,13 @@ input[type="date"]::-webkit-inner-spin-button {
   box-sizing:border-box;
 }
 
-.form-group.full {
-  grid-column: span 3;
+.vendor-form-grid .form-group.full {
+  grid-column: span 2 !important;
 }
 
 @media (max-width: 1200px) {
-  .form-group.full {
-    grid-column: span 2;
+.vendor-form-grid .form-group.full {
+    grid-column: span 2 !important;
   }
 }
 

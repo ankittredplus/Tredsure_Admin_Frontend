@@ -5,23 +5,28 @@
   padding: clamp(8px, 2vw, 16px);
   box-sizing: border-box;
 }
+
 .vendor-form-card {
   min-width: 0;
   width: 100%;
 }
-.custom-select{
-  min-width:0;
+
+.custom-select {
+  min-width: 0;
 }
-.form-grid{
-  width:100%;
-  min-width:0;
+
+.form-grid {
+  width: 100%;
+  min-width: 0;
 }
+
 @media (max-width: 900px) {
   .vendor-form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 }
+
 /* GRID */
 .form-grid {
   display: grid;
@@ -29,34 +34,36 @@
   gap: clamp(16px, 2vw, 28px);
   width: 100%;
 }
-.form-grid > * {
+
+.form-grid>* {
   min-width: 0;
 }
-/* Tablet */
-@media (min-width: 600px) {
+
+/* Tablet (768px) → 1 column */
+@media (min-width: 768px) {
   .form-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
-/* Laptop */
+/* Laptop (1024px) → 2 columns */
 @media (min-width: 1024px) {
   .form-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Desktop */
+/* Desktop (1280px) → 2 columns */
 @media (min-width: 1280px) {
   .form-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Large screens */
+/* Large Desktop (1600px) → 3 columns */
 @media (min-width: 1600px) {
   .form-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -98,25 +105,24 @@
   color: #fff;
 }
 
-/* Mobile alignment */
 @media (max-width: 600px) {
-
-  /* .cancel-btn,
-  .submit-btn {
-    width: 100%;
-  } */
-
+  /* buttons full width if needed */
 }
 
-html, body {
+html,
+body {
   overflow-x: auto;
   width: 100%;
-}input,
+}
+
+input,
 select,
 textarea {
   width: 100%;
   max-width: 100%;
-}img {
+}
+
+img {
   max-width: 100%;
   height: auto;
 }

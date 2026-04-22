@@ -25,6 +25,7 @@
   align-items: center;
   justify-content: flex-start;
 }
+
 .upload-section {
   display: flex;
   flex-direction: column;
@@ -114,4 +115,14 @@
     padding: 12px;
     font-size: 12px;
   }
+}
+
+.upload-item.placeholder {
+  color: #aaa;
+  font-size: 16px;
+}
+
+.upload-item.filled {
+  color: #ffffff;
+  font-size: 12px;
 }

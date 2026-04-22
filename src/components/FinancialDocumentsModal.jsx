@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react"; 
+import uploadIcon from "../assets/images/upload.png";
 import "./common/WithdrawalModal/WithdrawalModal.css";
 
 const FinancialDocumentsModal = ({ open, onClose }) => {
@@ -15,6 +16,13 @@ const FinancialDocumentsModal = ({ open, onClose }) => {
     "Company Net Worth Certification",
     "TredSure Score Document",
   ];
+  const [selectedFiles, setSelectedFiles] = useState({});
+  const handleFileChange = (index, file) => {
+    setSelectedFiles((prev) => ({
+      ...prev,
+      [index]: file,
+    }));
+  };
 
   return (
     <div className="withdrawal-overlay" onClick={onClose}>
@@ -29,9 +37,18 @@ const FinancialDocumentsModal = ({ open, onClose }) => {
         <div className="doc-grid">
           {documents.map((doc, index) => (
             <label key={index} className="doc-pill">
-              <input type="file" hidden />
-              <span className="doc-icon">📄</span>
-              <span className="doc-text">{doc}</span>
+              <input
+                type="file"
+                hidden
+                onChange={(e) => handleFileChange(index, e.target.files[0])}
+              />
+              <img src={uploadIcon} alt="upload" className="doc-icon" />
+              <span
+                className={`doc-text ${selectedFiles[index] ? "uploaded" : "placeholder"
+                  }`}
+              >
+                {selectedFiles[index]?.name || doc}
+              </span>
             </label>
           ))}
         </div>

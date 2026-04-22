@@ -1,7 +1,8 @@
 .vendor-page {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   min-width: 0;
 }
 
@@ -35,13 +36,9 @@
 .vendor-table-container {
   width: 100%;
   border-radius: 20px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0.02)
-  );
+  background: none !important;
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.06);
   flex: 1;
   min-height: 0;
   min-width: 0;
@@ -73,17 +70,10 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .vendor-table-header,
+.vendor-table-header,
 .vendor-table-row {
   display: grid;
-  grid-template-columns:
-    60px
-    2.6fr
-    1.2fr
-    2fr
-    1.6fr
-    0.8fr
-    0.8fr
-    120px;
+  grid-template-columns: 60px 1fr 1fr 1fr 1fr 0.6fr 0.6fr 120px;
   align-items: center;
   padding: 10px 20px;
 }
