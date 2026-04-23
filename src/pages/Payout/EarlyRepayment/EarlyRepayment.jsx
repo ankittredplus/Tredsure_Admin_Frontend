@@ -1,4 +1,4 @@
-import "../../Investor/InvestorDetails.css";
+import "@pages/Investor/Shared/InvestorDetails/InvestorDetails.css";
 import "../Repayment/Repayment.css";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";

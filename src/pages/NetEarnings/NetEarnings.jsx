@@ -1,4 +1,4 @@
-import "../Investor/StandardInvestor.css";
+import "../Investor/StandardInvestor/StandardInvestor.css";
 import "./NetEarnings.css";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";

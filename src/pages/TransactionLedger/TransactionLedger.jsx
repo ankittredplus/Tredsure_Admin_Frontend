@@ -1,11 +1,11 @@
-import "../Investor/StandardInvestor.css";
+import "@pages/Investor/StandardInvestor/StandardInvestor.css";
 import { useEffect } from "react";
 import "./TransactionLedger.css";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
-import SearchIcon from "../../assets/images/search.png";
-import SortIcon from "../../assets/images/sort.png";
+import SearchIcon from "@assets/images/search.png";
+import SortIcon from "@assets/images/sort.png";
 
 const TransactionLedger = () => {
   const [txnIdFilter, setTxnIdFilter] = useState("");

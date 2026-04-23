@@ -1,7 +1,7 @@
 import "./Profile.css";
 import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import LoginPassword from "./LoginPassword";
+import LoginPassword from "./LoginPassword/LoginPassword";
 import { UserContext } from "../../context/UserContext";
 import Ankit from "../../assets/images/ankit.png";
 import EditIcon from "../../assets/images/edit.png";

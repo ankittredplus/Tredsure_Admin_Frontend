@@ -1,4 +1,4 @@
-import "../Investor/StandardInvestor.css";
+import "@pages/Investor/StandardInvestor/StandardInvestor.css";
 import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Permission.css";
@@ -6,6 +6,7 @@ import { UserContext } from "../../context/UserContext";
 import SearchIcon from "../../assets/images/search.png";
 import DeleteIcon from "../../assets/images/delete.png";
 import { hasPermission } from "../../utils/hasPermission";
+
 const Permission = () => {
   const navigate = useNavigate();
   const { currentUser, users, deleteUser } = useContext(UserContext);
