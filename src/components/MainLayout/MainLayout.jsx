@@ -1,9 +1,9 @@
-import "./MainLayout.css";
-import Navbar from "./Navbar/Navbar";
-import Sidebar from "./Sidebar/Sidebar";
-import { Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
-import GlobalModalHandler from "./GlobalModalHandler";
+import { Outlet, useLocation } from "react-router-dom";
+import "./MainLayout.css";
+import Navbar from "../Navbar/Navbar";
+import Sidebar from "../Sidebar/Sidebar";
+import GlobalModalHandler from "@/components/MainLayout/GlobalModalHandler";
 
 const MainLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);

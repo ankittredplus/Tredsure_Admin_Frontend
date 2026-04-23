@@ -83,10 +83,6 @@
   padding: 0;
 }
 
-.vendor-deals-card {
-  width: 100%;
-}
-
 .deals-table {
   width: 100%;
   min-width: 0;
@@ -146,11 +142,19 @@
   padding: 18px 0;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
   border: 2px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
 }
 
-/* Scroll wrapper for mobile */
+.vendor-deals-card {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
 .table-scroll {
+  flex: 1;
   overflow-x: auto;
+  overflow-y: auto;
 }
 
 .deals-table {
@@ -306,4 +310,31 @@
   border-radius: 10px;
   color: #ffffff;
   outline: none;
+}
+
+
+/* ===================== SCROLLBAR ===================== */
+
+.table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.05);
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
 }

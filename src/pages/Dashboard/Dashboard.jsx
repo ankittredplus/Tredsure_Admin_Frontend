@@ -6,7 +6,7 @@ import Finacial from "../../assets/images/dash_finacial.png";
 import Invester from "../../assets/images/dash_invest.png";
 import Calender from "../../assets/images/dash_calander.png";
 import Ankit from "../../assets/images/ankit.png";
-import FilterDropdown from "../../components/FilterDropdown";
+import FilterDropdown from "../../components/common/FilterDropdown/FilterDropdown";
 import AverageDealRatio from "../../components/Charts/AverageDealRatio";
 import BusinessGrowthChart from "../../components/Charts/BusinessGrowthChart";
 import InvestorAcquisition from "../../components/Charts/InvestorAcquisition";

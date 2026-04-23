@@ -1,7 +1,7 @@
 import React from "react";
 import { FiX, FiFileText } from "react-icons/fi";
 import "./FinancialFilesModal.css";
-import DownloadIcon from "../../assets/images/download.png";
+import DownloadIcon from "@assets/images/download.png";
 const mockFiles = [
   "Company/Factory Photographs",
   "Authorized Person Photo",

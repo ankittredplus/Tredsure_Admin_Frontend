@@ -159,7 +159,12 @@ const Profile = () => {
                         <div className="form-group">
                           <label>Name</label>
                           <div className="input-with-icon">
-                            <img src={UserIcon} alt="" className="input-icon" />
+                            <img
+                              src={UserIcon}
+                              style={{ filter: "brightness(0) invert(1)" }}
+                              alt=""
+                              className="input-icon"
+                            />
                             <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
                           </div>
                           {errors.name && <span className="error">{errors.name}</span>}
@@ -168,7 +173,7 @@ const Profile = () => {
                         <div className="form-group">
                           <label>Designation</label>
                           <div className="input-with-icon">
-                            <img src={DesignationIcon} alt="" className="input-icon" />
+                            <img src={DesignationIcon} style={{ filter: "brightness(0) invert(1)" }}  alt="" className="input-icon" />
                             <input type="text" value={designation} onChange={(e) => setDesignation(e.target.value)} />
                           </div>
                         </div>
@@ -198,7 +203,7 @@ const Profile = () => {
                         <label>Mail Id</label>
 
                         <div className="input-with-icon">
-                          <img src={MailIcon} alt="" className="input-icon" />
+                          <img src={MailIcon} style={{ filter: "brightness(0) invert(1)" }}  alt="" className="input-icon" />
 
                           <input
                             type="email"

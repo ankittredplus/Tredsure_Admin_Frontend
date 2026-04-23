@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import StandardInvestor from "./pages/Investor/StandardInvestor";
-import MainLayout from "./components/MainLayout";
+import MainLayout from "./components/MainLayout/MainLayout";
 import NotificationPage from "./pages/Notification/NotificationPage";
 import VendorDetails from "./pages/VendorDetails/VendorDetails";
 import VendorDeals from "./pages/VendorDeals/VendorDeals";

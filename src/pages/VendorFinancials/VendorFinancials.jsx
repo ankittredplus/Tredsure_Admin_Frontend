@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { useParams } from "react-router-dom";
 import { FiEye } from "react-icons/fi";
 import "./VendorFinancials.css";
-import FinancialFilesModal from "../../components/Vendor/FinancialFilesModal";
-import DownloadIcon from "../../assets/images/download.png";
+import FinancialFilesModal from "@components/Vendor/Modals/FinancialFilesModal/FinancialFilesModal";
+import DownloadIcon from "@assets/images/download.png";
 
 const mockData = [
   {
@@ -58,52 +58,52 @@ const VendorFinancials = () => {
   return (
     <div className="vendor-financials-page">
 
-<div className="financials-wrapper">
+      <div className="financials-wrapper">
 
-  <div className="financials-row">
+        <div className="financials-row">
 
-    {/* TABLE (80%) */}
-    <div className="vendor-financials-table">
-      <div className="financials-table-header">
-        <span>Sr no.</span>
-        <span>Category</span>
-        <span>Files</span>
-        <span>Status</span>
-        <span>Updated date</span>
-        <span>Action</span>
-      </div>
+          {/* TABLE (80%) */}
+          <div className="vendor-financials-table">
+            <div className="financials-table-header">
+              <span>Sr no.</span>
+              <span>Category</span>
+              <span>Files</span>
+              <span>Status</span>
+              <span>Updated date</span>
+              <span>Action</span>
+            </div>
 
-      {mockData.map((row) => (
-        <div key={row.id} className="financials-table-row">
-          <span>{String(row.id).padStart(2, "0")}</span>
-          <span>{row.category}</span>
-          <span>{row.files}</span>
-          <span>{row.status}</span>
-          <span>{row.updated}</span>
+            {mockData.map((row) => (
+              <div key={row.id} className="financials-table-row">
+                <span>{String(row.id).padStart(2, "0")}</span>
+                <span>{row.category}</span>
+                <span>{row.files}</span>
+                <span>{row.status}</span>
+                <span>{row.updated}</span>
 
-          <span className="action-icons">
-            <FiEye
-              onClick={() => {
-                setActiveCategory(row.category);
-                setOpenFiles(true);
-              }}
-            />
-            <img src={DownloadIcon} alt="download" className="download-icon" />
-          </span>
+                <span className="action-icons">
+                  <FiEye
+                    onClick={() => {
+                      setActiveCategory(row.category);
+                      setOpenFiles(true);
+                    }}
+                  />
+                  <img src={DownloadIcon} alt="download" className="download-icon" />
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* BUTTON (20%) */}
+          <div className="quick-note-container">
+            <button className="quick-note-btn">
+              Send a Quick Note
+            </button>
+          </div>
+
         </div>
-      ))}
-    </div>
 
-    {/* BUTTON (20%) */}
-    <div className="quick-note-container">
-      <button className="quick-note-btn">
-        Send a Quick Note
-      </button>
-    </div>
-
-  </div>
-
-</div>
+      </div>
 
       <FinancialFilesModal
         open={openFiles}

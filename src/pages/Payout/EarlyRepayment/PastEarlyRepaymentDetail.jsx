@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../Repayment/RepaymentDetail.css";
 import ArrowDown from "../../../assets/images/arrowdown.png";
-import WithdrawalModal from "../../../components/Vendor/WithdrawalModal";
+import WithdrawalModal from "../../../components/Vendor/Modals/WithdrawalModal/WithdrawalModal";
 
 const PastEarlyRepaymentDetail = () => {
     const [open, setOpen] = useState(false);

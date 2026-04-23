@@ -1,6 +1,6 @@
 import React, { useState } from "react"; 
-import uploadIcon from "../assets/images/upload.png";
-import "./common/WithdrawalModal/WithdrawalModal.css";
+import uploadIcon from "@assets/images/upload.png";
+import "@components/common/WithdrawalModal/WithdrawalModal.css";
 
 const FinancialDocumentsModal = ({ open, onClose }) => {
   if (!open) return null;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import CreateUserModal from "./common/CreateUserModal/CreateUserModal";
+import CreateUserModal from "@components/common/CreateUserModal/CreateUserModal";
 
 const GlobalModalHandler = () => {
   const [showModal, setShowModal] = useState(false);

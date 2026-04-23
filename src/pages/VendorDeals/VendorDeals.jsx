@@ -112,10 +112,39 @@ const mockDeals = [
     soldAmount: "₹90,00,000",
     unsoldAmount: "₹20,00,000",
   },
+  {
+    id: 13,
+    date: "03/06/2025",
+    invoiceBy: "ICICI Bank",
+    invoiceNo: "REL/VTPL/568/2024",
+    dealAmount: "₹1,56,00,000",
+    soldAmount: "₹90,56,000",
+    unsoldAmount: "₹20,89,000",
+  },
+  {
+    id: 14,
+    date: "03/03/2026",
+    invoiceBy: "ICICI Bank",
+    invoiceNo: "REL/VTPL/512/2024",
+    dealAmount: "₹1,69,00,000",
+    soldAmount: "₹90,69,000",
+    unsoldAmount: "69,00,000",
+  },
+  {
+    id: 15,
+    date: "25/03/2026",
+    invoiceBy: "ICICI Bank",
+    invoiceNo: "REL/VTPL/896/2024",
+    dealAmount: "₹69,10,00,000",
+    soldAmount: "96,00,000",
+    unsoldAmount: "₹20,56,000",
+  },
 ];
 
 const VendorDeals = () => {
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   const [sortOrder, setSortOrder] = useState("asc");
   const parseDate = (dateStr) => {
     const [day, month, year] = dateStr.split("/");
@@ -129,6 +158,10 @@ const VendorDeals = () => {
       ? dateA - dateB
       : dateB - dateA;
   });
+  const totalItems = sortedDeals.length;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+  const paginatedDeals = sortedDeals.slice(startIndex, endIndex);
   const toggleSort = () => {
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
@@ -160,7 +193,7 @@ const VendorDeals = () => {
                   <span className="text-right">Unsold Amount</span>
                 </div>
 
-                {sortedDeals.map((deal) => (
+                {paginatedDeals.map((deal) => (
                   <div key={deal.id} className="deals-table-row">
                     <span>{String(deal.id).padStart(2, "0")}</span>
                     <span>{deal.date}</span>
@@ -177,38 +210,30 @@ const VendorDeals = () => {
           </div>
 
           {/* PAGINATION MOVED INSIDE CARD */}
-          <div className="deals-pagination">
-
-            <div className="pagination-left">
-              <button className="icon-btn">«</button>
-              <button className="icon-btn">‹</button>
-
-              <div className="pages">
-                <span className="active">1</span>
-                <span>2</span>
-                <span>3</span>
-                <span>…</span>
-                <span>5</span>
+          <div className="si-pagination">
+            <div className="si-pagination-left">
+              <div className="pagination-controls">
+                <button className="page-btn">«</button>
+                <button className="page-btn" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>‹</button>
+                <span className="page-number active">{currentPage}</span>
+                <button className="page-btn" onClick={() => setCurrentPage((p) => endIndex < totalItems ? p + 1 : p)}>›</button>
+                <button className="page-btn">»</button>
               </div>
 
-              <button className="icon-btn">›</button>
-              <button className="icon-btn">»</button>
-
               <div className="items-per-page">
-                <select>
-                  <option>25</option>
-                  <option>50</option>
-                  <option>100</option>
+                <select value={itemsPerPage} onChange={(e) => { setItemsPerPage(Number(e.target.value)); setCurrentPage(1); }}>
+                  <option value={50}>50</option>
+                  <option value={30}>30</option>
+                  <option value={20}>20</option>
+                  <option value={10}>10</option>
                 </select>
                 <span>Items Per Page</span>
               </div>
-
             </div>
 
-            <div className="pagination-right">
-              <div className="page-info">50/248</div>
+            <div className="page-counter">
+              {endIndex}/{totalItems}
             </div>
-
           </div>
 
         </div>

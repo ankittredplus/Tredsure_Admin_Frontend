@@ -1,9 +1,9 @@
 import "./VendorDetails.css";
 import React, { useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import FinancialYearModal from "../../components/Vendor/FinancialYearModal";
-import WithdrawalModal from "../../components/Vendor/WithdrawalModal";
-import FinancialDocumentsModal from "../../components/FinancialDocumentsModal";
+import FinancialYearModal from "@components/Vendor/Modals/FinancialYearModal/FinancialYearModal";
+import WithdrawalModal from "@components/Vendor/Modals/WithdrawalModal/WithdrawalModal";
+import FinancialDocumentsModal from "@components/Vendor/Modals/FinancialDocumentsModal/FinancialDocumentsModal";
 import InfoRow from "./InfoRow";
 
 const VendorDetails = () => {

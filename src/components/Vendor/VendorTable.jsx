@@ -171,7 +171,7 @@ const mockData = [
     contact: "+91 9654321876",
     liveDeal: "02",
     totalDeal: "36",
-  },  
+  },
   {
     vendorName: "ReNew Energy Global",
     vendorCode: "VNRK1013",
@@ -195,7 +195,7 @@ const mockData = [
     contact: "+91 9654321876",
     liveDeal: "02",
     totalDeal: "36",
-  },  
+  },
   {
     vendorName: "ReNew Energy Global",
     vendorCode: "VNRK1013",
@@ -235,7 +235,7 @@ const VendorTable = () => {
     authorizedPerson: "",
     contact: "",
   });
-  
+
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(15);
 
@@ -254,114 +254,114 @@ const VendorTable = () => {
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
   const sortedData = [...filteredData].sort((a, b) => {
-  const nameA = a.vendorName.toLowerCase();
-  const nameB = b.vendorName.toLowerCase();
+    const nameA = a.vendorName.toLowerCase();
+    const nameB = b.vendorName.toLowerCase();
 
-  if (sortOrder === "asc") {
-    return nameA.localeCompare(nameB);
-  } else {
-    return nameB.localeCompare(nameA);
-  }
-});
+    if (sortOrder === "asc") {
+      return nameA.localeCompare(nameB);
+    } else {
+      return nameB.localeCompare(nameA);
+    }
+  });
   const paginatedData = sortedData.slice(startIndex, endIndex);
 
   const handleDeleteVendor = (code) => {
     setVendors((prev) => prev.filter((v) => v.vendorCode !== code));
   };
 
-return (
-  <div className="standard-investor-page">
-    <div className="page-wrapper">
+  return (
+    <div className="standard-investor-page">
+      <div className="page-wrapper">
 
-      {/* TABLE SCROLL WRAPPER — only this scrolls */}
-      <div className="si-table-scroll-outer">
-        <div className="si-table-card">
-          <div className="si-table-inner">   
-          <table>
-            <thead>
-              <VendorTableHeader
-                filters={filters}
-                onFilterChange={handleFilterChange}
-                sortOrder={sortOrder}
-                toggleSort={toggleSort}
-              />
-            </thead>
-            <tbody>
-              {paginatedData.map((row, index) => (
-                <VendorTableRow
-                  key={row.vendorCode}
-                  data={row}
-                  index={startIndex + index}
-                  onDelete={handleDeleteVendor}
-                />
-              ))}
-            </tbody>
-          </table>
+        {/* TABLE SCROLL WRAPPER — only this scrolls */}
+        <div className="si-table-scroll-outer">
+          <div className="si-table-card">
+            <div className="si-table-inner">
+              <table>
+                <thead>
+                  <VendorTableHeader
+                    filters={filters}
+                    onFilterChange={handleFilterChange}
+                    sortOrder={sortOrder}
+                    toggleSort={toggleSort}
+                  />
+                </thead>
+                <tbody>
+                  {paginatedData.map((row, index) => (
+                    <VendorTableRow
+                      key={row.vendorCode}
+                      data={row}
+                      index={startIndex + index}
+                      onDelete={handleDeleteVendor}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="si-pagination">
-        {/* LEFT SIDE WRAPPER */}
-      <div className="si-pagination-left"> 
+        <div className="si-pagination">
+          {/* LEFT SIDE WRAPPER */}
+          <div className="si-pagination-left">
 
-        <div className="pagination-controls">
-          <button className="page-btn">«</button>
+            <div className="pagination-controls">
+              <button className="page-btn">«</button>
 
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) => Math.max(1, p - 1))
-            }
-          >
-            ‹
-          </button>
+              <button
+                className="page-btn"
+                onClick={() =>
+                  setCurrentPage((p) => Math.max(1, p - 1))
+                }
+              >
+                ‹
+              </button>
 
-          <span className="page-number active">
-            {currentPage}
-          </span>
+              <span className="page-number active">
+                {currentPage}
+              </span>
 
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) =>
-                endIndex < totalItems ? p + 1 : p
-              )
-            }
-          >
-            ›
-          </button>
+              <button
+                className="page-btn"
+                onClick={() =>
+                  setCurrentPage((p) =>
+                    endIndex < totalItems ? p + 1 : p
+                  )
+                }
+              >
+                ›
+              </button>
 
-          <button className="page-btn">»</button>
+              <button className="page-btn">»</button>
+            </div>
+
+            <div className="items-per-page">
+              <select
+                value={itemsPerPage}
+                onChange={(e) => {
+                  setItemsPerPage(Number(e.target.value));
+                  setCurrentPage(1);
+                }}
+              >
+                <option value={50}>50</option>
+                <option value={30}>30</option>
+                <option value={20}>20</option>
+                <option value={10}>10</option>
+              </select>
+              <span>Items Per Page</span>
+            </div>
+
+          </div>
+
+          {/* RIGHT SIDE WRAPPER */}
+          <div className="page-counter">
+            {endIndex}/{totalItems}
+          </div>
         </div>
 
-        <div className="items-per-page">
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={50}>50</option>
-            <option value={30}>30</option>
-            <option value={20}>20</option>
-            <option value={10}>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-        
       </div>
-
-      {/* RIGHT SIDE WRAPPER */}
-        <div className="page-counter">
-          {endIndex}/{totalItems}
-        </div>
-      </div>
-
     </div>
-  </div>
-);
+  );
 };
 
 export default VendorTable;
