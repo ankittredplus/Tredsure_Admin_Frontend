@@ -9,8 +9,9 @@ import SortIcon from "@assets/images/sort.png";
 import EditIcon from "@assets/images/edit.png";
 import DeleteIcon from "@assets/images/delete.png";
 import InvestorIcon from "@assets/images/investorIcon.png";
+import DownwardArrow from "@assets/images/downwardarrow.png"
 
-const StandardInvestor = () => {
+const MasterInvestor = () => {
   const [showReferralModal, setShowReferralModal] = useState(false);
   const [search, setSearch] = useState("");
   const [selectedPerson, setSelectedPerson] = useState(null);
@@ -35,7 +36,7 @@ const StandardInvestor = () => {
         popoverRef.current &&
         !popoverRef.current.contains(event.target)
       ) {
-        setShowReferralModal(false); // 🔥 close modal
+        setShowReferralModal(false);
       }
     };
 
@@ -226,7 +227,6 @@ const StandardInvestor = () => {
     let val1 = a[sortField];
     let val2 = b[sortField];
 
-    // 👉 Handle currency fields
     if (
       sortField === "portfolioAmount" ||
       sortField === "masterCommission" ||
@@ -236,7 +236,6 @@ const StandardInvestor = () => {
       val2 = getNumericValue(val2);
     }
 
-    // 👉 Handle string (Master Name)
     if (sortField === "masterName") {
       return sortOrder === "asc"
         ? val1.localeCompare(val2)
@@ -287,6 +286,7 @@ const StandardInvestor = () => {
 
   return (
     <div className="standard-investor-page">
+
       {/* HEADER */}
       <div className="si-header">
         <div className="si-left">
@@ -310,6 +310,7 @@ const StandardInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
+                <img src={DownwardArrow} alt="" className="date-input-icon" />
               </div>
             </div>
 
@@ -322,6 +323,7 @@ const StandardInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
+                <img src={DownwardArrow} alt="" className="date-input-icon" />
               </div>
             </div>
 
@@ -329,157 +331,174 @@ const StandardInvestor = () => {
         </div>
       </div>
 
-      {/* TABLE */}
-      <div className="si-table-card">
-        <table>
-          <thead>
-            <tr className="th-row">
-              <th>
-                <div className="th-content">
-                  <span>Sr no.</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
+      {/* TABLE + PAGINATION */}
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
 
-              <th className="sortable" onClick={() => toggleSort("masterName")}>
-                <div className="th-content sortable-header">
-                  <span>Master Name</span>
-                  <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
-                </div>
-              </th>
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card">
+                <table>
+                  <thead>
+                    <tr className="th-row">
+                      <th>
+                        <div className="th-content">
+                          <span>Sr no.</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
 
-              <th className="sortable" onClick={() => toggleSort("portfolioAmount")}>
-                <div className="th-content sortable-header">
-                  <span>Portfolio Amount</span>
-                  <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
-                </div>
-              </th>
+                      <th className="sortable" onClick={() => toggleSort("masterName")}>
+                        <div className="th-content sortable-header">
+                          <span>Master Name</span>
+                          <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
+                        </div>
+                      </th>
 
-              <th className="sortable" onClick={() => toggleSort("masterCommission")}>
-                <div className="th-content sortable-header">
-                  <span>Master Commission</span>
-                  <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
-                </div>
-              </th>
+                      <th className="sortable" onClick={() => toggleSort("portfolioAmount")}>
+                        <div className="th-content sortable-header">
+                          <span>Portfolio Amount</span>
+                          <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
+                        </div>
+                      </th>
 
-              <th className="sortable" onClick={() => toggleSort("platformFee")}>
-                <div className="th-content sortable-header">
-                  <span>Platform Fee</span>
-                  <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
-                </div>
-              </th>
-              <th>
-                <div className="th-content">
-                  <span>Total Investors</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
+                      <th className="sortable" onClick={() => toggleSort("masterCommission")}>
+                        <div className="th-content sortable-header">
+                          <span>Master Commission</span>
+                          <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
+                        </div>
+                      </th>
 
-              <th>
-                <div className="th-content">
-                  <span>Total TDS</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
+                      <th className="sortable" onClick={() => toggleSort("platformFee")}>
+                        <div className="th-content sortable-header">
+                          <span>Platform Fee</span>
+                          <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
+                        </div>
+                      </th>
+                      <th>
+                        <div className="th-content">
+                          <span>Total Investors</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
 
-              <th>
-                <div className="th-content">
-                  <span>Contact Number</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
+                      <th>
+                        <div className="th-content">
+                          <span>Total TDS</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
 
-              <th>
-                <div className="th-content">
-                  <span>Action</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
-            </tr>
-          </thead>
+                      <th>
+                        <div className="th-content">
+                          <span>Contact Number</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
 
-          <tbody>
-            {paginatedInvestors.map((item, i) => (
-              <tr key={i}>
-                <td>{item.srNo}</td>
+                      <th>
+                        <div className="th-content">
+                          <span>Action</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
 
-                <td className="investor-link">
-                  {item.masterName}
-                </td>
+                  <tbody>
+                    {paginatedInvestors.map((item, i) => (
+                      <tr key={i}>
+                        <td>{item.srNo}</td>
+                    
+                        <td className="investor-link">
+                          {item.masterName}
+                        </td>
+                    
+                        <td>{item.portfolioAmount}</td>
+                        <td>{item.masterCommission}</td>
+                        <td>{item.platformFee}</td>
+                        <td>{item.totalInvestors}</td>
+                        <td>{item.totalTds}</td>
+                        <td>{item.contactNumber}</td>
+                    
+                        <td className="action-cell">
+                          <img
+                            src={EditIcon}
+                            alt="edit"
+                            className="action-icon"
+                            onClick={() => handleEdit(item)}
+                          />
+                          <span
+                            className="view-icon"
+                            onClick={() => handleView(item)}
+                            style={{ cursor: "pointer" }}
+                          >
+                            👁
+                          </span>
+                          <img
+                            src={DeleteIcon}
+                            alt="delete"
+                            className="action-icon"
+                            onClick={() => handleDelete(item.srNo)}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-                <td>{item.portfolioAmount}</td>
-                <td>{item.masterCommission}</td>
-                <td>{item.platformFee}</td>
-                <td>{item.totalInvestors}</td>
-                <td>{item.totalTds}</td>
-                <td>{item.contactNumber}</td>
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
 
-                <td className="action-cell">
-                  <img
-                    src={EditIcon}
-                    alt="edit"
-                    className="action-icon"
-                    onClick={() => handleEdit(item)}
-                  />
-                  <span
-                    className="view-icon"
-                    onClick={() => handleView(item)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    👁
-                  </span>
-                  <img
-                    src={DeleteIcon}
-                    alt="delete"
-                    className="action-icon"
-                    onClick={() => handleDelete(item.srNo)}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  <div className="pagination-controls">
+                    <button className="page-btn">«</button>
+                    <button
+                      className="page-btn"
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    >
+                      ‹
+                    </button>
+                    <span className="page-number active">{currentPage}</span>
+                    <button
+                      className="page-btn"
+                      onClick={() =>
+                        setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
+                      }
+                    >
+                      ›
+                    </button>
+                    <button className="page-btn">»</button>
+                  </div>
+                    
+                  <div className="items-per-page">
+                    <select
+                      value={itemsPerPage}
+                      onChange={(e) => {
+                        setItemsPerPage(Number(e.target.value));
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <option value={50}>50</option>
+                      <option value={25}>25</option>
+                      <option value={10}>10</option>
+                    </select>
+                    <span>Items Per Page</span>
+                  </div>
+                    
+              </div>
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
+            </div>
+                    
+          </div>
+        </div>
       </div>
 
-      {/* PAGINATION */}
-      <div className="si-pagination">
-        <div className="pagination-controls">
-          <button className="page-btn">«</button>
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-          >
-            ‹
-          </button>
-          <span className="page-number active">{currentPage}</span>
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
-            }
-          >
-            ›
-          </button>
-          <button className="page-btn">»</button>
-        </div>
-        <div className="items-per-page">
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={50}>50</option>
-            <option value={25}>25</option>
-            <option value={10}>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-        <div className="page-counter">
-          {endIndex}/{totalItems}
-        </div>
-      </div>
       {showReferralModal && (
         <div
           ref={popoverRef}
@@ -538,7 +557,7 @@ const StandardInvestor = () => {
             </button>
           </div>
         </div>
-      )}
+      )}     
       {showConfirmModal && (
         <div className="referral-modal" style={{
           position: "fixed",
@@ -591,8 +610,9 @@ const StandardInvestor = () => {
           </div>
         </div>
       )}
+
     </div>
   );
 };
 
-export default StandardInvestor;
+export default MasterInvestor;

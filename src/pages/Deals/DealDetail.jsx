@@ -202,7 +202,7 @@ const DealDetails = () => {
     status: "Success",
     typeOfUser: "Individual",
   },
-];
+  ];
   let dealData = location.state?.deal;
   if (!dealData) {
   let dealData = location.state?.deal;

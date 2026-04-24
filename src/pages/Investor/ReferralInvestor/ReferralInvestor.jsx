@@ -1,21 +1,22 @@
 // ReferralsInvestor.jsx
 import "../Shared/InvestorDetails/InvestorDetails.css";
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import SearchIcon from "@assets/images/search.png";
 import SortIcon from "@assets/images/sort.png";
 import EditIcon from "@assets/images/edit.png";
+import DownwardArrow from "@assets/images/downwardarrow.png"
 
 const ReferralInvestor = () => {
   const navigate = useNavigate();
   const [codeFilter, setCodeFilter] = useState("");
-  const [fromDate, setFromDate] = useState(new Date(2025, 10, 1));
-  const [toDate, setToDate] = useState(new Date(2025, 10, 30));
+  const [fromDate, setFromDate] = useState(new Date(2026, 7, 1));
+  const [toDate, setToDate] = useState(new Date(2026, 10, 15));
   const [sortOrder, setSortOrder] = useState("asc");
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(250);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   const toggleSort = () => {
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
@@ -273,6 +274,25 @@ const ReferralInvestor = () => {
     "₹1 Crore - ₹10 Crore",
     "₹10 Crore & Above"
   ];
+  const userDropdownRef = useRef(null);
+  const investmentDropdownRef = useRef(null);
+  const referralDropdownRef = useRef(null);
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (userDropdownRef.current && !userDropdownRef.current.contains(e.target)) {
+        setUserDropdownOpen(false);
+      }
+      if (investmentDropdownRef.current && !investmentDropdownRef.current.contains(e.target)) {
+        setInvestmentDropdownOpen(false);
+      }
+      if (referralDropdownRef.current && !referralDropdownRef.current.contains(e.target)) {
+        setReferralDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className="standard-investor-page">
@@ -299,6 +319,7 @@ const ReferralInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
+                <img src={DownwardArrow} alt="" className="date-input-icon" />             
               </div>
             </div>
 
@@ -311,6 +332,7 @@ const ReferralInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
+               <img src={DownwardArrow} alt="" className="date-input-icon" />              
               </div>
             </div>
 
@@ -318,7 +340,12 @@ const ReferralInvestor = () => {
         </div>
       </div>
 
-      {/* TABLE */}
+      {/* TABLE+ PAGINATION */}
+        <div className="page-wrapper">
+          <div className="vendor-table-container">
+            <div className="page-wrapper">
+      
+              <div className="si-table-scroll-outer">
       <div className="si-table-card">
         <table>
           <thead>
@@ -381,14 +408,16 @@ const ReferralInvestor = () => {
                 <div className="th-content">
                   <span className="column-title">Total Investment</span>
 
-                  <div className="investment-dropdown">
+                  <div className="investment-dropdown" ref={userDropdownRef}>
                     <div
                       className="dropdown-selected"
                       onClick={() =>
                         setInvestmentDropdownOpen((prev) => !prev)
                       }
                     >
-                      {selectedInvestmentRange || "Select Range"}
+                      <span style={{ color: userTypeFilter ? "#ffffff" : "#aaaaaa", margin:"0"}}>
+                        {userTypeFilter || "Select"}
+                      </span>
                       <span className={`arrow ${investmentDropdownOpen ? "rotate" : ""}`}>
                         ⌄
                       </span>
@@ -520,9 +549,11 @@ const ReferralInvestor = () => {
           </tbody>
         </table>
       </div>
-
-      {/* PAGINATION */}
+              </div>
+      
       <div className="si-pagination">
+        {/* LEFT SIDE WRAPPER */}
+          <div className="si-pagination-left">  
         <div className="pagination-controls">
           <button className="page-btn">«</button>
           <button
@@ -556,10 +587,17 @@ const ReferralInvestor = () => {
           </select>
           <span>Items Per Page</span>
         </div>
+        </div>
+      
+        {/* RIGHT SIDE WRAPPER */}
         <div className="page-counter">
           {endIndex}/{totalItems}
         </div>
       </div>
+      
+            </div>
+          </div>
+        </div>
     </div>
   );
 };

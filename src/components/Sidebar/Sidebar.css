@@ -162,13 +162,13 @@ display:none;
   object-fit: contain;
   display: block;
 }
-.arrow-icon {
+.sidebar-arrow-icon {
     width: 15px;
     height: 30px;
     flex-shrink: 0;
     margin-left: auto;  
 }
-.arrow-line-icon {
+.sidebar-arrow-line-icon {
     width: 12px;
     height: 12px;
     object-fit: contain;
@@ -190,7 +190,7 @@ display:none;
 }
 
 
-.arrow {
+.sidebar-arrow {
     font-size: 10px;
     color: #c5c6c7;
 }
@@ -296,7 +296,7 @@ display:none;
         margin-bottom: 15px;
     }
 
-    .arrow-line-icon {
+    .sidebar-arrow-line-icon {
         width: 10px;
         height: 10px;
     }

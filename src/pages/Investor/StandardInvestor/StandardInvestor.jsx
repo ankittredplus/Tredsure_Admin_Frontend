@@ -1,20 +1,22 @@
 // StandardInvestor.jsx
 import "./StandardInvestor.css";
+import "@components/Vendor/vendor.css"
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import SearchIcon from "@assets/images/search.png";
 import SortIcon from "@assets/images/sort.png";
 import EditIcon from "@assets/images/edit.png";
+import DownwardArrow from "@assets/images/downwardarrow.png"
 
 const StandardInvestor = () => {
   const navigate = useNavigate();
-  const [fromDate, setFromDate] = useState(new Date(2025, 10, 1));
-  const [toDate, setToDate] = useState(new Date(2025, 10, 30));
+  const [fromDate, setFromDate] = useState(new Date(2026, 7, 1));
+  const [toDate, setToDate] = useState(new Date(2026, 10, 1));
   const [sortOrder, setSortOrder] = useState("asc");
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(250);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   const toggleSort = () => {
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
@@ -42,7 +44,20 @@ const StandardInvestor = () => {
     { srNo: "13", name: "Suresh Yadav", joiningDate: "02/11/2025", dealsInvested: 90, totalInvestment: "₹4,50,900.90", panCard: "MSTPY6677M", typeOfUser: "NRI", referralEarnings: "1,75,000" },
     { srNo: "14", name: "Kavita Shah", joiningDate: "15/11/2025", dealsInvested: 75, totalInvestment: "₹3,10,300.30", panCard: "NTUPK8899N", typeOfUser: "Company", referralEarnings: "1,20,000" },
     { srNo: "15", name: "Deepak Choudhary", joiningDate: "28/11/2025", dealsInvested: 145, totalInvestment: "₹6,95,450.45", panCard: "OPVPC0011O", typeOfUser: "Individual", referralEarnings: "2,50,000" },
+    { srNo: "16", name: "Farhan Qureshi", joiningDate: "03/12/2025", dealsInvested: 55, totalInvestment: "₹98,500.00", panCard: "PQRFQ1234P", typeOfUser: "NRI", referralEarnings: "45,000" },
+    { srNo: "17", name: "Geeta Pillai", joiningDate: "09/12/2025", dealsInvested: 210, totalInvestment: "₹32,00,000.00", panCard: "QSTGP5678Q", typeOfUser: "Company", referralEarnings: "8,75,000" },
+    { srNo: "18", name: "Harish Malhotra", joiningDate: "14/12/2025", dealsInvested: 40, totalInvestment: "₹1,85,000.00", panCard: "RTUHM9012R", typeOfUser: "Individual", referralEarnings: "30,000" },
+    { srNo: "19", name: "Isha Trivedi", joiningDate: "20/12/2025", dealsInvested: 170, totalInvestment: "₹9,60,750.00", panCard: "SUVIT3456S", typeOfUser: "NRI", referralEarnings: "3,90,000" },
+    { srNo: "20", name: "Jayesh Bhatt", joiningDate: "26/12/2025", dealsInvested: 88, totalInvestment: "₹4,25,200.00", panCard: "TVWJB7890T", typeOfUser: "Company", referralEarnings: "1,65,000" },
+    { srNo: "21", name: "Komal Rastogi", joiningDate: "02/01/2026", dealsInvested: 35, totalInvestment: "₹75,000.00", panCard: "UWXKR1122U", typeOfUser: "Individual", referralEarnings: "18,000" },
+    { srNo: "22", name: "Lokesh Pandey", joiningDate: "08/01/2026", dealsInvested: 195, totalInvestment: "₹55,00,000.00", panCard: "VXYLP3344V", typeOfUser: "Company", referralEarnings: "12,00,000" },
+    { srNo: "23", name: "Madhuri Shetty", joiningDate: "15/01/2026", dealsInvested: 65, totalInvestment: "₹2,95,600.00", panCard: "WYZMSK5566W", typeOfUser: "Individual", referralEarnings: "85,000" },
+    { srNo: "24", name: "Nitin Agarwal", joiningDate: "21/01/2026", dealsInvested: 150, totalInvestment: "₹7,80,000.00", panCard: "XAZNA7788X", typeOfUser: "NRI", referralEarnings: "3,10,000" },
+    { srNo: "25", name: "Omprakash Tiwari", joiningDate: "28/01/2026", dealsInvested: 42, totalInvestment: "₹1,10,250.00", panCard: "YBAOT9900Y", typeOfUser: "Individual", referralEarnings: "22,000" },
+    { srNo: "26", name: "Pallavi Kulkarni", joiningDate: "04/02/2026", dealsInvested: 175, totalInvestment: "₹1,20,00,000.00", panCard: "ZCBPK0011Z", typeOfUser: "Company", referralEarnings: "18,50,000" },
+    { srNo: "27", name: "Qadir Shaikh", joiningDate: "11/02/2026", dealsInvested: 78, totalInvestment: "₹3,45,900.00", panCard: "ADCQS2233A", typeOfUser: "NRI", referralEarnings: "1,40,000" },
   ];
+
   const getNumericValue = (value) => {
     return parseFloat(value.replace(/[₹,]/g, ""));
   };
@@ -134,6 +149,25 @@ const StandardInvestor = () => {
     "₹1 Crore - ₹10 Crore",
     "₹10 Crore & Above"
   ];
+  const userDropdownRef = useRef(null);
+  const investmentDropdownRef = useRef(null);
+  const referralDropdownRef = useRef(null);
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (userDropdownRef.current && !userDropdownRef.current.contains(e.target)) {
+        setUserDropdownOpen(false);
+      }
+      if (investmentDropdownRef.current && !investmentDropdownRef.current.contains(e.target)) {
+        setInvestmentDropdownOpen(false);
+      }
+      if (referralDropdownRef.current && !referralDropdownRef.current.contains(e.target)) {
+        setReferralDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className="standard-investor-page">
@@ -144,7 +178,7 @@ const StandardInvestor = () => {
         <div className="si-left">
           <div className="si-invested-card">
             <span>Live Invested Amt.</span>
-            <h3>₹89,50,000</h3>
+            <h3 style={{ fontSize: "24px" }}>₹89,50,000</h3>
           </div>
         </div>
 
@@ -164,6 +198,7 @@ const StandardInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
+                <img src={DownwardArrow} alt="" className="date-input-icon" />
               </div>
             </div>
 
@@ -176,6 +211,7 @@ const StandardInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
+                <img src={DownwardArrow} alt="" className="date-input-icon" />
               </div>
             </div>
 
@@ -184,261 +220,276 @@ const StandardInvestor = () => {
 
       </div>
 
-      {/* TABLE */}
-      <div className="si-table-scroll-outer">
-        <div className="si-table-card">
-          <table>
-            <thead>
-              <tr className="th-row">
-                <th>
-                  <div className="th-content">
-                    <span>Sr no.</span>
-                    <div className="th-spacer"></div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span>Investors Name</span>
-                    <div className="filter-input-wrapper">
-                      <img src={SearchIcon} className="filter-icon" alt="Search" />
-                      <input
-                        className="table-filter"
-                        placeholder="Investor name"
-                        value={nameFilter}
-                        onChange={(e) => setNameFilter(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                </th>
-                <th className="sortable" onClick={toggleSort}>
-                  <div className="th-content">
-                    <span className="th-label">
-                      Joining date
-                      <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
-                    </span>
-                    <div className="th-spacer"></div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span>Deals Invested</span>
-                    <div className="th-spacer"></div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span className="column-title">Total Investment</span>
+      {/* TABLE + PAGINATION */}
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
 
-                    <div className="investment-dropdown">
-                      <div
-                        className="dropdown-selected"
-                        onClick={() =>
-                          setInvestmentDropdownOpen((prev) => !prev)
-                        }
-                      >
-                        {selectedInvestmentRange || "Select Range"}
-                        <span className={`arrow ${investmentDropdownOpen ? "rotate" : ""}`}>
-                          ⌄
-                        </span>
-                      </div>
-
-                      {investmentDropdownOpen && (
-                        <div className="investment-popup">
-                          {investmentRanges.map((range) => (
-                            <div
-                              key={range}
-                              className={`investment-item ${selectedInvestmentRange === range ? "active" : ""
-                                }`}
-                              onClick={() => {
-                                setSelectedInvestmentRange(range);
-                                setInvestmentDropdownOpen(false);
-                              }}
-                            >
-                              {range}
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card">
+                <div className="si-table-inner">
+                  <table>
+                    <thead>
+                      <tr className="th-row">
+                        <th>
+                          <div className="th-content">
+                            <span>Sr no.</span>
+                            <div className="th-spacer"></div>
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span>Investors Name</span>
+                            <div className="filter-input-wrapper">
+                              <img src={SearchIcon} className="filter-icon" alt="Search" />
+                              <input
+                                className="table-filter"
+                                placeholder="Investor name"
+                                value={nameFilter}
+                                onChange={(e) => setNameFilter(e.target.value)}
+                              />
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span>PAN card</span>
-                    <div className="filter-input-wrapper">
-                      <img src={SearchIcon} className="filter-icon" alt="Search" />
-                      <input
-                        className="table-filter"
-                        placeholder="PAN card"
-                        value={panFilter}
-                        onChange={(e) => setPanFilter(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span className="column-title">Type of User</span>
-
-                    <div className="investment-dropdown">
-                      <div
-                        className="dropdown-selected"
-                        onClick={() => setUserDropdownOpen((prev) => !prev)}
-                      >
-                        {userTypeFilter || "Select"}
-                        <span className={`arrow ${userDropdownOpen ? "rotate" : ""}`}>
-                          ⌄
-                        </span>
-                      </div>
-
-                      {userDropdownOpen && (
-                        <div className="investment-popup">
-                          {["Individual", "Company", "NRI"].map((type) => (
-                            <div
-                              key={type}
-                              className={`investment-item ${userTypeFilter === type ? "active" : ""
-                                }`}
-                              onClick={() => {
-                                setUserTypeFilter(type);
-                                setUserDropdownOpen(false);
-                              }}
-                            >
-                              {type}
+                          </div>
+                        </th>
+                        <th className="sortable" onClick={toggleSort}>
+                          <div className="th-content">
+                            <span className="th-label">
+                              Joining date
+                              <img src={SortIcon} alt="sort" className={`sort-img ${sortOrder}`} />
+                            </span>
+                            <div className="th-spacer"></div>
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span>Deals Invested</span>
+                            <div className="th-spacer"></div>
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span className="column-title" style={{color:"#ffffff" }}>Total Investment</span>
+                            <div className="investment-dropdown" ref={investmentDropdownRef}>
+                              <div
+                                className="dropdown-selected"
+                                onClick={() =>
+                                  setInvestmentDropdownOpen((prev) => !prev)
+                                }
+                              >
+                                <span style={{ color: selectedInvestmentRange ? "#ffffff" : "#aaaaaa", margin:"0"}}>
+                                  {selectedInvestmentRange || "Select Range"}
+                                </span>
+                                <span className={`arrow ${investmentDropdownOpen ? "" : ""}`}>
+                                  ⌄
+                                </span>
+                              </div>
+                              {investmentDropdownOpen && (
+                                <div className="investment-popup">
+                                  {investmentRanges.map((range) => (
+                                    <div
+                                      key={range}
+                                      className={`investment-item ${selectedInvestmentRange === range ? "active" : ""
+                                        }`}
+                                      onClick={() => {
+                                        setSelectedInvestmentRange(range);
+                                        setInvestmentDropdownOpen(false);
+                                      }}
+                                    >
+                                      {range}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span className="column-title">Referral Earnings</span>
-
-                    <div className="investment-dropdown">
-                      <div
-                        className="dropdown-selected"
-                        onClick={() =>
-                          setReferralDropdownOpen((prev) => !prev)
-                        }
-                      >
-                        {selectedReferralRange || "Select Range"}
-                        <span className={`arrow ${referralDropdownOpen ? "rotate" : ""}`}>
-                          ⌄
-                        </span>
-                      </div>
-
-                      {referralDropdownOpen && (
-                        <div className="investment-popup">
-                          {referralRanges.map((range) => (
-                            <div
-                              key={range}
-                              className={`investment-item ${selectedReferralRange === range ? "active" : ""
-                                }`}
-                              onClick={() => {
-                                setSelectedReferralRange(range);
-                                setReferralDropdownOpen(false);
-                              }}
-                            >
-                              {range}
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span>PAN card</span>
+                            <div className="filter-input-wrapper">
+                              <img src={SearchIcon} className="filter-icon" alt="Search" />
+                              <input
+                                className="table-filter"
+                                placeholder="PAN card"
+                                value={panFilter}
+                                onChange={(e) => setPanFilter(e.target.value)}
+                              />
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </th>
-                <th>
-                  <div className="th-content">
-                    <span>Action</span>
-                    <div className="th-spacer"></div>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {paginatedInvestors.map((item, i) => (
-                <tr key={i}>
-                  <td data-label="Sr No">{item.srNo}</td>
-                  <td
-                    data-label="Investor Name"
-                    className="investor-link"
-                    onClick={() => navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`)}
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span className="column-title" style={{ color: "#ffffff" }}>Type of User</span>
+                            <div className="investment-dropdown" ref={userDropdownRef}>
+                              <div
+                                className="dropdown-selected"
+                                onClick={() => setUserDropdownOpen((prev) => !prev)}
+                              >
+                                <span style={{ color: userTypeFilter ? "#ffffff" : "#aaaaaa", margin:"0"}}>
+                                  {userTypeFilter || "Select"}
+                                </span>
+                                <span className={`arrow ${userDropdownOpen ? "rotate" : ""}`}>
+                                  ⌄
+                                </span>
+                              </div>
+                              {userDropdownOpen && (
+                                <div className="investment-popup">
+                                  {["Individual", "Company", "NRI"].map((type) => (
+                                    <div
+                                      key={type}
+                                      className={`investment-item ${userTypeFilter === type ? "active" : ""
+                                        }`}
+                                      onClick={() => {
+                                        setUserTypeFilter(type);
+                                        setUserDropdownOpen(false);
+                                      }}
+                                    >
+                                      {type}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span className="column-title" style={{ color: "#ffffff" }}>Referral Earnings</span>
+                            <div className="investment-dropdown" ref={referralDropdownRef}>
+                              <div
+                                className="dropdown-selected"
+                                onClick={() =>
+                                  setReferralDropdownOpen((prev) => !prev)
+                                }
+                              >
+                                <span style={{ color: selectedReferralRange ? "#ffffff" : "#aaaaaa", margin:"0"}}>
+                                  {selectedReferralRange || "Select Range"}
+                                </span>
+                                <span className={`arrow ${referralDropdownOpen ? "rotate" : ""}`}>
+                                  ⌄
+                                </span>
+                              </div>
+                              {referralDropdownOpen && (
+                                <div className="investment-popup">
+                                  {referralRanges.map((range) => (
+                                    <div
+                                      key={range}
+                                      className={`investment-item ${selectedReferralRange === range ? "active" : ""
+                                        }`}
+                                      onClick={() => {
+                                        setSelectedReferralRange(range);
+                                        setReferralDropdownOpen(false);
+                                      }}
+                                    >
+                                      {range}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </th>
+                        <th>
+                          <div className="th-content">
+                            <span>Action</span>
+                            <div className="th-spacer"></div>
+                          </div>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {paginatedInvestors.map((item, i) => (
+                        <tr key={i}>
+                          <td data-label="Sr No">{item.srNo}</td>
+                          <td
+                            data-label="Investor Name"
+                            className="investor-link"
+                            onClick={() => navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`)}
+                          >
+                            {item.name}
+                          </td>
+                          <td data-label="Joining Date">{item.joiningDate}</td>
+                          <td data-label="Deals">{item.dealsInvested}</td>
+                          <td data-label="Total Investment">{item.totalInvestment}</td>
+                          <td data-label="PAN">{item.panCard}</td>
+                          <td data-label="User Type">{item.typeOfUser}</td>
+                          <td data-label="Referral">{item.referralEarnings}</td>
+                          <td data-label="Action" className="action-cell">
+                            <img
+                              src={EditIcon}
+                              alt="edit"
+                              className="action-icon"
+                              onClick={() =>
+                                navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
+                                  state: { mode: "edit", investor: item }
+                                })
+                              }
+                            />
+                            <span
+                              className="view-icon"
+                              onClick={() =>
+                                navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
+                                  state: { mode: "view", investor: item }
+                                })
+                              }
+                            >
+                              👁
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
+
+                <div className="pagination-controls">
+                  <button className="page-btn" onClick={() => setCurrentPage(1)} >«</button>
+                  <button
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   >
-                    {item.name}
-                  </td>
-                  <td data-label="Joining Date">{item.joiningDate}</td>
-                  <td data-label="Deals">{item.dealsInvested}</td>
-                  <td data-label="Total Investment">{item.totalInvestment}</td>
-                  <td data-label="PAN">{item.panCard}</td>
-                  <td data-label="User Type">{item.typeOfUser}</td>
-                  <td data-label="Referral">{item.referralEarnings}</td>
-                  <td data-label="Action" className="action-cell">
-                    <img
-                      src={EditIcon}
-                      alt="edit"
-                      className="action-icon"
-                      onClick={() =>
-                        navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
-                          state: { mode: "edit", investor: item }
-                        })
-                      }
-                    />
-                    <span
-                      className="view-icon"
-                      onClick={() =>
-                        navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`, {
-                          state: { mode: "view", investor: item }
-                        })
-                      }
-                    >
-                      👁
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+                    ‹
+                  </button>
+                  <span className="page-number active">{currentPage}</span>
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
+                    }
+                  >
+                    ›
+                  </button>
+                  <button className="page-btn" onClick={() => setCurrentPage(Math.ceil(totalItems / itemsPerPage))} >»</button>
+                </div>
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <option value={50}>50</option>
+                    <option value={30}>30</option>
+                    <option value={20}>20</option>
+                    <option value={10}>10</option>
+                  </select>
+                  <span>Items Per Page</span>
+                </div>
+              </div>
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
+            </div>
 
-      {/* PAGINATION */}
-      <div className="si-pagination">
-        <div className="pagination-controls">
-          <button className="page-btn" onClick={() => setCurrentPage(1)} >«</button>
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-          >
-            ‹
-          </button>
-          <span className="page-number active">{currentPage}</span>
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
-            }
-          >
-            ›
-          </button>
-          <button className="page-btn" onClick={() => setCurrentPage(Math.ceil(totalItems / itemsPerPage))} >»</button>
-        </div>
-        <div className="items-per-page">
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={50}>50</option>
-            <option value={25}>25</option>
-            <option value={10}>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-        <div className="page-counter">
-          {endIndex}/{totalItems}
+          </div>
         </div>
       </div>
     </div>
@@ -446,3 +497,5 @@ const StandardInvestor = () => {
 };
 
 export default StandardInvestor;
+
+

@@ -102,10 +102,10 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                                     </div>
 
                                     {item.children && (
-                                        <span className="arrow">
+                                        <span className="sideabar-arrow">
                                             <img
                                                 src={openMenu === item.label ? ArrowUp : ArrowDown}
-                                                className="arrow-icon"
+                                                className="sidebar-arrow-icon"
                                             />
                                         </span>
                                     )}
@@ -136,7 +136,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                                                             ? ArrowLineGreen
                                                             : ArrowLine
                                                     }
-                                                    className="arrow-line-icon"
+                                                    className="sidebar-arrow-line-icon"
                                                 />
                                                 <span>{child.label}</span>
                                             </li>
