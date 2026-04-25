@@ -830,50 +830,6 @@ const InvestorDetailsIndividual = () => {
           </div>
         </div>
       )}
-      {showOtpModal && (
-        <div className="modal-overlay">
-          <div className="modal-container otp-modal">
-
-            <h2 className="modal-title">
-              {otpType === "phone" ? " OTP Verification" : "Email OTP Verification"}
-            </h2>
-            <p className="modal-subtitle">
-              The OTP has been sent to this person’s device
-            </p>
-
-            <div className="otp-inputs" onPaste={handleOtpPaste}>
-              {otp.map((digit, index) => (
-                <input
-                  id={`otp-${index}`}
-                  type="text"
-                  inputMode="numeric"     // 🔥 mobile numeric keyboard
-                  pattern="[0-9]*"
-                  maxLength="1"
-                  value={digit}
-                  onChange={(e) => handleOtpChange(e.target.value, index)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Backspace" && !otp[index] && index > 0) {
-                      document.getElementById(`otp-${index - 1}`).focus();
-                    }
-                  }}
-                />
-              ))}
-            </div>
-
-            <button className="otp-submit-btn" onClick={handleOtpSubmit}>
-              Submit
-            </button>
-            {otpError && <p className="otp-error-text">{otpError}</p>}
-            <p className="otp-timer">00:59</p>
-
-            <p className="otp-resend">
-              Didn’t get OTP? <span>Resend</span>
-            </p>
-          </div>
-
-        </div>
-
-      )}
       {showPhoneAddModal && (
         <div className="modal-overlay">
           <div className="modal-box">
@@ -915,6 +871,50 @@ const InvestorDetailsIndividual = () => {
 
           </div>
         </div>
+      )}
+      {showOtpModal && (
+        <div className="modal-overlay">
+          <div className="modal-container otp-modal">
+
+            <h2 className="modal-title">
+              {otpType === "phone" ? " OTP Verification" : "Email OTP Verification"}
+            </h2>
+            <p className="modal-subtitle">
+              The OTP has been sent to this person’s device
+            </p>
+
+            <div className="otp-inputs" onPaste={handleOtpPaste}>
+              {otp.map((digit, index) => (
+                <input
+                  id={`otp-${index}`}
+                  type="text"
+                  inputMode="numeric"     // mobile numeric keyboard
+                  pattern="[0-9]*"
+                  maxLength="1"
+                  value={digit}
+                  onChange={(e) => handleOtpChange(e.target.value, index)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Backspace" && !otp[index] && index > 0) {
+                      document.getElementById(`otp-${index - 1}`).focus();
+                    }
+                  }}
+                />
+              ))}
+            </div>
+
+            <button className="otp-submit-btn" onClick={handleOtpSubmit}>
+              Submit
+            </button>
+            {otpError && <p className="otp-error-text">{otpError}</p>}
+            <p className="otp-timer">00:59</p>
+
+            <p className="otp-resend">
+              Didn’t get OTP? <span>Resend</span>
+            </p>
+          </div>
+
+        </div>
+
       )}
       {showSecondaryModal && (
         <div className="modal-overlay">
@@ -983,7 +983,7 @@ const InvestorDetailsIndividual = () => {
             {secondaryError.ifsc && <p className="error-text">{secondaryError.ifsc}</p>}
 
             {/* Actions */}
-            <div className="modal-actions">
+            <div className="modal-actions modal-actions--vertical">
               <button className="btn-save" onClick={handleSecondarySave}>
                 Save
               </button>
