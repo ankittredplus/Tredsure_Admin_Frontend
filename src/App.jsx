@@ -12,7 +12,7 @@ import VendorDeals from "./pages/Vendors/Shared/VendorDeals/VendorDeals";
 import VendorFinancials from "./pages/Vendors/Shared/VendorFinancials/VendorFinancials";
 import CreateVendor from "./pages/Vendors/Shared/CreateVendor/CreateVendor";
 import BroadcastCenter from "./pages/Broadcast/BroadcastCenter";
-import InvestorDetails from "./pages/Investor/Shared/InvestorDetails/InvestorDetails";
+import InvestorDetailsIndividual from "./pages/Investor/Shared/InvestorDetails/InvestorDetailsIndividual";
 import InvestorDetailsNRI from "./pages/Investor/Shared/InvestorDetails/InvestorDetailsNRI";
 import InvestorDetailsCompany from "./pages/Investor/Shared/InvestorDetails/InvestorDetailsCompany";
 import InvestorDeals from "./pages/Investor/Shared/InvestorDeals/InvestorDeals";
@@ -112,7 +112,7 @@ function App() {
               }
             />
             <Route path="/investor/details" element={<StandardInvestor />} />
-            <Route path="/investor/details/individual" element={<InvestorDetails />} />
+            <Route path="/investor/details/individual" element={<InvestorDetailsIndividual />} />
             <Route path="/investor/details/company" element={<InvestorDetailsCompany />} />
             <Route path="/investor/details/nri" element={<InvestorDetailsNRI />} />
             <Route path="/investor/details/deals" element={<InvestorDeals />} />
@@ -148,8 +148,8 @@ function App() {
               }
             />
             <Route path="/investor/referral-listing/referee" element={<Referee />} />
-            <Route path="/investor/details/master" element={<InvestorDetails />} />
-            <Route path="/investor/details/referrals" element={<InvestorDetails />} />
+            <Route path="/investor/details/master" element={<InvestorDetailsIndividual />} />
+            <Route path="/investor/details/referrals" element={<InvestorDetailsIndividual />} />
             <Route path="/investor/listing" element={<InvestorListing />} />
             <Route
               path="/investor/referrals"

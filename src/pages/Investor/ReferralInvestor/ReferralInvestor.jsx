@@ -1,5 +1,6 @@
 // ReferralsInvestor.jsx
 import "../Shared/InvestorDetails/InvestorDetails.css";
+import "./ReferralInvestor.css";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
@@ -295,7 +296,7 @@ const ReferralInvestor = () => {
   }, []);
 
   return (
-    <div className="standard-investor-page">
+    <div className="standard-investor-page referral-investor-page">
       {/* HEADER */}
       <div className="si-header">
         <div className="si-left">
@@ -356,13 +357,15 @@ const ReferralInvestor = () => {
                   <div className="th-spacer"></div>
                 </div>
               </th>
-              <th className="sortable" onClick={toggleSort}>
+              <th className="sortable">
                 <div className="th-content">
                   <span className="th-label">
                     Referee Name
                     <img
                       src={SortIcon}
                       className={`sort-img ${sortOrder}`}
+                      onClick={toggleSort}
+                      style={{ cursor: "pointer" }}
                     />
                   </span>
 
@@ -377,13 +380,15 @@ const ReferralInvestor = () => {
                   </div>
                 </div>
               </th>
-              <th className="sortable" onClick={toggleSort}>
+              <th className="sortable">
                 <div className="th-content">
                   <span className="th-label">
                     Referral code
                     <img
                       src={SortIcon}
                       className={`sort-img ${sortOrder}`}
+                      onClick={toggleSort}
+                      style={{ cursor: "pointer" }}
                     />
                   </span>
 
@@ -406,19 +411,18 @@ const ReferralInvestor = () => {
               </th>
               <th>
                 <div className="th-content">
-                  <span className="column-title">Total Investment</span>
-
-                  <div className="investment-dropdown" ref={userDropdownRef}>
+                  <span className="column-title" style={{color:"#ffffff" }}>Total Investment</span>
+                          <div className="investment-dropdown" ref={investmentDropdownRef}>
                     <div
                       className="dropdown-selected"
                       onClick={() =>
                         setInvestmentDropdownOpen((prev) => !prev)
                       }
                     >
-                      <span style={{ color: userTypeFilter ? "#ffffff" : "#aaaaaa", margin:"0"}}>
-                        {userTypeFilter || "Select"}
+                              <span style={{ color: selectedInvestmentRange ? "#ffffff" : "#aaaaaa", margin:"0"}}>
+                        {selectedInvestmentRange || "Select Range"}
                       </span>
-                      <span className={`arrow ${investmentDropdownOpen ? "rotate" : ""}`}>
+                      <span className={`arrow ${investmentDropdownOpen ? "" : ""}`}>
                         ⌄
                       </span>
                     </div>
@@ -459,16 +463,18 @@ const ReferralInvestor = () => {
               </th>
               <th>
                 <div className="th-content">
-                  <span className="column-title">Referral TDS</span>
+                  <span className="column-title" style={{color:"#ffffff" }}>Referral TDS</span>
 
-                  <div className="investment-dropdown">
+                          <div className="investment-dropdown" ref={referralDropdownRef}>
                     <div
                       className="dropdown-selected"
                       onClick={() =>
                         setReferralDropdownOpen((prev) => !prev)
                       }
                     >
-                      {selectedReferralRange || "Select Range"}
+                      <span style={{ color: selectedReferralRange ? "#ffffff" : "#aaaaaa", margin:"0"}}>
+                        {selectedReferralRange || "Select Range"}
+                      </span>
                       <span className={`arrow ${referralDropdownOpen ? "rotate" : ""}`}>
                         ⌄
                       </span>
@@ -506,9 +512,10 @@ const ReferralInvestor = () => {
             {paginatedInvestors.map((item, i) => (
               <tr key={i}>
                 <td>{item.srNo}</td>
-                <td
+                {/* <td
                   className="investor-link"
-                >
+                > */}
+                <td>
                   {item.name}
                 </td>
                 <td>{item.referralCode}</td>

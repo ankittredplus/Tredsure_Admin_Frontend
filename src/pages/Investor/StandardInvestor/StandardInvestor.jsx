@@ -402,9 +402,9 @@ const StandardInvestor = () => {
                         <tr key={i}>
                           <td data-label="Sr No">{item.srNo}</td>
                           <td
-                            data-label="Investor Name"
-                            className="investor-link"
-                            onClick={() => navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`)}
+                            // data-label="Investor Name"
+                            // className="investor-link"
+                            // onClick={() => navigate(`/investor/details/${item.typeOfUser.toLowerCase()}`)}
                           >
                             {item.name}
                           </td>

@@ -1,0 +1,4 @@
+/* Shift table right only for Referral Investor */
+.referral-investor-page .si-table-scroll-outer {
+    padding: 2px 24px 2px 48px;
+}

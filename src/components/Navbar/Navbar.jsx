@@ -83,16 +83,15 @@ const Navbar = ({ setSidebarOpen }) => {
     };
 
     const handleAddClick = () => {
-      if (
-        currentPath.startsWith("/investor/master") ||
-        currentPath.startsWith("/permission")
-      ) {
+      if (currentPath.startsWith("/permission")) {
         const rect = addBtnRef.current.getBoundingClientRect();
-      
         window.dispatchEvent(
-          new CustomEvent("openMasterModal", {
-            detail: rect,
-          })
+          new CustomEvent("openPermissionModal", { detail: rect }) 
+        );
+      } else if (currentPath.startsWith("/investor/master")) {
+        const rect = addBtnRef.current.getBoundingClientRect();
+        window.dispatchEvent(
+          new CustomEvent("openMasterModal", { detail: rect })
         );
       } else if (currentPath === "/deals/present") {
         navigate("/deals/create");
@@ -126,7 +125,12 @@ const Navbar = ({ setSidebarOpen }) => {
         pathname === "/calendar" ||
         pathname === "/deals/create" ||
         pathname === "/permission/useraccess" ||
-        pathname === "/investor/details/deals"
+        pathname === "/investor/details/deals" ||
+        pathname === "/investor/details/individual" ||
+        pathname === "/investor/details/company" ||
+        pathname === "/investor/details/nri" ||
+        pathname === "/investor/details/master" ||
+        pathname === "/investor/details/referrals"
       );
     };
     const getPageTitle = (pathname) => {    

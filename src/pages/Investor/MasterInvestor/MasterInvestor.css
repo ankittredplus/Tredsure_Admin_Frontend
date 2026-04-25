@@ -21,3 +21,8 @@
   height: 14px;
   margin: 0 !important;
 }
+
+/* Shift table right only for Master Investor */
+.master-investor-page .si-table-scroll-outer {
+  padding: 2px 24px 2px 72px;
+}

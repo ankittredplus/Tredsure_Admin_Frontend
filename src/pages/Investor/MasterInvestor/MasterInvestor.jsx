@@ -253,12 +253,12 @@ const MasterInvestor = () => {
     const openModal = (e) => {
       const rect = e.detail;
 
-      const modalWidth = 320; // 🔥 adjust based on your modal width
+      const modalWidth = 320; 
 
       const left = rect.left + rect.width / 2 - modalWidth / 2;
 
       setPosition({
-        top: rect.bottom + 10, // 👇 below button
+        top: rect.bottom + 10, 
         left: left,
       });
 
@@ -285,7 +285,7 @@ const MasterInvestor = () => {
   };
 
   return (
-    <div className="standard-investor-page">
+    <div className="standard-investor-page master-investor-page">
 
       {/* HEADER */}
       <div className="si-header">
@@ -410,7 +410,8 @@ const MasterInvestor = () => {
                       <tr key={i}>
                         <td>{item.srNo}</td>
                     
-                        <td className="investor-link">
+                        {/* <td className="investor-link"> */}
+                        <td>
                           {item.masterName}
                         </td>
                     

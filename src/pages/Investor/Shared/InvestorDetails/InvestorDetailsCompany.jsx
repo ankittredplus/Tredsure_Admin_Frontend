@@ -1,6 +1,6 @@
+import "./InvestorDetails.css";
 import { useState } from "react";
 import { useNavigate,useLocation } from "react-router-dom";
-import "./InvestorDetails.css";
 import VerifiedIcon from "@assets/images/verified.png";
 import EmailIcon from "@assets/images/emailblack.png"; 
 import CallCallingIcon from "@assets/images/callcalling.png"; 

@@ -8,7 +8,7 @@ import CallCallingIcon from "@assets/images/callcalling.png";
 import InvestorIcon from "@assets/images/InvestorIcon.png";
 import WithdrawalModal from "@components/common/WithdrawalModal/WithdrawalModal";
 
-const InvestorDetails = () => {
+const InvestorDetailsIndividual = () => {
   const anchorRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -109,7 +109,7 @@ const InvestorDetails = () => {
     setOtp(newOtp);
   };
   const handleOtpChange = (value, index) => {
-    // 🔥 allow ONLY single digit (0–9)
+    // allow ONLY single digit (0–9)
     if (!/^[0-9]?$/.test(value)) return;
 
     const newOtp = [...otp];
@@ -125,7 +125,7 @@ const InvestorDetails = () => {
   const handleOtpSubmit = () => {
     const finalOtp = otp.join("");
 
-    // 🔥 must be exactly 4 digits
+    // must be exactly 4 digits
     if (!/^\d{4}$/.test(finalOtp)) {
       setOtpError("OTP must be 4 digits");
       return;
@@ -137,7 +137,7 @@ const InvestorDetails = () => {
       return;
     }
 
-    // ✅ success
+    // success
     setOtpError("");
     setShowOtpModal(false);
     if (otpType === "email") {
@@ -298,6 +298,7 @@ const InvestorDetails = () => {
     };
   }, [showReferralModal]);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+
   return (
     <div className="investor-details-page">
 
@@ -440,7 +441,7 @@ const InvestorDetails = () => {
         </div>
       </div>
 
-      {/* Only for Master Investor */}
+      {/* Only for Master Investor ------ Some Extra Components*/}
       {isMaster && (
         <div className="master-summary">
           <div className="summary-box">
@@ -475,6 +476,7 @@ const InvestorDetails = () => {
               className={`details-wrapper ${showPersonal ? "open" : "closed"}`}
             >
               <div className="details-grid">
+
                 <div className="info-card">
                   <h3 className="card-title">More Details about Investor</h3>
                   <p><span className="label">Annual Income</span>  0 to 20 Lakh</p>
@@ -807,7 +809,7 @@ const InvestorDetails = () => {
                   setEmail(e.target.value);
                   setEmailError("");
                 }}
-                placeholder="Enter email"
+                placeholder="Enter email address here"
               />
             </div>
             {emailError && <p className="error-text">{emailError}</p>}
@@ -1001,4 +1003,4 @@ const InvestorDetails = () => {
   );
 };
 
-export default InvestorDetails;
+export default InvestorDetailsIndividual;
