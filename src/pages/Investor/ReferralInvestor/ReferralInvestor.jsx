@@ -320,7 +320,7 @@ const ReferralInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
-                <img src={DownwardArrow} alt="" className="date-input-icon" />             
+                <img src={DownwardArrow} alt="" className="date-input-icon" />
               </div>
             </div>
 
@@ -333,7 +333,7 @@ const ReferralInvestor = () => {
                   dateFormat="dd MMMM, yyyy"
                   className="date-input"
                 />
-               <img src={DownwardArrow} alt="" className="date-input-icon" />              
+                <img src={DownwardArrow} alt="" className="date-input-icon" />
               </div>
             </div>
 
@@ -342,269 +342,269 @@ const ReferralInvestor = () => {
       </div>
 
       {/* TABLE+ PAGINATION */}
-        <div className="page-wrapper">
-          <div className="vendor-table-container">
-            <div className="page-wrapper">
-      
-              <div className="si-table-scroll-outer">
-      <div className="si-table-card">
-        <table>
-          <thead>
-            <tr className="th-row">
-              <th>
-                <div className="th-content">
-                  <span>Sr no.</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
-              <th className="sortable">
-                <div className="th-content">
-                  <span className="th-label">
-                    Referee Name
-                    <img
-                      src={SortIcon}
-                      className={`sort-img ${sortOrder}`}
-                      onClick={toggleSort}
-                      style={{ cursor: "pointer" }}
-                    />
-                  </span>
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
 
-                  <div className="filter-input-wrapper">
-                    <img src={SearchIcon} className="filter-icon" />
-                    <input
-                      className="table-filter"
-                      placeholder="Investor name"
-                      value={nameFilter}
-                      onChange={(e) => setNameFilter(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </th>
-              <th className="sortable">
-                <div className="th-content">
-                  <span className="th-label">
-                    Referral code
-                    <img
-                      src={SortIcon}
-                      className={`sort-img ${sortOrder}`}
-                      onClick={toggleSort}
-                      style={{ cursor: "pointer" }}
-                    />
-                  </span>
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card">
+                <table>
+                  <thead>
+                    <tr className="th-row">
+                      <th>
+                        <div className="th-content">
+                          <span>Sr no.</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
+                      <th className="sortable">
+                        <div className="th-content">
+                          <span className="th-label">
+                            Referee Name
+                            <img
+                              src={SortIcon}
+                              className={`sort-img ${sortOrder}`}
+                              onClick={toggleSort}
+                              style={{ cursor: "pointer" }}
+                            />
+                          </span>
 
-                  <div className="filter-input-wrapper">
-                    <img src={SearchIcon} className="filter-icon" />
-                    <input
-                      className="table-filter"
-                      placeholder="Referral code"
-                      value={codeFilter}
-                      onChange={(e) => setCodeFilter(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </th>
-              <th>
-                <div className="th-content">
-                  <span>Deals Invested</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
-              <th>
-                <div className="th-content">
-                  <span className="column-title" style={{color:"#ffffff" }}>Total Investment</span>
-                          <div className="investment-dropdown" ref={investmentDropdownRef}>
-                    <div
-                      className="dropdown-selected"
-                      onClick={() =>
-                        setInvestmentDropdownOpen((prev) => !prev)
-                      }
-                    >
-                              <span style={{ color: selectedInvestmentRange ? "#ffffff" : "#aaaaaa", margin:"0"}}>
-                        {selectedInvestmentRange || "Select Range"}
-                      </span>
-                      <span className={`arrow ${investmentDropdownOpen ? "" : ""}`}>
-                        ⌄
-                      </span>
-                    </div>
-
-                    {investmentDropdownOpen && (
-                      <div className="investment-popup">
-                        {investmentRanges.map((range) => (
-                          <div
-                            key={range}
-                            className={`investment-item ${selectedInvestmentRange === range ? "active" : ""
-                              }`}
-                            onClick={() => {
-                              setSelectedInvestmentRange(range);
-                              setInvestmentDropdownOpen(false);
-                            }}
-                          >
-                            {range}
+                          <div className="filter-input-wrapper">
+                            <img src={SearchIcon} className="filter-icon" />
+                            <input
+                              className="table-filter"
+                              placeholder="Investor name"
+                              value={nameFilter}
+                              onChange={(e) => setNameFilter(e.target.value)}
+                            />
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </th>
-              <th>
-                <div className="th-content">
-                  <span>PAN card</span>
-                  <div className="filter-input-wrapper">
-                    <img src={SearchIcon} className="filter-icon" alt="Search" />
-                    <input
-                      className="table-filter"
-                      placeholder="PAN card"
-                      value={panFilter}
-                      onChange={(e) => setPanFilter(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </th>
-              <th>
-                <div className="th-content">
-                  <span className="column-title" style={{color:"#ffffff" }}>Referral TDS</span>
+                        </div>
+                      </th>
+                      <th className="sortable">
+                        <div className="th-content">
+                          <span className="th-label">
+                            Referral code
+                            <img
+                              src={SortIcon}
+                              className={`sort-img ${sortOrder}`}
+                              onClick={toggleSort}
+                              style={{ cursor: "pointer" }}
+                            />
+                          </span>
+
+                          <div className="filter-input-wrapper">
+                            <img src={SearchIcon} className="filter-icon" />
+                            <input
+                              className="table-filter"
+                              placeholder="Referral code"
+                              value={codeFilter}
+                              onChange={(e) => setCodeFilter(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div className="th-content">
+                          <span>Deals Invested</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
+                      <th>
+                        <div className="th-content">
+                          <span className="column-title" style={{ color: "#ffffff" }}>Total Investment</span>
+                          <div className="investment-dropdown" ref={investmentDropdownRef}>
+                            <div
+                              className="dropdown-selected"
+                              onClick={() =>
+                                setInvestmentDropdownOpen((prev) => !prev)
+                              }
+                            >
+                              <span style={{ color: selectedInvestmentRange ? "#ffffff" : "#aaaaaa", margin: "0" }}>
+                                {selectedInvestmentRange || "Select Range"}
+                              </span>
+                              <span className={`arrow ${investmentDropdownOpen ? "" : ""}`}>
+                                ⌄
+                              </span>
+                            </div>
+
+                            {investmentDropdownOpen && (
+                              <div className="investment-popup">
+                                {investmentRanges.map((range) => (
+                                  <div
+                                    key={range}
+                                    className={`investment-item ${selectedInvestmentRange === range ? "active" : ""
+                                      }`}
+                                    onClick={() => {
+                                      setSelectedInvestmentRange(range);
+                                      setInvestmentDropdownOpen(false);
+                                    }}
+                                  >
+                                    {range}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div className="th-content">
+                          <span>PAN card</span>
+                          <div className="filter-input-wrapper">
+                            <img src={SearchIcon} className="filter-icon" alt="Search" />
+                            <input
+                              className="table-filter"
+                              placeholder="PAN card"
+                              value={panFilter}
+                              onChange={(e) => setPanFilter(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      </th>
+                      <th>
+                        <div className="th-content">
+                          <span className="column-title" style={{ color: "#ffffff" }}>Referral TDS</span>
 
                           <div className="investment-dropdown" ref={referralDropdownRef}>
-                    <div
-                      className="dropdown-selected"
-                      onClick={() =>
-                        setReferralDropdownOpen((prev) => !prev)
-                      }
-                    >
-                      <span style={{ color: selectedReferralRange ? "#ffffff" : "#aaaaaa", margin:"0"}}>
-                        {selectedReferralRange || "Select Range"}
-                      </span>
-                      <span className={`arrow ${referralDropdownOpen ? "rotate" : ""}`}>
-                        ⌄
-                      </span>
-                    </div>
+                            <div
+                              className="dropdown-selected"
+                              onClick={() =>
+                                setReferralDropdownOpen((prev) => !prev)
+                              }
+                            >
+                              <span style={{ color: selectedReferralRange ? "#ffffff" : "#aaaaaa", margin: "0" }}>
+                                {selectedReferralRange || "Select Range"}
+                              </span>
+                              <span className={`arrow ${referralDropdownOpen ? "rotate" : ""}`}>
+                                ⌄
+                              </span>
+                            </div>
 
-                    {referralDropdownOpen && (
-                      <div className="investment-popup">
-                        {referralRanges.map((range) => (
-                          <div
-                            key={range}
-                            className={`investment-item ${selectedReferralRange === range ? "active" : ""
-                              }`}
-                            onClick={() => {
-                              setSelectedReferralRange(range);
-                              setReferralDropdownOpen(false);
-                            }}
-                          >
-                            {range}
+                            {referralDropdownOpen && (
+                              <div className="investment-popup">
+                                {referralRanges.map((range) => (
+                                  <div
+                                    key={range}
+                                    className={`investment-item ${selectedReferralRange === range ? "active" : ""
+                                      }`}
+                                    onClick={() => {
+                                      setSelectedReferralRange(range);
+                                      setReferralDropdownOpen(false);
+                                    }}
+                                  >
+                                    {range}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </th>
-              <th>
-                <div className="th-content">
-                  <span>Action</span>
-                  <div className="th-spacer"></div>
-                </div>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {paginatedInvestors.map((item, i) => (
-              <tr key={i}>
-                <td>{item.srNo}</td>
-                {/* <td
+                        </div>
+                      </th>
+                      <th>
+                        <div className="th-content">
+                          <span>Action</span>
+                          <div className="th-spacer"></div>
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paginatedInvestors.map((item, i) => (
+                      <tr key={i}>
+                        <td>{item.srNo}</td>
+                        {/* <td
                   className="investor-link"
                 > */}
-                <td>
-                  {item.name}
-                </td>
-                <td>{item.referralCode}</td>
-                <td>{item.dealsInvested}</td>
-                <td>{item.totalInvestment}</td>
-                <td>{item.panCard}</td>
-                <td>{item.referralTds}</td>
-                <td className="action-cell">
-                  <img
-                    src={EditIcon}
-                    alt="edit"
-                    className="action-icon"
+                        <td>
+                          {item.name}
+                        </td>
+                        <td>{item.referralCode}</td>
+                        <td>{item.dealsInvested}</td>
+                        <td>{item.totalInvestment}</td>
+                        <td>{item.panCard}</td>
+                        <td>{item.referralTds}</td>
+                        <td className="action-cell">
+                          <img
+                            src={EditIcon}
+                            alt="edit"
+                            className="action-icon"
+                            onClick={() =>
+                              navigate("/investor/details/referrals", {
+                                state: {
+                                  mode: "edit",
+                                  investor: item
+                                }
+                              })
+                            }
+                          />
+                          <span
+                            className="view-icon"
+                            onClick={() =>
+                              navigate("/investor/details/referrals", {
+                                state: {
+                                  mode: "view",
+                                  investor: item
+                                }
+                              })
+                            }
+                          >
+                            👁
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
+                <div className="pagination-controls">
+                  <button className="page-btn">«</button>
+                  <button
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  >
+                    ‹
+                  </button>
+                  <span className="page-number active">{currentPage}</span>
+                  <button
+                    className="page-btn"
                     onClick={() =>
-                      navigate("/investor/details/referrals", {
-                        state: {
-                          mode: "edit",
-                          investor: item
-                        }
-                      })
-                    }
-                  />
-                  <span
-                    className="view-icon"
-                    onClick={() =>
-                      navigate("/investor/details/referrals", {
-                        state: {
-                          mode: "view",
-                          investor: item
-                        }
-                      })
+                      setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
                     }
                   >
-                    👁
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                    ›
+                  </button>
+                  <button className="page-btn">»</button>
+                </div>
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <option value={50}>50</option>
+                    <option value={25}>25</option>
+                    <option value={10}>10</option>
+                  </select>
+                  <span>Items Per Page</span>
+                </div>
               </div>
-      
-      <div className="si-pagination">
-        {/* LEFT SIDE WRAPPER */}
-          <div className="si-pagination-left">  
-        <div className="pagination-controls">
-          <button className="page-btn">«</button>
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-          >
-            ‹
-          </button>
-          <span className="page-number active">{currentPage}</span>
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
-            }
-          >
-            ›
-          </button>
-          <button className="page-btn">»</button>
-        </div>
-        <div className="items-per-page">
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={50}>50</option>
-            <option value={25}>25</option>
-            <option value={10}>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-        </div>
-      
-        {/* RIGHT SIDE WRAPPER */}
-        <div className="page-counter">
-          {endIndex}/{totalItems}
-        </div>
-      </div>
-      
+
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
             </div>
+
           </div>
         </div>
+      </div>
     </div>
   );
 };

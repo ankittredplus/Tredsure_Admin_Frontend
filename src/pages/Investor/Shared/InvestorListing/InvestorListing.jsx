@@ -1,9 +1,5 @@
 import React, { useState } from "react";
 import "../InvestorDeals/InvestorDeals.css";
-import PrevDouble from "@assets/images/prev-double.png";
-import PrevIcon from "@assets/images/prev.png";
-import NextIcon from "@assets/images/next.png";
-import NextDouble from "@assets/images/next-double.png";
 import FilterIcon from "@assets/images/filter.png";
 
 const InvestorListing = () => {
@@ -131,11 +127,17 @@ const InvestorListing = () => {
   ];
   const [sortOrder, setSortOrder] = useState("asc");
   const [filteredInvestor, setFilteredInvestor] = useState(investors);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
+  const totalItems = filteredInvestor.length;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+  const paginatedInvestor= filteredInvestor.slice(startIndex, endIndex);
   const toggleFilter = () => {
     const sorted = [...filteredInvestor].sort((a, b) => {
       const parseDate = (str) => {
         const [day, month, year] = str.split("/");
-        return new Date(`${year}-${month}-${day}`); // correct format
+        return new Date(`${year}-${month}-${day}`);
       };
 
       const dateA = parseDate(a.joinDate);
@@ -152,94 +154,97 @@ const InvestorListing = () => {
 
   return (
     <div className="investor-deals-page">
-      {/* TABLE */}
-      <div className="deals-table-card">
-        <table>
-          <thead>
-            <tr>
-              <th>Sr no.</th>
-              <th className="th-with-filter">
-                Date of Joining
-                <img
-                  src={FilterIcon}
-                  alt="filter"
-                  className="filter-icon"
-                  onClick={toggleFilter}
-                />
-              </th>
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sr no.</th>
+                      <th className="th-with-filter">
+                        Date of Joining
+                        <img
+                          src={FilterIcon}
+                          alt="filter"
+                          className="filter-icon"
+                          onClick={toggleFilter}
+                        />
+                      </th>
 
-              <th>Investors name</th>
-              <th>Type of Investor</th>
-              <th>Total Investment</th>
-              <th>Live Investment</th>
-              <th>Total Earnings</th>
-            </tr>
-          </thead>
+                      <th>Investors name</th>
+                      <th>Type of Investor</th>
+                      <th>Total Investment</th>
+                      <th>Live Investment</th>
+                      <th>Total Earnings</th>
+                    </tr>
+                  </thead>
 
-          <tbody>
-            {filteredInvestor.map((item, i) => (
-              <tr key={i}>
-                <td>{String(i + 1).padStart(2, "0")}</td>
-                <td>{item.joinDate}</td>
-                <td>{item.name}</td>
-                <td>{item.type}</td>
-                <td>{item.totalInvestment}</td>
-                <td>{item.liveInvestment}</td>
-                <td>{item.totalEarnings}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  <tbody>
+                    {paginatedInvestor.map((item, i) => (
+                      <tr key={i}>
+                        <td>{String(startIndex  + i + 1).padStart(2, "0")}</td>
+                        <td>{item.joinDate}</td>
+                        <td>{item.name}</td>
+                        <td>{item.type}</td>
+                        <td>{item.totalInvestment}</td>
+                        <td>{item.liveInvestment}</td>
+                        <td>{item.totalEarnings}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
+                <div className="pagination-controls">
+                  <button className="page-btn">«</button>
+                  <button
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  >
+                    ‹
+                  </button>
+                  <span className="page-number active">{currentPage}</span>
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
+                    }
+                  >
+                    ›
+                  </button>
+                  <button className="page-btn">»</button>
+                </div>
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <option value={15}>15</option>
+                    <option value={20}>20</option>
+                    <option value={30}>30</option>
+                    <option value={40}>40</option>
+                    <option value={50}>50</option>
+                  </select>
+                  <span>Items Per Page</span>
+                </div>
+              </div>
+
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {/* PAGINATION */}
-      <div className="deals-pagination">
-
-        {/* LEFT PAGINATION */}
-        <div className="pagination-controls">
-
-          <button className="page-btn">
-            <img src={PrevDouble} alt="first" />
-          </button>
-
-          <button className="page-btn">
-            <img src={PrevIcon} alt="prev" />
-          </button>
-
-          <span className="page-number active">1</span>
-          <span className="page-number ">2</span>
-          <span className="page-number">3</span>
-          <span className="page-number">…</span>
-          <span className="page-number">5</span>
-
-          <button className="page-btn">
-            <img src={NextIcon} alt="next" />
-          </button>
-
-          <button className="page-btn">
-            <img src={NextDouble} alt="last" />
-          </button>
-
-        </div>
-
-        {/* ITEMS PER PAGE */}
-        <div className="items-per-page">
-          <select className="ipp-select">
-            <option>50</option>
-            <option>25</option>
-            <option>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-
-        {/* RIGHT COUNTER */}
-        <div className="page-counter">
-          50/248
-        </div>
-
-      </div>
-
-
     </div>
   );
 };

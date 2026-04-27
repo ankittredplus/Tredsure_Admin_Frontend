@@ -1,127 +1,127 @@
 import "./InvestorDetails.css";
 import { useState } from "react";
-import { useNavigate,useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import VerifiedIcon from "@assets/images/verified.png";
-import EmailIcon from "@assets/images/emailblack.png"; 
-import CallCallingIcon from "@assets/images/callcalling.png"; 
+import EmailIcon from "@assets/images/emailblack.png";
+import CallCallingIcon from "@assets/images/callcalling.png";
 import EditIcon from "@assets/images/edit.png";
 import WithdrawalModal from "@components/common/WithdrawalModal/WithdrawalModal";
 
 const InvestorDetailsCompany = () => {
-const navigate = useNavigate();
-const location = useLocation();
-const mode = location.state?.mode || "view";
-const [showEmailAddModal, setShowEmailAddModal] = useState(false);
-const [email, setEmail] = useState("");
-const [emailError, setEmailError] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const mode = location.state?.mode || "view";
+  const [showEmailAddModal, setShowEmailAddModal] = useState(false);
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
 
-const [showPhoneAddModal, setShowPhoneAddModal] = useState(false);
-const [phone, setPhone] = useState("");
-const [phoneError, setPhoneError] = useState("");
+  const [showPhoneAddModal, setShowPhoneAddModal] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
-const [showOtpModal, setShowOtpModal] = useState(false);
-const [otpType, setOtpType] = useState(null);
-const [otp, setOtp] = useState(["", "", "", ""]);
-const [otpError, setOtpError] = useState("");
+  const [showOtpModal, setShowOtpModal] = useState(false);
+  const [otpType, setOtpType] = useState(null);
+  const [otp, setOtp] = useState(["", "", "", ""]);
+  const [otpError, setOtpError] = useState("");
 
-const [showSecondaryModal, setShowSecondaryModal] = useState(false);
+  const [showSecondaryModal, setShowSecondaryModal] = useState(false);
 
-const validateEmail = (email) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validateEmail = (email) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-const validatePhone = (phone) =>
-  /^[0-9]{10}$/.test(phone);
-const handleNext = () => {
-  if (!email) return setEmailError("This field is Required");
-  if (!validateEmail(email)) return setEmailError("Enter valid email");
+  const validatePhone = (phone) =>
+    /^[0-9]{10}$/.test(phone);
+  const handleNext = () => {
+    if (!email) return setEmailError("This field is Required");
+    if (!validateEmail(email)) return setEmailError("Enter valid email");
 
-  setShowEmailAddModal(false);
-  setOtpType("email");
-  setTimeout(() => setShowOtpModal(true), 150);
-};
+    setShowEmailAddModal(false);
+    setOtpType("email");
+    setTimeout(() => setShowOtpModal(true), 150);
+  };
 
-const handlePhoneNext = () => {
-  if (!phone) return setPhoneError("This field is Required");
-  if (!validatePhone(phone)) return setPhoneError("Enter valid number");
+  const handlePhoneNext = () => {
+    if (!phone) return setPhoneError("This field is Required");
+    if (!validatePhone(phone)) return setPhoneError("Enter valid number");
 
-  setShowPhoneAddModal(false);
-  setOtpType("phone");
-  setTimeout(() => setShowOtpModal(true), 150);
-};
+    setShowPhoneAddModal(false);
+    setOtpType("phone");
+    setTimeout(() => setShowOtpModal(true), 150);
+  };
 
-const handleOtpChange = (value, index) => {
-  if (!/^[0-9]?$/.test(value)) return;
+  const handleOtpChange = (value, index) => {
+    if (!/^[0-9]?$/.test(value)) return;
 
-  const newOtp = [...otp];
-  newOtp[index] = value;
-  setOtp(newOtp);
-};
+    const newOtp = [...otp];
+    newOtp[index] = value;
+    setOtp(newOtp);
+  };
 
-const handleOtpSubmit = () => {
-  const finalOtp = otp.join("");
+  const handleOtpSubmit = () => {
+    const finalOtp = otp.join("");
 
-  if (!/^\d{4}$/.test(finalOtp)) {
-    setOtpError("OTP must be 4 digits");
-    return;
-  }
-
-  if (finalOtp !== "1234") {
-    setOtpError("Invalid OTP");
-    return;
-  }
-
-  setShowOtpModal(false);
-};
-const [secondaryData, setSecondaryData] = useState({
-  name: "",
-  bankType: "",
-  bankName: "",
-  accountNumber: "",
-  ifsc: "",
-});
-const [secondaryError, setSecondaryError] = useState({});
-
-const handleSecondaryChange = (field, value) => {
-  setSecondaryData((prev) => ({
-    ...prev,
-    [field]: value,
-  }));
-
-  setSecondaryError((prev) => ({
-    ...prev,
-    [field]: "",
-  }));
-};
-
-const validateSecondary = () => {
-  let errors = {};
-
-  Object.keys(secondaryData).forEach((key) => {
-    if (!secondaryData[key]) {
-      errors[key] = "This field is required";
+    if (!/^\d{4}$/.test(finalOtp)) {
+      setOtpError("OTP must be 4 digits");
+      return;
     }
+
+    if (finalOtp !== "1234") {
+      setOtpError("Invalid OTP");
+      return;
+    }
+
+    setShowOtpModal(false);
+  };
+  const [secondaryData, setSecondaryData] = useState({
+    name: "",
+    bankType: "",
+    bankName: "",
+    accountNumber: "",
+    ifsc: "",
   });
+  const [secondaryError, setSecondaryError] = useState({});
 
-  setSecondaryError(errors);
+  const handleSecondaryChange = (field, value) => {
+    setSecondaryData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
 
-  return Object.keys(errors).length === 0;
-};
+    setSecondaryError((prev) => ({
+      ...prev,
+      [field]: "",
+    }));
+  };
 
-const handleSecondarySave = () => {
-  if (!validateSecondary()) return;
+  const validateSecondary = () => {
+    let errors = {};
 
-  console.log("Saved Data:", secondaryData);
-  setShowSecondaryModal(false);
-};
+    Object.keys(secondaryData).forEach((key) => {
+      if (!secondaryData[key]) {
+        errors[key] = "This field is required";
+      }
+    });
 
-const handleOtpPaste = (e) => {
-  const paste = e.clipboardData.getData("text");
+    setSecondaryError(errors);
 
-  if (!/^\d{4}$/.test(paste)) return;
+    return Object.keys(errors).length === 0;
+  };
 
-  setOtp(paste.split(""));
-};
-const [open, setOpen] = useState(false);
+  const handleSecondarySave = () => {
+    if (!validateSecondary()) return;
+
+    console.log("Saved Data:", secondaryData);
+    setShowSecondaryModal(false);
+  };
+
+  const handleOtpPaste = (e) => {
+    const paste = e.clipboardData.getData("text");
+
+    if (!/^\d{4}$/.test(paste)) return;
+
+    setOtp(paste.split(""));
+  };
+  const [open, setOpen] = useState(false);
   return (
     <div className="investor-details-page">
 
@@ -139,30 +139,30 @@ const [open, setOpen] = useState(false);
         </div>
 
         <div className="profile-actions">
-          <button 
-          className="btn-secondary"
-          onClick={() => navigate("/investor/details/deals")}
+          <button
+            className="btn-primary"
+            onClick={() => navigate("/investor/details/deals")}
           >
             List of Deals
           </button>
           <button
-            className="btn-secondary"
+            className="btn-primary"
             onClick={() => navigate("/investor/referral-listing")}
           >
             Referral Listing
           </button>
           <button
-            className="btn-secondary"
+            className="btn-primary"
             onClick={() => navigate("/investor/submission")}
           >
             View Submission
           </button>
           <button
             className="btn-success"
-            onClick={() => setOpen((prev) => !prev)} 
+            onClick={() => setOpen((prev) => !prev)}
           >
             Withdrawal
-          </button>           
+          </button>
           <WithdrawalModal
             isOpen={open}
             onClose={() => setOpen(false)}
@@ -183,7 +183,7 @@ const [open, setOpen] = useState(false);
 
           <div className="info-row">
             <p><span className="label">Contact no.</span>  1234567890</p>
-            
+
             {mode === "edit" ? (
               <button className="add-btn" onClick={() => setShowPhoneAddModal(true)}>
                 Add
@@ -192,10 +192,10 @@ const [open, setOpen] = useState(false);
               <img src={VerifiedIcon} className="verified-icon" />
             )}
           </div>
-          
+
           <div className="info-row">
             <p><span className="label">Mail ID</span>  solankinimesh2711@gmail.com</p>
-          
+
             {mode === "edit" ? (
               <button className="add-btn" onClick={() => setShowEmailAddModal(true)}>
                 Add
@@ -213,7 +213,7 @@ const [open, setOpen] = useState(false);
         {/* Authorized Details */}
         <div className="info-card">
           <h3 className="card-title">Authorized Details</h3>
-          <p><span className="label">Name</span>  William John Sharp</p>         
+          <p><span className="label">Name</span>  William John Sharp</p>
           <p><span className="label">Pan Card</span>  AAACH2702H</p>
           <p><span className="label">Aadhar Card no.</span>  AAACH2702H</p>
         </div>
@@ -254,7 +254,7 @@ const [open, setOpen] = useState(false);
               />
             )}
           </div>
-          
+
           <p><span className="label">Account Holder Name</span>  Jeet Shah</p>
           <p><span className="label">Bank Type</span>  Bank of India</p>
           <p><span className="label">Bank Name</span>  Bank of India</p>
@@ -286,210 +286,210 @@ const [open, setOpen] = useState(false);
         </div>
 
       </div>
-{showEmailAddModal && (
-  <div className="modal-overlay">
-    <div className="modal-box">
+      {showEmailAddModal && (
+        <div className="modal-overlay">
+          <div className="modal-box">
 
-      <h3>Add Email ID</h3>
+            <h3>Add Email ID</h3>
 
-      <div className="modal-input-wrapper">
-        <img src={EmailIcon} alt="Email" />
-        <input
-        className="modal-input"
-  type="text"
-  value={email}
-  onChange={(e) => {
-    setEmail(e.target.value);
-    setEmailError("");
-  }}
-  placeholder="Enter email"
-/>
-      </div>
-{emailError && <p className="error-text">{emailError}</p>}
-      <button
-        className="btn-primary"
-        onClick={handleNext}
-      >
-        Next
-      </button>
+            <div className="modal-input-wrapper">
+              <img src={EmailIcon} alt="Email" />
+              <input
+                className="modal-input"
+                type="text"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setEmailError("");
+                }}
+                placeholder="Enter email"
+              />
+            </div>
+            {emailError && <p className="error-text">{emailError}</p>}
+            <button
+              className="btn-primary"
+              onClick={handleNext}
+            >
+              Next
+            </button>
 
-      <div
-        className="modal-cancel"
-        onClick={() => setShowEmailAddModal(false)}
-      >
-        Cancel
-      </div>
+            <div
+              className="modal-cancel"
+              onClick={() => setShowEmailAddModal(false)}
+            >
+              Cancel
+            </div>
 
-    </div>
-  </div>
-)}
-{showOtpModal && (
-  <div className="modal-overlay">
-    <div className="modal-container otp-modal">
+          </div>
+        </div>
+      )}
+      {showOtpModal && (
+        <div className="modal-overlay">
+          <div className="modal-container otp-modal">
 
-      <h2 className="modal-title">
-  {otpType === "phone" ? " OTP Verification" : "Email OTP Verification"}
-</h2>
-      <p className="modal-subtitle">
-        The OTP has been sent to this person’s device
-      </p>
+            <h2 className="modal-title">
+              {otpType === "phone" ? " OTP Verification" : "Email OTP Verification"}
+            </h2>
+            <p className="modal-subtitle">
+              The OTP has been sent to this person’s device
+            </p>
 
-      <div className="otp-inputs" onPaste={handleOtpPaste}>
-  {otp.map((digit, index) => (
-    <input
-  id={`otp-${index}`}
-  type="text"
-  inputMode="numeric"     // 🔥 mobile numeric keyboard
-  pattern="[0-9]*"
-  maxLength="1"
-  value={digit}
-  onChange={(e) => handleOtpChange(e.target.value, index)}
-  onKeyDown={(e) => {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      document.getElementById(`otp-${index - 1}`).focus();
-    }
-  }}
-/>
-  ))}
-</div>
+            <div className="otp-inputs" onPaste={handleOtpPaste}>
+              {otp.map((digit, index) => (
+                <input
+                  id={`otp-${index}`}
+                  type="text"
+                  inputMode="numeric"     // 🔥 mobile numeric keyboard
+                  pattern="[0-9]*"
+                  maxLength="1"
+                  value={digit}
+                  onChange={(e) => handleOtpChange(e.target.value, index)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Backspace" && !otp[index] && index > 0) {
+                      document.getElementById(`otp-${index - 1}`).focus();
+                    }
+                  }}
+                />
+              ))}
+            </div>
 
-    <button className="otp-submit-btn" onClick={handleOtpSubmit}>
-  Submit
-</button>
-{otpError && <p className="otp-error-text">{otpError}</p>}
-      <p className="otp-timer">00:59</p>
+            <button className="otp-submit-btn" onClick={handleOtpSubmit}>
+              Submit
+            </button>
+            {otpError && <p className="otp-error-text">{otpError}</p>}
+            <p className="otp-timer">00:59</p>
 
-      <p className="otp-resend">
-        Didn’t get OTP? <span>Resend</span>
-      </p>
-    </div>
+            <p className="otp-resend">
+              Didn’t get OTP? <span>Resend</span>
+            </p>
+          </div>
 
-  </div>
-  
-)}
-{showPhoneAddModal && (
-  <div className="modal-overlay">
-    <div className="modal-box">
+        </div>
 
-      <h3>Add Contact Number</h3>
+      )}
+      {showPhoneAddModal && (
+        <div className="modal-overlay">
+          <div className="modal-box">
 
-      <div className="modal-input-wrapper">
-        <img src={CallCallingIcon} alt="Phone" />
-        <input
-        className="modal-input"
-          type="text"
-          value={phone}
-          onChange={(e) => {
-            const value = e.target.value;
+            <h3>Add Contact Number</h3>
 
-            // 🔥 only numbers
-            if (!/^\d*$/.test(value)) return;
+            <div className="modal-input-wrapper">
+              <img src={CallCallingIcon} alt="Phone" />
+              <input
+                className="modal-input"
+                type="text"
+                value={phone}
+                onChange={(e) => {
+                  const value = e.target.value;
 
-            setPhone(value);
-            setPhoneError("");
-          }}
-          placeholder="Enter Your Number"
-          maxLength={10}
-        />
-      </div>
+                  // 🔥 only numbers
+                  if (!/^\d*$/.test(value)) return;
 
-      {phoneError && <p className="error-text">{phoneError}</p>}
+                  setPhone(value);
+                  setPhoneError("");
+                }}
+                placeholder="Enter Your Number"
+                maxLength={10}
+              />
+            </div>
 
-      <button className="btn-primary" onClick={handlePhoneNext}>
-        Next
-      </button>
+            {phoneError && <p className="error-text">{phoneError}</p>}
 
-      <div
-        className="modal-cancel"
-        onClick={() => setShowPhoneAddModal(false)}
-      >
-        Cancel
-      </div>
+            <button className="btn-primary" onClick={handlePhoneNext}>
+              Next
+            </button>
 
-    </div>
-  </div>
-)}
-{showSecondaryModal && (
-  <div className="modal-overlay">
-    <div className="modal-box">
+            <div
+              className="modal-cancel"
+              onClick={() => setShowPhoneAddModal(false)}
+            >
+              Cancel
+            </div>
 
-      <h3>Secondary Account Details</h3>
+          </div>
+        </div>
+      )}
+      {showSecondaryModal && (
+        <div className="modal-overlay">
+          <div className="modal-box">
 
-      {/* Account Holder Name */}
-      <div className="modal-input-wrapper">
-        <input
-          className="modal-input"
-          type="text"
-          placeholder="Enter Account Holder Name Here"
-          value={secondaryData.name}
-          onChange={(e) => handleSecondaryChange("name", e.target.value)}
-        />
-      </div>
-      {secondaryError.name && <p className="error-text">{secondaryError.name}</p>}
+            <h3>Secondary Account Details</h3>
 
-      {/* Bank Type */}
-      <div className="modal-input-wrapper">
-        <input
-        className="modal-input"
-          type="text"
-          placeholder="Enter Bank Type Here"
-          value={secondaryData.bankType}
-          onChange={(e) => handleSecondaryChange("bankType", e.target.value)}
-        />
-      </div>
-      {secondaryError.bankType && <p className="error-text">{secondaryError.bankType}</p>}
+            {/* Account Holder Name */}
+            <div className="modal-input-wrapper">
+              <input
+                className="modal-input"
+                type="text"
+                placeholder="Enter Account Holder Name Here"
+                value={secondaryData.name}
+                onChange={(e) => handleSecondaryChange("name", e.target.value)}
+              />
+            </div>
+            {secondaryError.name && <p className="error-text">{secondaryError.name}</p>}
 
-      {/* Bank Name */}
-      <div className="modal-input-wrapper">
-        <input
-        className="modal-input"
-          type="text"
-          placeholder="Enter Bank Name Here"
-          value={secondaryData.bankName}
-          onChange={(e) => handleSecondaryChange("bankName", e.target.value)}
-        />
-      </div>
-      {secondaryError.bankName && <p className="error-text">{secondaryError.bankName}</p>}
+            {/* Bank Type */}
+            <div className="modal-input-wrapper">
+              <input
+                className="modal-input"
+                type="text"
+                placeholder="Enter Bank Type Here"
+                value={secondaryData.bankType}
+                onChange={(e) => handleSecondaryChange("bankType", e.target.value)}
+              />
+            </div>
+            {secondaryError.bankType && <p className="error-text">{secondaryError.bankType}</p>}
 
-      {/* Account Number */}
-      <div className="modal-input-wrapper">
-        <input
-        className="modal-input"
-          type="text"
-          placeholder="Enter Account Number Here"
-          value={secondaryData.accountNumber}
-          onChange={(e) => handleSecondaryChange("accountNumber", e.target.value)}
-        />
-      </div>
-      {secondaryError.accountNumber && <p className="error-text">{secondaryError.accountNumber}</p>}
+            {/* Bank Name */}
+            <div className="modal-input-wrapper">
+              <input
+                className="modal-input"
+                type="text"
+                placeholder="Enter Bank Name Here"
+                value={secondaryData.bankName}
+                onChange={(e) => handleSecondaryChange("bankName", e.target.value)}
+              />
+            </div>
+            {secondaryError.bankName && <p className="error-text">{secondaryError.bankName}</p>}
 
-      {/* IFSC */}
-      <div className="modal-input-wrapper">
-        <input
-        className="modal-input"
-          type="text"
-          placeholder="Enter IFSC Code Here"
-          value={secondaryData.ifsc}
-          onChange={(e) => handleSecondaryChange("ifsc", e.target.value)}
-        />
-      </div>
-      {secondaryError.ifsc && <p className="error-text">{secondaryError.ifsc}</p>}
+            {/* Account Number */}
+            <div className="modal-input-wrapper">
+              <input
+                className="modal-input"
+                type="text"
+                placeholder="Enter Account Number Here"
+                value={secondaryData.accountNumber}
+                onChange={(e) => handleSecondaryChange("accountNumber", e.target.value)}
+              />
+            </div>
+            {secondaryError.accountNumber && <p className="error-text">{secondaryError.accountNumber}</p>}
 
-      {/* Actions */}
-      <button className="btn-primary" onClick={handleSecondarySave}>
-        Save
-      </button>
+            {/* IFSC */}
+            <div className="modal-input-wrapper">
+              <input
+                className="modal-input"
+                type="text"
+                placeholder="Enter IFSC Code Here"
+                value={secondaryData.ifsc}
+                onChange={(e) => handleSecondaryChange("ifsc", e.target.value)}
+              />
+            </div>
+            {secondaryError.ifsc && <p className="error-text">{secondaryError.ifsc}</p>}
 
-      <div
-        className="modal-cancel"
-        onClick={() => setShowSecondaryModal(false)}
-      >
-        Cancel
-      </div>
+            {/* Actions */}
+            <button className="btn-primary" onClick={handleSecondarySave}>
+              Save
+            </button>
 
-    </div>
-  </div>
-)}
+            <div
+              className="modal-cancel"
+              onClick={() => setShowSecondaryModal(false)}
+            >
+              Cancel
+            </div>
+
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -161,16 +161,13 @@ const ReferralListingOfReferralInvestor = () => {
   ];
   const navigate = useNavigate();
   const [filteredDeal, setFilteredDeal] = useState(data);
-  const totalItems = filteredDeal.length;
-  const [itemsPerPage, setItemsPerPage] = useState(250);
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
   const [currentPage, setCurrentPage] = useState(1);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedData = filteredDeal.slice(
-    startIndex,
-    startIndex + itemsPerPage
-  );
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   const [joiningSortOrder, setJoiningSortOrder] = useState("asc");
+  const totalItems = filteredDeal.length;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+  const paginatedData = filteredDeal.slice(startIndex, endIndex);
 
   const toggleJoiningFilter = () => {
     const sorted = [...filteredDeal].sort((a, b) => {
@@ -179,7 +176,7 @@ const ReferralListingOfReferralInvestor = () => {
         return new Date(`${year}-${month}-${day}`);
       };
 
-      const dateA = parseDate(a.joiningDate); // 👈 change field name
+      const dateA = parseDate(a.joiningDate);
       const dateB = parseDate(b.joiningDate);
 
       return joiningSortOrder === "asc"
@@ -192,16 +189,14 @@ const ReferralListingOfReferralInvestor = () => {
     setCurrentPage(1);
   };
   const handleView = (row) => {
-    console.log("View:", row);
-
-    // 👉 Check which flow user is in
+    //  Check which flow user is in
     if (location.pathname.includes("/investor/referral/listing")) {
-      // 🟣 Referral flow
+      //  Referral flow
       navigate("/investor/referral/listing/referee", {
         state: { referee: row }
       });
     } else {
-      // 🟢 Standard flow
+      //  Standard flow
       navigate("/investor/referral-listing/referee", {
         state: row
       });
@@ -215,152 +210,134 @@ const ReferralListingOfReferralInvestor = () => {
 
   return (
     <div className="referral-listing-page">
-      <div className="referral-table-card">
-        <table>
-          <thead>
-            <tr>
-              <th>Sr no.</th>
-              <th className="th-with-filter">
-                Date of Joining
-                <img
-                  src={FilterIcon}
-                  alt="filter"
-                  className="filter-icon"
-                  onClick={toggleJoiningFilter}
-                />
-              </th>
-              <th>Referee name</th>
-              <th>
-                <div className="th-with-info">
-                  Referee Investment
-                  <span className="info-wrapper">
-                    <span className="info-icon">i</span>
-                    <span className="tooltip-box">
-                      The new person who signs up/applies after being referred
-                      (e.g. , the friend joining an app).
-                    </span>
-                  </span>
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sr no.</th>
+                      <th className="th-with-filter">
+                        Date of Joining
+                        <img
+                          src={FilterIcon}
+                          alt="filter"
+                          className="filter-icon"
+                          onClick={toggleJoiningFilter}
+                        />
+                      </th>
+                      <th>Referee name</th>
+                      <th>
+                        <div className="th-with-info">
+                          Referee Investment
+                          <span className="info-wrapper">
+                            <span className="info-icon">i</span>
+                            <span className="tooltip-box">
+                              The new person who signs up/applies after being referred
+                              (e.g. , the friend joining an app).
+                            </span>
+                          </span>
+                        </div>
+                      </th>
+                      <th>Referee Earnings</th>
+                      <th>Referee TDS</th>
+                      <th>
+                        <div className="th-with-info">
+                          Referrer Earnings
+                          <span className="info-wrapper">
+                            <span className="info-icon">i</span>
+                            <span className="tooltip-box">
+                              The existing user who sends the referral.
+                            </span>
+                          </span>
+                        </div>
+                      </th>
+                      <th>Referrer TDS</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {paginatedData.map((row) => (
+                      <tr key={row.id}>
+                        <td>{row.id}</td>
+                        <td>{row.joiningDate}</td>
+                        <td>{row.name}</td>
+                        <td>{row.investment}</td>
+                        <td>{row.earnings}</td>
+                        <td>{row.tds}</td>
+                        <td>{row.referrerEarnings}</td>
+                        <td>{row.referrerTds}</td>
+                        <td className="action-cell">
+                          <img
+                            src={EyeIcon}
+                            alt="view"
+                            className="action-icon"
+                            onClick={() => handleView(row)}
+                          />
+                          <img
+                            src={DeleteIcon}
+                            alt="delete"
+                            className="action-icon delete"
+                            onClick={() => handleDelete(row.id)}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
+                <div className="pagination-controls">
+                  <button className="page-btn">«</button>
+                  <button
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  >
+                    ‹
+                  </button>
+                  <span className="page-number active">{currentPage}</span>
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
+                    }
+                  >
+                    ›
+                  </button>
+                  <button className="page-btn">»</button>
                 </div>
-              </th>
-              <th>Referee Earnings</th>
-              <th>Referee TDS</th>
-              <th>
-                <div className="th-with-info">
-                  Referrer Earnings
-                  <span className="info-wrapper">
-                    <span className="info-icon">i</span>
-                    <span className="tooltip-box">
-                      The existing user who sends the referral.
-                    </span>
-                  </span>
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <option value={15}>15</option>
+                    <option value={20}>20</option>
+                    <option value={30}>30</option>
+                    <option value={40}>40</option>
+                    <option value={50}>50</option>
+                  </select>
+                  <span>Items Per Page</span>
                 </div>
-              </th>
-              <th>Referrer TDS</th>
-              <th>Action</th>
-            </tr>
-          </thead>
+              </div>
 
-          <tbody>
-            {paginatedData.map((row) => (
-              <tr key={row.id}>
-                <td>{row.id}</td>
-                <td>{row.joiningDate}</td>
-                <td>{row.name}</td>
-                <td>{row.investment}</td>
-                <td>{row.earnings}</td>
-                <td>{row.tds}</td>
-                <td>{row.referrerEarnings}</td>
-                <td>{row.referrerTds}</td>
-                <td className="action-cell">
-                  <img
-                    src={EyeIcon}
-                    alt="view"
-                    className="action-icon"
-                    onClick={() => handleView(row)}
-                  />
-                  <img
-                    src={DeleteIcon}
-                    alt="delete"
-                    className="action-icon delete"
-                    onClick={() => handleDelete(row.id)}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="pagination">
-        <div className="pagination-left">
-
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage(1)}
-            disabled={currentPage === 1}
-          >
-            ««
-          </button>
-
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-          >
-            «
-          </button>
-
-          {[...Array(totalPages)].map((_, i) => (
-            <button
-              key={i}
-              className={`page-number ${currentPage === i + 1 ? "active" : ""}`}
-              onClick={() => setCurrentPage(i + 1)}
-            >
-              {i + 1}
-            </button>
-          ))}
-
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-          >
-            »
-          </button>
-
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage(totalPages)}
-            disabled={currentPage === totalPages}
-          >
-            »»
-          </button>
-
-          <select
-            className="page-select"
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={5}>5</option>
-            <option value={10}>10</option>
-            <option value={20}>20</option>
-            <option value={50}>50</option>
-            <option value={100}>100</option>
-            <option value={250}>250</option>
-            <option value={500}>500</option>
-            <option value={1000}>1000</option>
-          </select>
-
-          <span className="items-label">Items Per Page</span>
-        </div>
-
-        <div className="pagination-right">
-          {Math.min(currentPage * itemsPerPage, totalItems)}/{totalItems}
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
     </div>
   );
 };

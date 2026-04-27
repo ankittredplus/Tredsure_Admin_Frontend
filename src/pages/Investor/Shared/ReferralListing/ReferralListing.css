@@ -1,28 +1,206 @@
 .referral-listing-page {
-  padding: 0
+  padding: 0;
 }
 
-.referral-table-card {
-  background: rgba(255,255,255,0.02);
+.referral-listing-page .si-table-card table thead th {
+  text-align: left;
+}
+
+.referral-listing-page .page-counter {
+  background: #0e1628;
+  border: 1px solid #1e2a44;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* ── RESPONSIVE FIX: full width on all screens ── */
+.referral-listing-page .vendor-table-container,
+.referral-listing-page .page-wrapper,
+.referral-listing-page .si-table-scroll-outer,
+.referral-listing-page .si-table-card {
+  width: 100% !important;
+  height: auto !important;
+  min-height: unset !important;
+}
+
+.referral-listing-page .si-table-card {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: none !important;
+}
+
+.referral-listing-page .si-table-card table {
+  width: 100% !important;
+  height: auto !important;
+  min-height: unset !important;
+  flex-shrink: 0 !important;
+  table-layout: auto;
+}
+
+.referral-listing-page .si-table-card table tbody,
+.referral-listing-page .si-table-card table tbody tr {
+  height: auto !important;
+  min-height: unset !important;
+}
+
+/* ── LEFT ALIGN: filter header ── */
+.referral-listing-page .th-with-filter {
+  justify-content: flex-start !important;
+}
+
+/* ── LEFT ALIGN: th-with-info headers ── */
+.referral-listing-page .th-with-info {
+  justify-content: flex-start !important;
+}
+
+/* ── LEFT ALIGN: all body cells ── */
+.referral-listing-page .si-table-card table tbody td {
+  text-align: left;
+}
+
+/* ── HORIZONTAL SCROLL on small screens ── */
+.referral-listing-page .si-table-scroll-outer {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 0 2px;
+  
+}
+
+.referral-listing-page .th-with-filter {
+  justify-content: flex-start !important;
+  align-items: left !important;
+  height: 100% !important;
+  padding: 14px 24px 24px 24px !important;
+}
+
+.referral-listing-page thead th span {
+ margin: 0 !important;
+}
+
+.th-with-info {
+  display: flex;
+  justify-content: flex-start;
+  align-items: left;
+  gap: 6px;
+  position: relative;
+}
+
+.info-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.info-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.info-icon:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+}
+
+/* TOOLTIP */
+.tooltip-box {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 380px;
+  min-width: 260px;
+  padding: 16px 20px;
   border-radius: 18px;
-  padding: 18px;
+  background: linear-gradient(145deg, #070811, #11121B);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: normal;
+  word-break: break-word;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 999;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.info-wrapper:hover .tooltip-box {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 768px) {
+  .tooltip-box {
+    left: 0;
+    transform: none;
+    max-width: 240px;
+  }
 }
 
 thead th {
-  padding: 14px;
-  font-size: 14px;
-  text-align: center;
+  position: relative;
+  overflow: visible;
+}
+
+.th-with-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.filter-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.2s;
+}
+
+.filter-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.action-cell {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.action-icon {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: 0.2s;
   color: #ffffff;
-  background: linear-gradient(
-    90deg,
-    rgba(30,41,59,0.5),
-    rgba(15,23,42,0.5)
-  );
+}
+
+.action-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.action-icon.delete:hover {
+  filter: brightness(0.8) saturate(2);
 }
 
 tbody td {
@@ -91,140 +269,3 @@ tbody td {
   color: #ffffff;
 }
 
-/* HEADER ALIGNMENT */
-.th-with-info {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  position: relative;
-}
-
-/* INFO WRAPPER */
-.info-wrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-/* INFO ICON */
-.info-icon {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  color: #cbd5e1;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.info-icon:hover {
-  background: rgba(255,255,255,0.18);
-  color: white;
-}
-
-/* TOOLTIP */
-.tooltip-box {
-  position: absolute;
-  top: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: max-content;
-  max-width: 380px;   /* control max width */
-  min-width: 260px;
-
-  padding: 16px 20px;
-  border-radius: 18px;
-
-  background: linear-gradient(
-    135deg,
-    rgba(30,41,59,0.96),
-    rgba(15,23,42,0.96)
-  );
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  border: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-
-  color: #ffffff;
-  font-size: 14px;
-  line-height: 1.6;
-
-  white-space: normal;       /* 🔥 IMPORTANT */
-  word-break: break-word;    /* 🔥 IMPORTANT */
-
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.25s ease;
-  z-index: 999;
-}
-/* SHOW ON HOVER */
-.info-wrapper:hover .tooltip-box {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .tooltip-box {
-    left: 0;
-    transform: none;
-    max-width: 240px;
-  }
-}
-
-thead th {
-  position: relative;   /* 🔥 required for absolute tooltip */
-  overflow: visible;    /* 🔥 prevents clipping */
-}
-
-.th-with-filter {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.filter-icon {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  cursor: pointer;
-  opacity: 0.8;
-  transition: 0.2s;
-}
-
-.filter-icon:hover {
-  opacity: 1;
-  transform: scale(1.1);
-}
-.action-cell {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.action-icon {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-  transition: 0.2s;
-  color: #ffffff;
-}
-
-.action-icon:hover {
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-.action-icon.delete:hover {
-  filter: brightness(0.8) saturate(2);
-}

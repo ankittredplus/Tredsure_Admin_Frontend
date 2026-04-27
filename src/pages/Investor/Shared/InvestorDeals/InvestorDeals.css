@@ -2,80 +2,58 @@
   padding: 0;
 }
 
-.deals-table-card {
-  background: linear-gradient(135deg, rgba(10,12,20,0.9), rgba(20,22,35,0.85));
-  border-radius: 18px;
-  padding: 16px;
-  margin-top: 20px;
-}
-tbody tr:hover {
-  background: rgba(255,255,255,0.02);
+/* Header left aligned */
+.investor-deals-page .si-table-card table thead th {
+  text-align: left;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+/* All data cells left aligned */
+.investor-deals-page .si-table-card table tbody td {
+  text-align: left;
 }
 
-thead tr {
-  background: rgba(255,255,255,0.03);
-  border-radius: 12px;
+/* Fix vertical gap — shrink table to fit content */
+.investor-deals-page .si-table-scroll-outer {
+  height: auto !important;
+  min-height: unset !important;
+  flex: none !important;
+  padding: 0 0 0 2px;
 }
 
-tbody td {
-  padding: 14px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  color: #e2e8f0;   /* FIX */
+.investor-deals-page .si-table-card {
+  height: auto !important;
+  min-height: unset !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
-
-.deals-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 20px;
+.investor-deals-page .si-table-card table {
+  height: auto !important;
+  min-height: unset !important;
+  flex-shrink: 0 !important;
 }
 
-.pagination-left span {
-  margin: 0 6px;
-  cursor: pointer;
+.investor-deals-page .si-table-card table tbody {
+  height: auto !important;
+  min-height: unset !important;
 }
 
-.pagination-left .active {
-  font-weight: bold;
+.investor-deals-page .si-table-card table tbody tr {
+  height: auto !important;
+  min-height: unset !important;
 }
 
-.deals-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 18px;
+.investor-deals-page .vendor-table-container {
+  height: auto !important;
+  min-height: unset !important;
 }
 
-/* existing pagination buttons stay same */
-.pagination-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.investor-deals-page .page-wrapper {
+  height: auto !important;
+  min-height: unset !important;
 }
 
-.items-per-page {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #9aa4b2;
-  font-size: 13px;
-}
-
-.ipp-select {
-  background: #0e1628;
-  border: 1px solid #1e2a44;
-  border-radius: 8px;
-  padding: 6px 10px;
-  color: #fff;
-}
-
-.page-counter {
+.investor-deals-page .page-counter {
   background: #0e1628;
   border: 1px solid #1e2a44;
   border-radius: 10px;
@@ -84,46 +62,19 @@ tbody td {
   color: #ffffff;
   opacity: 1;
 }
-.page-btn img {
-  width: 14px;
-  height: 14px;
-  filter: brightness(0) invert(1);
+
+.investor-deals-page .vendor-table-container,
+.investor-deals-page .page-wrapper,
+.investor-deals-page .si-table-scroll-outer,
+.investor-deals-page .si-table-card {
+  width: 100% !important;
 }
 
-.page-btn {
-  background: #0e1628;
-  border: 1px solid #1e2a44;
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.page-btn {
-  background: #0f1b33;
-  border: 1px solid #263659;
+.investor-deals-page .si-table-card table {
+  width: 100% !important;
+  table-layout: auto;
 }
 
-.th-with-filter {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.filter-icon {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  cursor: pointer;
-  opacity: 0.8;
-  transition: 0.2s;
-}
-
-.filter-icon:hover {
-  opacity: 1;
-  transform: scale(1.1);
+.investor-deals-page .th-with-filter {
+  justify-content: flex-start !important;
 }
