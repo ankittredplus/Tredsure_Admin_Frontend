@@ -1,13 +1,11 @@
 import React from "react";
-import "./LegalCompliance.css"; // ✅ reuse same CSS
+import "./LegalCompliance.css"; 
 import CoreFinanacialIcon from "../../../assets/images/corefinancial.png";
 
-const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
+const CoreFinancialsSummary = ({ formData, setFormData, errors, setErrors }) => {
   const handleChange = (key, value) => {
-    setFormData({
-      ...formData,
-      [key]: value,
-    });
+    setFormData({ ...formData, [key]: value });
+    setErrors((prev) => ({ ...prev, [key]: "" }));
   };
 
   return (
@@ -26,18 +24,16 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               <div className="form-group" key={fy}>
                 <div className="input-with-icon fy-input">
                   <img src={CoreFinanacialIcon} alt="icon" />
-                            
                   <span className="fy-label">{fy}:</span>
-                            
                   <input
                     type="text"
                     placeholder="Enter value"
                     value={formData[`revenue_${fy}`] || ""}
-                    onChange={(e) =>
-                      handleChange(`revenue_${fy}`, e.target.value)
-                    }
+                    className={errors[`revenue_${fy}`] ? "input-error" : ""}
+                    onChange={(e) => handleChange(`revenue_${fy}`, e.target.value)}
                   />
                 </div>
+                {errors[`revenue_${fy}`] && <small className="error">{errors[`revenue_${fy}`]}</small>}
               </div>
             ))}
 
@@ -53,9 +49,11 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               type="text"
               placeholder="Enter Net Worth"
               value={formData.netWorth || ""}
+              className={errors.netWorth ? "input-error" : ""}
               onChange={(e) => handleChange("netWorth", e.target.value)}
             />
           </div>
+          {errors.netWorth && <small className="error">{errors.netWorth}</small>}
         </div>
 
         <div className="form-group">
@@ -66,9 +64,11 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               type="text"
               placeholder="Enter Net Profit"
               value={formData.netProfit || ""}
+              className={errors.netProfit ? "input-error" : ""}
               onChange={(e) => handleChange("netProfit", e.target.value)}
             />
           </div>
+          {errors.netProfit && <small className="error">{errors.netProfit}</small>}
         </div>
 
         {/* Receivables + Profitability + Market */}
@@ -80,9 +80,11 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               type="text"
               placeholder="Enter Receivables"
               value={formData.receivables || ""}
+              className={errors.receivables ? "input-error" : ""}
               onChange={(e) => handleChange("receivables", e.target.value)}
             />
           </div>
+          {errors.receivables && <small className="error">{errors.receivables}</small>}
         </div>
 
         <div className="form-group">
@@ -93,9 +95,11 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               type="text"
               placeholder="Positive / Negative"
               value={formData.profitability || ""}
+              className={errors.profitability ? "input-error" : ""}
               onChange={(e) => handleChange("profitability", e.target.value)}
             />
           </div>
+          {errors.profitability && <small className="error">{errors.profitability}</small>}
         </div>
 
         <div className="form-group">
@@ -106,9 +110,11 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               type="text"
               placeholder="Positive / Negative"
               value={formData.market || ""}
+              className={errors.market ? "input-error" : ""}
               onChange={(e) => handleChange("market", e.target.value)}
             />
           </div>
+          {errors.market && <small className="error">{errors.market}</small>}
         </div>
 
         {/* Operating Cash Flow */}
@@ -120,18 +126,16 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
               <div className="form-group" key={fy}>
                 <div className="input-with-icon fy-input">
                   <img src={CoreFinanacialIcon} alt="icon" />
-                            
                   <span className="fy-label">{fy}:</span>
-                            
                   <input
                     type="text"
                     placeholder="Enter value"
-                    value={formData[`revenue_${fy}`] || ""}
-                    onChange={(e) =>
-                      handleChange(`revenue_${fy}`, e.target.value)
-                    }
+                    value={formData[`ocf_${fy}`] || ""}
+                    className={errors[`ocf_${fy}`] ? "input-error" : ""}
+                    onChange={(e) => handleChange(`ocf_${fy}`, e.target.value)}
                   />
                 </div>
+                {errors[`ocf_${fy}`] && <small className="error">{errors[`ocf_${fy}`]}</small>}
               </div>
             ))}
           </div>
@@ -155,11 +159,11 @@ const CoreFinancialsSummary = ({ formData, setFormData, errors }) => {
                     type="text"
                     placeholder="Enter value"
                     value={formData[item.key] || ""}
-                    onChange={(e) =>
-                      handleChange(item.key, e.target.value)
-                    }
+                    className={errors[item.key] ? "input-error" : ""}
+                    onChange={(e) => handleChange(item.key, e.target.value)}
                   />
                 </div>
+                {errors[item.key] && <small className="error">{errors[item.key]}</small>}
               </div>
             ))}
           </div>

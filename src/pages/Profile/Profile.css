@@ -272,6 +272,7 @@ input {
 .modal-box p {
   text-align: center;
 }
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
     .profile-layout {

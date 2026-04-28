@@ -465,7 +465,7 @@ const InvestorDetailsIndividual = () => {
             className="section-header"
             onClick={() => setShowPersonal((prev) => !prev)}
           >
-            <span className="section-title">Personal Details</span>
+            <span className="section-title" style ={{color: "white"}}>Personal Details</span>
             <span className="section-icon">
               {showPersonal ? "⌃" : "⌄"}
             </span>
@@ -563,7 +563,7 @@ const InvestorDetailsIndividual = () => {
                 className="section-header"
                 onClick={() => setShowNetwork((prev) => !prev)}
               >
-                <span className="section-title">Network Performance</span>
+                <span className="section-title" style={{ color: "white" }}>Network Performance</span>
                 <span className={`section-icon ${showNetwork ? "rotate" : ""}`}>
                   ⌃
                 </span>
@@ -812,7 +812,7 @@ const InvestorDetailsIndividual = () => {
                 placeholder="Enter email address here"
               />
             </div>
-            {emailError && <p className="error-text">{emailError}</p>}
+            {emailError && <p className="error-text" style={{ textAlign: "left"}}>{emailError}</p>}
             <button
               className="btn-primary"
               onClick={handleNext}
@@ -856,7 +856,7 @@ const InvestorDetailsIndividual = () => {
               />
             </div>
 
-            {phoneError && <p className="error-text">{phoneError}</p>}
+            {phoneError && <p className="error-text" style={{ textAlign: "left"}}>{phoneError}</p>}
 
             <button className="btn-primary" onClick={handlePhoneNext}>
               Next
@@ -932,7 +932,7 @@ const InvestorDetailsIndividual = () => {
                 onChange={(e) => handleSecondaryChange("name", e.target.value)}
               />
             </div>
-            {secondaryError.name && <p className="error-text">{secondaryError.name}</p>}
+            {secondaryError.name && <p className="error-text" style={{ textAlign: "left"}}>{secondaryError.name}</p>}
 
             {/* Bank Type */}
             <div className="modal-input-wrapper">
@@ -944,7 +944,7 @@ const InvestorDetailsIndividual = () => {
                 onChange={(e) => handleSecondaryChange("bankType", e.target.value)}
               />
             </div>
-            {secondaryError.bankType && <p className="error-text">{secondaryError.bankType}</p>}
+            {secondaryError.bankType && <p className="error-text" style={{ textAlign: "left"}}>{secondaryError.bankType}</p>}
 
             {/* Bank Name */}
             <div className="modal-input-wrapper">
@@ -956,7 +956,7 @@ const InvestorDetailsIndividual = () => {
                 onChange={(e) => handleSecondaryChange("bankName", e.target.value)}
               />
             </div>
-            {secondaryError.bankName && <p className="error-text">{secondaryError.bankName}</p>}
+            {secondaryError.bankName && <p className="error-text" style={{ textAlign: "left"}}>{secondaryError.bankName}</p>}
 
             {/* Account Number */}
             <div className="modal-input-wrapper">
@@ -968,7 +968,7 @@ const InvestorDetailsIndividual = () => {
                 onChange={(e) => handleSecondaryChange("accountNumber", e.target.value)}
               />
             </div>
-            {secondaryError.accountNumber && <p className="error-text">{secondaryError.accountNumber}</p>}
+            {secondaryError.accountNumber && <p className="error-text" style={{ textAlign: "left"}}>{secondaryError.accountNumber}</p>}
 
             {/* IFSC */}
             <div className="modal-input-wrapper">
@@ -980,7 +980,7 @@ const InvestorDetailsIndividual = () => {
                 onChange={(e) => handleSecondaryChange("ifsc", e.target.value)}
               />
             </div>
-            {secondaryError.ifsc && <p className="error-text">{secondaryError.ifsc}</p>}
+            {secondaryError.ifsc && <p className="error-text" style={{ textAlign: "left"}}>{secondaryError.ifsc}</p>}
 
             {/* Actions */}
             <div className="modal-actions modal-actions--vertical">

@@ -1,41 +1,43 @@
 .investor-submission-page {
   padding: 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
-/* CARD */
+/* CARD — added border + overflow for box look & responsive scroll */
 .submission-card {
-  width: 100%;
+  width: fit-content;
+  min-width: 480px;
+  max-width: 100%;
+  margin-top: 20px;
   background: rgba(255, 255, 255, 0.02);
   border-radius: 18px;
   padding: 18px;
-  margin-top: 20px;
   backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* TABLE */
+/* TABLE — removed table-layout: fixed so columns flex naturally */
 .submission-card table {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed; /* ensures header + body alignment */
+  /* prevents columns collapsing too narrow; card scrolls instead */
 }
 
 /* HEADER */
 .submission-card thead th {
-  text-align: center;
+  text-align: left;
   padding: 14px 16px;
   font-size: 14px;
   font-weight: 500;
   color: #ffffff;
-  background: linear-gradient(
-    90deg,
-    rgba(30, 41, 59, 0.5),
-    rgba(15, 23, 42, 0.5)
-  );
+  background: linear-gradient(90deg,
+      rgba(30, 41, 59, 0.5),
+      rgba(15, 23, 42, 0.5));
 }
 
-/* HEADER ROUNDED CORNERS */
 .submission-card thead th:first-child {
   border-top-left-radius: 12px;
   border-bottom-left-radius: 12px;
@@ -56,49 +58,35 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* ROW HEIGHT */
 .submission-card tbody tr {
   height: 54px;
 }
 
-/* COLUMN WIDTHS (important for alignment) */
+/* COLUMN WIDTHS — only Sr no. and Action are fixed; rest flex */
 .submission-card th:nth-child(1),
 .submission-card td:nth-child(1) {
-  width: 60px;
-}
-
-.submission-card th:nth-child(2),
-.submission-card td:nth-child(2) {
-  width: 38%;
-}
-
-.submission-card th:nth-child(3),
-.submission-card td:nth-child(3) {
-  width: 150px;
-}
-
-.submission-card th:nth-child(4),
-.submission-card td:nth-child(4) {
-  width: 150px;
+  width: 52px;
 }
 
 .submission-card th:nth-child(5),
 .submission-card td:nth-child(5) {
-  width: 70px;
-  text-align: center;
+  width: 64px;
+  text-align: left;
 }
 
 /* STATUS */
 td:nth-child(4) {
   text-align: left;
 }
+
 td:nth-child(5),
 th:nth-child(5) {
   text-align: left;
-  width: 80px;
 }
+
 .status-select,
-.approved {
+.approved,
+.status-pill {
   width: 120px;
   height: 34px;
   border-radius: 10px;
@@ -107,27 +95,29 @@ th:nth-child(5) {
   align-items: center;
   justify-content: center;
 }
-/* SELECT STYLE */
+
 .status-select {
-  background: #0e1628;
-  border: 1px solid #1e2a44;
-  color: #fff;
+  background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.10));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
   padding: 0 10px;
 }
 
-/* APPROVED BUTTON */
 .approved {
-  background: #22c55e;
+  background: #27AE60;
   color: white;
   border: none;
 }
-/* ACTION ICON */
+
 .download-icon {
   width: 26px;
   cursor: pointer;
   opacity: 0.9;
   transition: 0.2s;
 }
+
 .status-pill {
   width: 120px;
   height: 34px;
@@ -138,10 +128,12 @@ th:nth-child(5) {
   justify-content: center;
   color: white;
 }
+
 .download-icon:hover {
   opacity: 1;
   transform: scale(1.1);
 }
+
 .rejected {
   background: #ef4444;
   color: white;
@@ -168,14 +160,12 @@ th:nth-child(5) {
   width: 420px;
   border-radius: 20px;
   padding: 24px;
-  background: linear-gradient(
-    145deg,
-    rgba(30, 41, 59, 0.6),
-    rgba(15, 23, 42, 0.7)
-  );
-  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(145deg,
+      rgba(30, 41, 59, 0.6),
+      rgba(15, 23, 42, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(18px);
-  box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
 }
 
 .rejection-modal h3 {
@@ -188,7 +178,7 @@ th:nth-child(5) {
   width: 100%;
   height: 110px;
   border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   background: #020617;
   color: #fff;
   padding: 12px;
@@ -202,6 +192,7 @@ th:nth-child(5) {
   gap: 12px;
   margin-top: 18px;
 }
+
 .submit-btn {
   background: #22c55e;
   border: none;
@@ -213,10 +204,149 @@ th:nth-child(5) {
 }
 
 .cancel-btn {
-  background: rgba(255,255,255,0.12);
+  background: rgba(255, 255, 255, 0.12);
   border: none;
   padding: 10px 18px;
   border-radius: 10px;
   color: #e2e8f0;
   cursor: pointer;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+
+/* Laptop / small desktop */
+@media (max-width: 1024px) {
+
+  .status-select,
+  .approved,
+  .rejected,
+  .status-pill {
+    width: 100px;
+  }
+
+  .submission-card thead th,
+  .submission-card tbody td {
+    padding: 12px 10px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .submission-card {
+    padding: 12px;
+    margin-top: 14px;
+  }
+
+  .submission-card thead th,
+  .submission-card tbody td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .status-select,
+  .approved,
+  .rejected,
+  .status-pill {
+    width: 90px;
+    font-size: 12px;
+  }
+
+  .submission-card th:nth-child(1),
+  .submission-card td:nth-child(1) {
+    width: 36px;
+  }
+
+  .rejection-modal {
+    width: 90vw;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+
+  .submission-card thead th,
+  .submission-card tbody td {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .submission-card tbody tr {
+    height: 44px;
+  }
+
+  .status-select,
+  .approved,
+  .rejected,
+  .status-pill {
+    width: 80px;
+    font-size: 11px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .download-icon {
+    width: 20px;
+  }
+}
+
+/* Ultra mobile */
+@media (max-width: 360px) {
+
+  .submission-card thead th,
+  .submission-card tbody td {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+
+  .status-select,
+  .approved,
+  .rejected,
+  .status-pill {
+    width: 70px;
+    font-size: 10px;
+  }
+}
+
+.submission-custom-select-wrapper {
+  position: relative;
+  width: 120px;
+}
+
+.submission-custom-select-btn {
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: #0e1628;
+  border: 1px solid #1e2a44;
+  color: #fff;
+  padding: 0 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.submission-custom-select-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: #0e1628;
+  border: 1px solid #1e2a44;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.submission-custom-select-option {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #fff;
+  background: #0e1628;
+  cursor: pointer;
+}
+
+.submission-custom-select-option:hover {
+  background: #1a56db;
 }

@@ -11,19 +11,19 @@ const DealRow = ({ item, type, onDelete }) => {
       <td>{item.srNo}</td>
 
       <td
-        className="investor-link"
-        onClick={() =>
-                    navigate(`/deals/${type}/detail/${item.id}`, {
-            state: { mode: "view", deal: item },
-          })
-        }
+      className="investor-link"
+      onClick={() =>
+          navigate(`/deals/${type}/detail/${item.id}`, {
+          state: { mode: "view", deal: item },
+        })
+      }
       >
         {item.name}
       </td>
 
       <td>{item.dateOfDeal}</td>
 
-      {/* ✅ PRESENT */}
+      {/* PRESENT */}
       {type === "present" && (
         <>
           <td>₹ {item.dealAmount?.toLocaleString()}</td>
@@ -62,43 +62,43 @@ const DealRow = ({ item, type, onDelete }) => {
         </>
       )}
 
-<td className="action-cell">
+      <td className="action-cell">
 
-  {/* ✅ FUTURE → Edit + View + Delete */}
-  {type === "future" && (
-    <img
-      src={EditIcon}
-      alt="edit"
-      className="action-icon"
-      onClick={() =>
-        navigate("/deals/create")
-      }
-    /> 
-  )}
+        {/* ✅ FUTURE → Edit + View + Delete */}
+        {type === "future" && (
+          <img
+            src={EditIcon}
+            alt="edit"
+            className="action-icon"
+            onClick={() =>
+              navigate("/deals/create")
+            }
+          />
+        )}
 
-  {/* ✅ VIEW (ALL TYPES) */}
-  <span
-    className="view-icon"
-    onClick={() =>
-      navigate(`/deals/${type}/detail/${item.id}`, {
-  state: { mode: "view", deal: item },
-})
-    }
-  >
-    👁
-  </span>
+        {/* ✅ VIEW (ALL TYPES) */}
+        <span
+          className="view-icon"
+          onClick={() =>
+            navigate(`/deals/${type}/detail/${item.id}`, {
+              state: { mode: "view", deal: item },
+            })
+          }
+        >
+          👁
+        </span>
 
-  {/* ✅ DELETE → only for present & future */}
-  {(type === "present" || type === "future") && (
-    <img
-      src={DeleteIcon}
-      alt="delete"
-      className="action-icon"
-      onClick={() => onDelete(item.id)}
-    />
-  )}
+        {/* ✅ DELETE → only for present & future */}
+        {(type === "present" || type === "future") && (
+          <img
+            src={DeleteIcon}
+            alt="delete"
+            className="action-icon"
+            onClick={() => onDelete(item.id)}
+          />
+        )}
 
-</td>
+      </td>
     </tr>
   );
 };

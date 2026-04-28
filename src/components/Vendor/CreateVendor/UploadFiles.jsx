@@ -4,10 +4,10 @@ import UploadIcon from "../../../assets/images/upload.png";
 const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
 
   const handleFileChange = (field, file) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [field]: file
-    });
+    }));
   };
 
   return (
@@ -463,14 +463,23 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
           <div className="upload-grid">
 
             <div className="form-group">
-              <label className={`upload-item ${errors.plStatements ? "input-error" : ""} ${formData.plStatements ? "filled" : "placeholder"}`}>
+              <label className={`upload-item ${errors.plStatements ? "input-error" : ""} ${formData.plStatements?.length > 0 ? "filled" : "placeholder"}`}>
                 <img src={UploadIcon} alt="upload" />
-                {formData.plStatements?.name || "3 Years P&L Statements"}
+                {formData.plStatements?.length > 0
+                  ? formData.plStatements.map(f => f.name).join(", ")
+                  : "3 Years P&L Statements"}
                 <input
                   type="file"
                   hidden
+                  multiple
                   onChange={(e) => {
-                    handleFileChange("plStatements", e.target.files[0]);
+                    const newFiles = Array.from(e.target.files);
+
+                    handleFileChange("plStatements", [
+                      ...(formData.plStatements || []),
+                      ...newFiles
+                    ]);
+
                     setErrors((prev) => ({ ...prev, plStatements: "" }));
                   }}
                 />
@@ -479,51 +488,105 @@ const UploadFiles = ({ formData, setFormData, errors, setErrors }) => {
             </div>
 
             <div className="form-group">
-              <label className={`upload-item ${errors.balanceSheets ? "input-error" : ""} ${formData.balanceSheets ? "filled" : "placeholder"}`}>
+              <label
+                className={`upload-item ${errors.balanceSheets ? "input-error" : ""
+                  } ${formData.balanceSheets?.length ? "filled" : "placeholder"
+                  }`}
+              >
                 <img src={UploadIcon} alt="upload" />
-                {formData.balanceSheets?.name || "3 Years Balance Sheets"}
+
+                {formData.balanceSheets?.length
+                  ? formData.balanceSheets.map(f => f.name).join(", ")
+                  : "3 Years Balance Sheets"}
+
                 <input
                   type="file"
                   hidden
+                  multiple  
                   onChange={(e) => {
-                    handleFileChange("balanceSheets", e.target.files[0]);
+                    const newFiles = Array.from(e.target.files);
+
+                    handleFileChange("balanceSheets", [
+                      ...(formData.balanceSheets || []),
+                      ...newFiles
+                    ]);
+
                     setErrors((prev) => ({ ...prev, balanceSheets: "" }));
                   }}
                 />
               </label>
-              {errors.balanceSheets && <small className="error">{errors.balanceSheets}</small>}
+
+              {errors.balanceSheets && (
+                <small className="error">{errors.balanceSheets}</small>
+              )}
             </div>
 
             <div className="form-group">
-              <label className={`upload-item ${errors.itrDocuments ? "input-error" : ""} ${formData.itrDocuments ? "filled" : "placeholder"}`}>
+              <label
+                className={`upload-item ${errors.itrDocuments ? "input-error" : ""
+                  } ${formData.itrDocuments?.length ? "filled" : "placeholder"
+                  }`}
+              >
                 <img src={UploadIcon} alt="upload" />
-                {formData.itrDocuments?.name || "3 Years ITR here"}
+
+                {formData.itrDocuments?.length
+                  ? formData.itrDocuments.map(f => f.name).join(", ")
+                  : "3 Years ITR here"}
+
                 <input
                   type="file"
                   hidden
+                  multiple   
                   onChange={(e) => {
-                    handleFileChange("itrDocuments", e.target.files[0]);
+                    const newFiles = Array.from(e.target.files);
+
+                    handleFileChange("itrDocuments", [
+                      ...(formData.itrDocuments || []),
+                      ...newFiles
+                    ]);
+
                     setErrors((prev) => ({ ...prev, itrDocuments: "" }));
                   }}
                 />
               </label>
-              {errors.itrDocuments && <small className="error">{errors.itrDocuments}</small>}
+
+              {errors.itrDocuments && (
+                <small className="error">{errors.itrDocuments}</small>
+              )}
             </div>
 
             <div className="form-group">
-              <label className={`upload-item ${errors.bankStatements ? "input-error" : ""} ${formData.bankStatements ? "filled" : "placeholder"}`}>
+              <label
+                className={`upload-item ${errors.bankStatements ? "input-error" : ""
+                  } ${formData.bankStatements?.length ? "filled" : "placeholder"
+                  }`}
+              >
                 <img src={UploadIcon} alt="upload" />
-                {formData.bankStatements?.name || "6 Month Bank Statements"}
+
+                {formData.bankStatements?.length
+                  ? formData.bankStatements.map(f => f.name).join(", ")
+                  : "6 Month Bank Statements"}
+
                 <input
                   type="file"
                   hidden
+                  multiple
                   onChange={(e) => {
-                    handleFileChange("bankStatements", e.target.files[0]);
+                    const newFiles = Array.from(e.target.files);
+
+                    handleFileChange("bankStatements", [
+                      ...(formData.bankStatements || []),
+                      ...newFiles
+                    ]);
+
                     setErrors((prev) => ({ ...prev, bankStatements: "" }));
                   }}
                 />
               </label>
-              {errors.bankStatements && <small className="error">{errors.bankStatements}</small>}
+
+              {errors.bankStatements && (
+                <small className="error">{errors.bankStatements}</small>
+              )}
             </div>
 
             <div className="form-group">

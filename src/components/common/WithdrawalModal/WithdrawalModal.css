@@ -1,7 +1,8 @@
 .overlay {
+  background: rgba(0, 0, 0, 0.01);
+  z-index: 1000;
   position: fixed;
   inset: 0;
-  background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -11,25 +12,15 @@
   width: 700px;
   padding: 24px;
   border-radius: 28px;
-
-  /* ✅ Put white glass FIRST */
   background: rgba(255, 255, 255, 0.08);
-
-  /* optional subtle tint instead of heavy gradient */
-  background-image: linear-gradient(
-    135deg,
-    rgba(7, 8, 17, 0.4),
-    rgba(17, 18, 27, 0.4)
-  );
-
+  background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.10)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
   backdrop-filter: blur(50px);
   -webkit-backdrop-filter: blur(50px);
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-
   box-shadow: 0px 0px 21px rgba(15, 15, 15, 0.2);
-
-  color: white;
 }
 
 .header {
@@ -55,7 +46,11 @@
 }
 
 .input {
-  background: rgba(255,255,255,0.05);
+  background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.10)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
   padding: 14px;
   border-radius: 12px;
   display: flex;
@@ -69,18 +64,21 @@
 }
 
 .primary {
-  background: #22c55e;
+  background: #27AE60;
   padding: 12px 20px;
   border-radius: 10px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
 }
 
 .secondary {
-  background: rgba(255,255,255,0.1);
+  background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.10));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
   padding: 12px 20px;
   border-radius: 10px;
-  border: none;
   cursor: pointer;
 }
 
@@ -103,4 +101,27 @@
   width: 20px;
   height: 20px;
   object-fit: contain;
+}
+
+.withdraw-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: #11121b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.withdraw-dropdown-option {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.withdraw-dropdown-option:hover {
+  background: #1a56db;
 }
