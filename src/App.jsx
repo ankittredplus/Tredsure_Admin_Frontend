@@ -32,7 +32,7 @@ import InvestorListing from "./pages/Investor/Shared/InvestorListing/InvestorLis
 import ReferralInvestor from "./pages/Investor/ReferralInvestor/ReferralInvestor";
 import ReferralListingOfReferralInvestor from "./pages/Investor/ReferralInvestor/ReferralListingOfReferralInvestor";
 import DealsListing from "./pages/Deals/DealsListing";
-import DealDetail from "./pages/Deals/DealDetail";
+import DealDetail from "./pages/Deals/DealDetails/DealDetail";
 import CreateDeal from "./pages/Deals/CreateDeal/CreateDeal";
 import TransactionLedger from "./pages/TransactionLedger/TransactionLedger";
 import AdminWallet from "./pages/Payout/AdminWallet/AdminWallet";

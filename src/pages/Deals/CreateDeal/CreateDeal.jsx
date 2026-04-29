@@ -119,14 +119,12 @@ const CreateDeal = () => {
       <CalculatedDealOutputs
         formData={formData}
         setFormData={setFormData}
-        errors={errors}
-        setErrors={setErrors}
       />
       <RiskMitigationFactors />
 
       <div className="button-row">
         <button onClick={handleSubmit} className="submit-btn">
-          {isFutureDeal() ? "Schedule Now" : "Submit Deal"}
+          {isFutureDeal() ? "Schedule Now" : "Create Deal"}
         </button>
         <button className="cancel-btn">Cancel</button>
       </div>

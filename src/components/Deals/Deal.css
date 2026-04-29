@@ -37,25 +37,3 @@
   color: rgb(255, 255, 255);
   line-height: 1.6;
 }
-
-/* ----------------------input---------------------- */
-
-/* Default (no value) → grey */
-/* .form-group input[type="date"] {
-  color: rgba(255, 255, 255, 0.5);
-} */
-
-/* When user has selected a date → white */
-/* .form-group input[type="date"]:valid {
-  color: #ffffff;
-} */
-
-/* For better consistency (Chrome fix) */
-/* .form-group input[type="date"]::-webkit-datetime-edit {
-  color: inherit;
-} */
-
-/* Optional: calendar icon color (Chrome) */
-/* .form-group input[type="date"]::-webkit-calendar-picker-indicator { */
-  /* filter: invert(1); */
-/* } */

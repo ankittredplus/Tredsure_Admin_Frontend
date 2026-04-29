@@ -12,11 +12,11 @@ const DealRow = ({ item, type, onDelete }) => {
 
       <td
       className="investor-link"
-      onClick={() =>
-          navigate(`/deals/${type}/detail/${item.id}`, {
-          state: { mode: "view", deal: item },
-        })
-      }
+      // onClick={() =>
+      //     navigate(`/deals/${type}/detail/${item.id}`, {
+      //     state: { mode: "view", deal: item },
+      //   })
+      // }
       >
         {item.name}
       </td>

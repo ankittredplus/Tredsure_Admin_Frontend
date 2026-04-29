@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -8,6 +8,7 @@ import DealRow from "./DealRow";
 
 const DealsTable = ({ data, type }) => {
   const navigate = useNavigate();
+  const dropdownRef = useRef(null);
 
   // ================= STATE =================
   const [tableData, setTableData] = useState(data);
@@ -160,7 +161,18 @@ const DealsTable = ({ data, type }) => {
 
     return sortConfig.order === "asc" ? valA - valB : valB - valA;
   });
-
+  const closeAllDropdowns = () => {
+    setAmountDropdownOpen(false);
+    setUnsoldDropdownOpen(false);
+    setSoldDropdownOpen(false);
+    setDealDateOpen(false);
+    setRepaymentOpen(false);
+    setExpiryOpen(false);
+  };
+  const handleDelete = (id) => {
+    setTableData((prev) => prev.filter((item) => item.id !== id));
+  };
+  const getTextColor = (value) => (value ? "#ffffff" : "#aaaaaa");
 
   // ================= PAGINATION =================
   const totalItems = sorted.length;
@@ -176,22 +188,23 @@ const DealsTable = ({ data, type }) => {
     "₹25 Lakh - ₹1 Crore",
     "₹1 Crore & Above",
   ];
+
   useEffect(() => {
     if (dealFrom && dealTo) {
-      setDealDateOpen(false);
+      closeAllDropdowns();
     }
   }, [dealFrom, dealTo]);
+
   useEffect(() => {
     if (repayFrom && repayTo) {
-      setRepaymentOpen(false);
+      closeAllDropdowns();
     }
   }, [repayFrom, repayTo]);
-  const handleDelete = (id) => {
-    setTableData((prev) => prev.filter((item) => item.id !== id));
-  };
+
   useEffect(() => {
     setTableData(data);
   }, [data]);
+
   useEffect(() => {
     setCurrentPage(1);
   }, [
@@ -207,6 +220,22 @@ const DealsTable = ({ data, type }) => {
     expiryTo,
   ]);
 
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const isInsideDropdown = dropdownRef.current?.contains(event.target);
+      const isDatePicker = event.target.closest(".react-datepicker");
+
+      if (!isInsideDropdown && !isDatePicker) {
+        closeAllDropdowns();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <>
@@ -214,7 +243,7 @@ const DealsTable = ({ data, type }) => {
         <div className="vendor-table-container">
           <div className="page-wrapper">
             <div className="si-table-scroll-outer">
-              <div className="si-table-card">
+              <div className="si-table-card" ref={dropdownRef} >
                 <table>
                   <thead>
                     <tr className="th-row">
@@ -236,8 +265,8 @@ const DealsTable = ({ data, type }) => {
                         </div>
                       </th>
 
-                      <th className="sortable" onClick={() => toggleSort("dateOfDeal")}>
-                        <div className="th-content">
+                      <th className="sortable" >
+                        <div className="th-content" >
 
                           {/* TOP: LABEL + SORT */}
                           <span className="th-label">
@@ -247,6 +276,7 @@ const DealsTable = ({ data, type }) => {
                               alt="sort"
                               className={`sort-img ${sortConfig.key === "dateOfDeal" ? sortConfig.order : ""
                                 }`}
+                              onClick={() => toggleSort("dateOfDeal")}
                             />
                           </span>
 
@@ -256,18 +286,28 @@ const DealsTable = ({ data, type }) => {
                               className="dropdown-selected"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setDealDateOpen((p) => !p);
-                                setRepaymentOpen(false);
+
+                                if (dealDateOpen) {
+                                  setDealDateOpen(false);
+                                } else {
+                                  closeAllDropdowns();
+                                  setDealDateOpen(true);
+                                }
                               }}
                             >
-                              {dealFrom && dealTo
-                                ? `${formatDate(dealFrom)} ⇄ ${formatDate(dealTo)}`
-                                : "Select Date"}
+                              <span style={{ color: getTextColor(dealFrom && dealTo), margin: "0" }}>
+                                {dealFrom && dealTo
+                                  ? `${formatDate(dealFrom)} ⇄ ${formatDate(dealTo)}`
+                                  : "Select Date"}
+                              </span>
                               <span className="arrow">⌄</span>
                             </div>
 
                             {dealDateOpen && (
-                              <div className="investment-popup">
+                              <div
+                                className="investment-popup"
+                                onClick={(e) => e.stopPropagation()}
+                              >
 
                                 <DatePicker
                                   selected={dealFrom}
@@ -278,6 +318,7 @@ const DealsTable = ({ data, type }) => {
                                   placeholderText="From Date"
                                   dateFormat="dd/MM/yyyy"
                                   className="date-input"
+                                  portalId="root-portal"
                                 />
 
                                 <DatePicker
@@ -302,19 +343,33 @@ const DealsTable = ({ data, type }) => {
                         <>
                           <th>
                             <div className="th-content">
-                              <span className="column-title">Deal Amount</span>
+                              <span className="column-title" style={{color:"white"}}>Deal Amount</span>
 
                               <div className="investment-dropdown">
                                 <div
                                   className="dropdown-selected"
-                                  onClick={() => setAmountDropdownOpen((p) => !p)}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+
+                                    if (amountDropdownOpen) {
+                                      setAmountDropdownOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setAmountDropdownOpen(true);
+                                    }
+                                  }}
                                 >
-                                  {selectedAmountRange || "Select Range"}
+                                  <span style={{ color: getTextColor(selectedAmountRange), margin: "0" }}>
+                                    {selectedAmountRange || "Select Range"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {amountDropdownOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
                                     {amountRanges.map((range) => (
                                       <div
                                         key={range}
@@ -322,7 +377,7 @@ const DealsTable = ({ data, type }) => {
                                           }`}
                                         onClick={() => {
                                           setSelectedAmountRange(range);
-                                          setAmountDropdownOpen(false);
+                                          closeAllDropdowns();
                                         }}
                                       >
                                         {range}
@@ -336,19 +391,33 @@ const DealsTable = ({ data, type }) => {
 
                           <th>
                             <div className="th-content">
-                              <span className="column-title">Unsold Amount</span>
+                              <span className="column-title" style={{ color: "white" }}>Unsold Amount</span>
 
                               <div className="investment-dropdown">
                                 <div
                                   className="dropdown-selected"
-                                  onClick={() => setUnsoldDropdownOpen((p) => !p)}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+
+                                    if (unsoldDropdownOpen) {
+                                      setUnsoldDropdownOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setUnsoldDropdownOpen(true);
+                                    }
+                                  }}
                                 >
-                                  {selectedUnsoldRange || "Select Range"}
+                                  <span style={{ color: getTextColor(selectedUnsoldRange), margin: "0" }}>
+                                    {selectedUnsoldRange || "Select Range"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {unsoldDropdownOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
                                     {amountRanges.map((range) => (
                                       <div
                                         key={range}
@@ -356,7 +425,7 @@ const DealsTable = ({ data, type }) => {
                                           }`}
                                         onClick={() => {
                                           setSelectedUnsoldRange(range);
-                                          setUnsoldDropdownOpen(false);
+                                          closeAllDropdowns();
                                           setCurrentPage(1);
                                         }}
                                       >
@@ -368,21 +437,36 @@ const DealsTable = ({ data, type }) => {
                               </div>
                             </div>
                           </th>
+
                           <th>
                             <div className="th-content">
-                              <span className="column-title">Sold Amount</span>
+                              <span className="column-title" style={{ color: "white" }}>Sold Amount</span>
 
                               <div className="investment-dropdown">
                                 <div
                                   className="dropdown-selected"
-                                  onClick={() => setSoldDropdownOpen((p) => !p)}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+
+                                    if (soldDropdownOpen) {
+                                      setSoldDropdownOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setSoldDropdownOpen(true);
+                                    }
+                                  }}
                                 >
-                                  {selectedSoldRange || "Select Range"}
+                                  <span style={{ color: getTextColor(selectedSoldRange), margin: "0" }}>
+                                    {selectedSoldRange || "Select Range"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {soldDropdownOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
                                     {amountRanges.map((range) => (
                                       <div
                                         key={range}
@@ -390,7 +474,7 @@ const DealsTable = ({ data, type }) => {
                                           }`}
                                         onClick={() => {
                                           setSelectedSoldRange(range);
-                                          setSoldDropdownOpen(false);
+                                          closeAllDropdowns();
                                           setCurrentPage(1);
                                         }}
                                       >
@@ -402,7 +486,8 @@ const DealsTable = ({ data, type }) => {
                               </div>
                             </div>
                           </th>
-                          <th className="sortable" onClick={() => toggleSort("repayment")}>
+
+                          <th className="sortable" >
                             <div className="th-content">
 
                               <span className="th-label">
@@ -412,6 +497,7 @@ const DealsTable = ({ data, type }) => {
                                   alt="sort"
                                   className={`sort-img ${sortConfig.key === "repayment" ? sortConfig.order : ""
                                     }`}
+                                  onClick={() => toggleSort("repayment")}
                                 />
                               </span>
 
@@ -420,18 +506,28 @@ const DealsTable = ({ data, type }) => {
                                   className="dropdown-selected"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    setRepaymentOpen((p) => !p);
-                                    setDealDateOpen(false);
+
+                                    if (repaymentOpen) {
+                                      setRepaymentOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setRepaymentOpen(true);
+                                    }
                                   }}
                                 >
-                                  {repayFrom && repayTo
-                                    ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
-                                    : "Select Date"}
+                                  <span style={{ color: getTextColor(repayFrom && repayTo), margin: "0" }}>
+                                    {repayFrom && repayTo
+                                      ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
+                                      : "Select Date"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {repaymentOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
 
                                     <DatePicker
                                       selected={repayFrom}
@@ -442,6 +538,7 @@ const DealsTable = ({ data, type }) => {
                                       placeholderText="From Date"
                                       dateFormat="dd/MM/yyyy"
                                       className="date-input"
+                                      portalId="root-portal"
                                     />
 
                                     <DatePicker
@@ -491,14 +588,28 @@ const DealsTable = ({ data, type }) => {
                               <div className="investment-dropdown">
                                 <div
                                   className="dropdown-selected"
-                                  onClick={() => setAmountDropdownOpen((p) => !p)}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+
+                                    if (amountDropdownOpen) {
+                                      setAmountDropdownOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setAmountDropdownOpen(true);
+                                    }
+                                  }}
                                 >
-                                  {selectedAmountRange || "Select Range"}
+                                  <span style={{ color: getTextColor(selectedAmountRange), margin: "0" }}>
+                                    {selectedAmountRange || "Select Range"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {amountDropdownOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
                                     {amountRanges.map((range) => (
                                       <div
                                         key={range}
@@ -506,7 +617,7 @@ const DealsTable = ({ data, type }) => {
                                           }`}
                                         onClick={() => {
                                           setSelectedAmountRange(range);
-                                          setAmountDropdownOpen(false);
+                                          closeAllDropdowns();
                                         }}
                                       >
                                         {range}
@@ -540,18 +651,28 @@ const DealsTable = ({ data, type }) => {
                                   className="dropdown-selected"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    setRepaymentOpen((p) => !p);
-                                    setDealDateOpen(false);
+
+                                    if (repaymentOpen) {
+                                      setRepaymentOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setRepaymentOpen(true);
+                                    }
                                   }}
                                 >
-                                  {repayFrom && repayTo
-                                    ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
-                                    : "Select Date"}
+                                  <span style={{ color: getTextColor(repayFrom && repayTo), margin: "0" }}>
+                                    {repayFrom && repayTo
+                                      ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
+                                      : "Select Date"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {repaymentOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
 
                                     <DatePicker
                                       selected={repayFrom}
@@ -603,19 +724,28 @@ const DealsTable = ({ data, type }) => {
                                   className="dropdown-selected"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    setExpiryOpen((p) => !p);
-                                    setDealDateOpen(false);
-                                    setRepaymentOpen(false);
+
+                                    if (expiryOpen) {
+                                      setExpiryOpen(false);
+                                    } else {
+                                      closeAllDropdowns();
+                                      setExpiryOpen(true);
+                                    }
                                   }}
                                 >
-                                  {expiryFrom && expiryTo
-                                    ? `${formatDate(expiryFrom)} ⇄ ${formatDate(expiryTo)}`
-                                    : "Select Date"}
+                                  <span style={{ color: getTextColor(expiryFrom && expiryTo), margin: "0" }}>
+                                    {expiryFrom && expiryTo
+                                      ? `${formatDate(expiryFrom)} ⇄ ${formatDate(expiryTo)}`
+                                      : "Select Date"}
+                                  </span>
                                   <span className="arrow">⌄</span>
                                 </div>
 
                                 {expiryOpen && (
-                                  <div className="investment-popup">
+                                  <div
+                                    className="investment-popup"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
 
                                     <DatePicker
                                       selected={expiryFrom}
@@ -626,6 +756,7 @@ const DealsTable = ({ data, type }) => {
                                       placeholderText="From Date"
                                       dateFormat="dd/MM/yyyy"
                                       className="date-input"
+                                      portalId="root-portal"
                                     />
 
                                     <DatePicker
@@ -666,62 +797,65 @@ const DealsTable = ({ data, type }) => {
               </div>
             </div>
             <div className="si-pagination">
-              <div className="pagination-controls">
-                <button className="page-btn" onClick={() => setCurrentPage(1)}>«</button>
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
+                <div className="pagination-controls">
+                  <button className="page-btn" onClick={() => setCurrentPage(1)}>«</button>
 
-                <button
-                  className="page-btn"
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                >
-                  ‹
-                </button>
-
-                {Array.from({ length: totalPages }, (_, i) => (
                   <button
-                    key={i}
-                    className={`page-btn ${currentPage === i + 1 ? "active" : ""}`}
-                    onClick={() => setCurrentPage(i + 1)}
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   >
-                    {i + 1}
+                    ‹
                   </button>
-                ))}
 
-                <button
-                  className="page-btn"
-                  onClick={() =>
-                    setCurrentPage((p) => Math.min(totalPages, p + 1))
-                  }
-                >
-                  ›
-                </button>
+                  {Array.from({ length: totalPages }, (_, i) => (
+                    <button
+                      key={i}
+                      className={`page-btn ${currentPage === i + 1 ? "active" : ""}`}
+                      onClick={() => setCurrentPage(i + 1)}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
 
-                <button
-                  className="page-btn"
-                  onClick={() =>
-                    setCurrentPage(Math.ceil(totalItems / itemsPerPage))
-                  }
-                >
-                  »
-                </button>
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage((p) => Math.min(totalPages, p + 1))
+                    }
+                  >
+                    ›
+                  </button>
+
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage(Math.ceil(totalItems / itemsPerPage))
+                    }
+                  >
+                    »
+                  </button>
+                </div>
+
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <option value={15}>15</option>
+                    <option value={20}>20</option>
+                    <option value={30}>30</option>
+                    <option value={40}>40</option>
+                    <option value={50}>50</option>
+                  </select>
+                  <span>Items Per Page</span>
+                </div>
               </div>
-
-              <div className="items-per-page">
-                <select
-                  value={itemsPerPage}
-                  onChange={(e) => {
-                    setItemsPerPage(Number(e.target.value));
-                    setCurrentPage(1);
-                  }}
-                >
-                  <option value={15}>15</option>
-                  <option value={20}>20</option>
-                  <option value={30}>30</option>
-                  <option value={40}>40</option>
-                  <option value={50}>50</option>
-                </select>
-                <span>Items Per Page</span>
-              </div>
-
+              {/* RIGHT SIDE WRAPPER */}
               <div className="page-counter">
                 {endIndex}/{totalItems}
               </div>

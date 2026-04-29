@@ -3,7 +3,7 @@ import "../../Vendor/CreateVendor/BusinessInformation.css";
 import UploadIcon from "../../../assets/images/upload.png";
 import CalendarIcon from "../../../assets/images/calendarcreate.png";
 
-const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => {
+const CalculatedDealOutputs = ({ formData, setFormData }) => {
 
   // 🔥 Auto calculate repayment date
   useEffect(() => {
@@ -42,9 +42,6 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             />
           </div>
 
-          {errors.repaymentDate && (
-            <small className="error">{errors.repaymentDate}</small>
-          )}
         </div>
 
         {/* Gross Amount */}
@@ -54,12 +51,11 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
-              className={errors.grossAmount ? "input-error" : ""}
-              placeholder="Enter Gross Amount Here"
+              placeholder="—"
               value={formData.grossAmount || ""}
+              disabled
             />
           </div>
-          {errors.grossAmount && <small className="error">{errors.grossAmount}</small>}
         </div>
 
         {/* Net Amount */}
@@ -69,12 +65,11 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
-              className={errors.netAmount ? "input-error" : ""}
-              placeholder="Enter Net Amount Here"
+              placeholder="—"
               value={formData.netAmount || ""}
+              disabled
             />
           </div>
-          {errors.netAmount && <small className="error">{errors.netAmount}</small>}
         </div>
 
         {/* Platform Fees With refrrals*/}
@@ -84,12 +79,11 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
-              className={errors.platformFees ? "input-error" : ""}
-              placeholder="Enter Platform Fees Here"
+              placeholder="—"
               value={formData.platformFees || ""}
+              disabled
             />
           </div>
-          {errors.platformFees && <small className="error">{errors.platformFees}</small>}
         </div>
 
         {/* Platform Fees Without refrrals*/}
@@ -99,12 +93,11 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
-              className={errors.platformFeesWithoutReferrals ? "input-error" : ""}
-              placeholder="Enter Platform Fees Here"
+              placeholder="—"
               value={formData.platformFeesWithoutReferrals || ""}
+              disabled
             />
           </div>
-          {errors.platformFeesWithoutReferrals && <small className="error">{errors.platformFeesWithoutReferrals}</small>}
         </div>
 
         {/* Referral Commission */}
@@ -114,12 +107,11 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
-              className={errors.referralCommission ? "input-error" : ""}
-              placeholder="Enter Referral Commission Here"
-              value={formData.referralCommission || ""}              
+              placeholder="—"
+              value={formData.referralCommission || ""}   
+              disabled           
             />
           </div>
-          {errors.referralCommission && <small className="error">{errors.referralCommission}</small>}
         </div>
 
         {/* Vendor Payable */}
@@ -129,12 +121,11 @@ const CalculatedDealOutputs = ({ formData, setFormData, errors, setErrors }) => 
             <img src={UploadIcon} alt="icon" />
             <input
               type="number"
-              className={errors.vendorPayable ? "input-error" : ""}
-              placeholder="Enter Payable Amount Here"
-              value={formData.vendorPayable || ""}            
+              placeholder="—"
+              value={formData.vendorPayable || ""}
+              disabled            
             />
           </div>
-          {errors.vendorPayable && <small className="error">{errors.vendorPayable}</small>}
         </div>
 
       </div>
