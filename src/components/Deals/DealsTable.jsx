@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import SearchIcon from "../../assets/images/search.png";
-import SortIcon from "../../assets/images/sort.png";
+import SearchIcon from "@assets/images/search.png";
+import SortIcon from "@assets/images/sort.png";
 import DealRow from "./DealRow";
 
 const DealsTable = ({ data, type }) => {

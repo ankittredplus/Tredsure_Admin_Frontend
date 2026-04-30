@@ -658,23 +658,26 @@ const GlobalBreadcrumb = () => {
       </div>
     );
   }
+  
   if (location.pathname === "/deals/create") {
+    const isEditFromFuture = location.state?.from === "future";
+
     return (
       <div className="breadcrumb-pill">
 
         <div
           className="crumb clickable"
-          onClick={() => navigate("/deals/present")}
+          onClick={() => navigate(isEditFromFuture ? "/deals/future" : "/deals/present")}
         >
           <img src={PersonCardIcon} className="crumb-icon" />
-          Present Deals
+          {isEditFromFuture ? "Future Deals" : "Present Deals"}
         </div>
 
         <span className="crumb-arrow">›</span>
 
         <div className="crumb active">
           <img src={EditIcon} className="crumb-icon" />
-          Create New Deal
+          {isEditFromFuture ? "Edit Deal" : "Create New Deal"}
         </div>
 
       </div>

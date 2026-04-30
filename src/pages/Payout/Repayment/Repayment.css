@@ -22,7 +22,7 @@
 
 .summary-month {
   color: #27AE60;
-  margin: 0;   /* removes default spacing */
+  margin: 0;
 }
 
 .investor-details-page .admin-wallet-page .assured-row td {
@@ -40,4 +40,34 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.repayment-page .si-table-inner {
+  padding: 0 100px;
+}
+
+.repayment-page .si-table-inner th,
+.repayment-page .si-table-inner td {
+  padding: 12px 16px;
+}
+
+@media (max-width: 1756px) {
+  .repayment-page .wallet-summary-row {
+    margin-bottom: clamp(16px, 2vw, 32px);
+  }
+}
+
+.earlyrepayment-page .si-table-inner {
+  padding: 0 100px;
+}
+
+.earlyrepayment-page .si-table-inner th,
+.earlyrepayment-page .si-table-inner td {
+  padding: 12px 16px;
+}
+
+@media (max-width: 1756px) {
+  .earlyrepayment-page .wallet-summary-row {
+    margin-bottom: clamp(16px, 2vw, 32px);
+  }
 }

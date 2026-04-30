@@ -1,18 +1,21 @@
 import "@pages/Investor/Shared/InvestorDetails/InvestorDetails.css";
 import "./Repayment.css";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import SortIcon from "../../../assets/images/sort.png";
+import SortIcon from "@assets/images/sort.png";
+import SearchIcon from "@assets/images/search.png";
+
 const Repayment = () => {
   const navigate = useNavigate();
+  const dropdownRef = useRef(null);
   const [repaymentOpen, setRepaymentOpen] = useState(false);
   const [repayFrom, setRepayFrom] = useState(null);
   const [repayTo, setRepayTo] = useState(null);
   const formatDate = (date) => {
-    if (!date) return "";
-    return new Date(date).toLocaleDateString("en-GB");
+    if (!date) return "Select Date";
+    return date.toLocaleDateString("en-GB");
   };
   const [amountDropdownOpen, setAmountDropdownOpen] = useState(false);
   const [selectedAmountRange, setSelectedAmountRange] = useState("");
@@ -34,6 +37,11 @@ const Repayment = () => {
       key,
       order: prev.key === key && prev.order === "asc" ? "desc" : "asc",
     }));
+  };
+  const closeAllDropdowns = () => {
+    setAmountDropdownOpen(false);
+    setTotalDropdownOpen(false);
+    setRepaymentOpen(false);
   };
   const data = [
     {
@@ -158,7 +166,7 @@ const Repayment = () => {
     },
   ];
   const applyRangeFilter = (value, range) => {
-    if (!range) return true;   
+    if (!range) return true;
     const amount = value;
     if (range === "0 - 1 Lakh") return amount <= 100000;
     if (range === "1 Lakh - 5 Lakh") return amount > 100000 && amount <= 500000;
@@ -196,21 +204,33 @@ const Repayment = () => {
       return a[sortConfig.key] < b[sortConfig.key] ? 1 : -1;
     }
   });
-
+  const getTextColor = (value) => (value ? "#ffffff" : "#aaaaaa");
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(50);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
   const totalItems = sorted.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
   const paginated = sorted.slice(startIndex, endIndex);
+
   useEffect(() => {
-    const handleClickOutside = () => setShowMenu(false);
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
+    const handleClickOutside = (event) => {
+      const isInsideDropdown = dropdownRef.current?.contains(event.target);
+      const isDatePicker = event.target.closest(".react-datepicker");
+      if (!isInsideDropdown && !isDatePicker) {
+        closeAllDropdowns();
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  useEffect(() => {
+    if (repayFrom && repayTo) {
+      closeAllDropdowns();
+    }
+  }, [repayFrom, repayTo]);
   return (
-    <div className="investor-details-page admin-wallet-page">
+    <div className="investor-details-page admin-wallet-page repayment-page">
 
       {/* ================= SUMMARY ROW ================= */}
       <div className="wallet-summary-row">
@@ -218,37 +238,37 @@ const Repayment = () => {
         {/* LEFT SIDE */}
         <div className="master-summary">
 
-                <div className="summary-box">
-                  <p className="summary-title">Total Monthly Repayment</p>
-                  <div className="summary-value-row">
-                    <h2>₹12,20,000</h2>
-                    <h4 className="summary-month">April</h4>
-                  </div>
-                </div>
+          <div className="summary-box">
+            <p className="summary-title">Total Monthly Repayment</p>
+            <div className="summary-value-row">
+              <h2>₹12,20,000</h2>
+              <h4 className="summary-month">April</h4>
+            </div>
+          </div>
 
-                <div className="summary-box">
-                  <p className="summary-title">Total Unpaid Amount</p>
-                  <div className="summary-value-row">
-                  <h2>₹1,20,000</h2>
-                  <h4 className="summary-month">April</h4>
-                  </div>
-                </div>
+          <div className="summary-box">
+            <p className="summary-title">Total Unpaid Amount</p>
+            <div className="summary-value-row">
+              <h2>₹1,20,000</h2>
+              <h4 className="summary-month">April</h4>
+            </div>
+          </div>
 
-                <div className="summary-box">
-                  <p className="summary-title">Total Paid Amount </p>
-                  <div className="summary-value-row">
-                  <h2>₹1,20,000</h2>
-                  <h4 className="summary-month">April</h4>
-                  </div>
-                </div>
+          <div className="summary-box">
+            <p className="summary-title">Total Paid Amount </p>
+            <div className="summary-value-row">
+              <h2>₹1,20,000</h2>
+              <h4 className="summary-month">April</h4>
+            </div>
+          </div>
 
-                <div className="summary-box">
-                  <p className="summary-title">Upcoming Repayment </p>
-                  <div className="summary-value-row">
-                  <h2>₹1,20,000</h2>
-                  <h4 className="summary-month">May</h4>
-                  </div>
-                </div>
+          <div className="summary-box">
+            <p className="summary-title">Upcoming Repayment </p>
+            <div className="summary-value-row">
+              <h2>₹1,20,000</h2>
+              <h4 className="summary-month">May</h4>
+            </div>
+          </div>
         </div>
 
         {/* RIGHT SIDE */}
@@ -258,287 +278,318 @@ const Repayment = () => {
           </button>
 
           <button className="btn-success" onClick={() => navigate("/payout/repayment/past")} >
-           Past Repayments
+            Past Repayments
           </button>
         </div>
 
       </div>
 
-      {/* TABLE */}
-      <div className="si-table-card">
-        <table>
-          <thead>
-            <tr className="th-row">
+      {/* TABLE + PAGINATION */}
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
 
-              <th>
-                <div className="th-content">
-                  <span>Sr no.</span>
-                </div>
-              </th>
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card" ref={dropdownRef}>
+                <div className="si-table-inner">
+                  <table>
+                    <thead>
+                      <tr className="th-row">
 
-              <th>
-                <div className="th-content">
-                  <span>Name</span>                                  
-                  <div className="filter-input-wrapper">
-                    <input
-                      className="table-filter"
-                      placeholder="Search..."
-                      value={nameFilter}
-                      onChange={(e) => setNameFilter(e.target.value)}
-                    />
-                  </div>
-                </div>
-              </th>
-
-              <th className="sortable" onClick={() => toggleSort("dealAmount")}>
-                <div className="th-content">
-
-                  <span className="th-label">
-                    Deal Amount
-                    <img src={SortIcon} className="sort-img" />
-                  </span>
-
-                  <div className="investment-dropdown">
-                    <div
-                      className="dropdown-selected"
-                      onClick={(e) => {
-                        e.stopPropagation(); 
-                        setAmountDropdownOpen((p) => !p);
-                        setTotalDropdownOpen(false);
-                      }}
-                    >
-                      {selectedAmountRange || "Select Range"}
-                      <span className="arrow">⌄</span>
-                    </div>
-                    
-                    {amountDropdownOpen && (
-                      <div className="investment-popup">
-                        {amountRanges.map((range) => (
-                          <div
-                            key={range}
-                            className={`investment-item ${
-                              selectedAmountRange === range ? "active" : ""
-                            }`}
-                            onClick={() => {
-                              setSelectedAmountRange(range);
-                              setAmountDropdownOpen(false);
-                              setCurrentPage(1);
-                            }}
-                          >
-                            {range}
+                        <th>
+                          <div className="th-content">
+                            <span>Sr no.</span>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  
-                </div>
-              </th>
+                        </th>
 
-              <th className="sortable" onClick={() => toggleSort("totalAmount")}>
-                <div className="th-content">
-
-                  <span className="th-label">
-                    Total Overall Amount
-                    <img src={SortIcon} className="sort-img" />
-                  </span>
-
-                  <div className="investment-dropdown">
-                    <div
-                      className="dropdown-selected"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setTotalDropdownOpen((p) => !p);
-                        setAmountDropdownOpen(false);
-                      }}
-                    >
-                      {selectedTotalRange || "Select Range"}
-                      <span className="arrow">⌄</span>
-                    </div>
-                    
-                    {totalDropdownOpen && (
-                      <div className="investment-popup">
-                        {amountRanges.map((range) => (
-                          <div
-                            key={range}
-                            className={`investment-item ${
-                              selectedTotalRange === range ? "active" : ""
-                            }`}
-                            onClick={() => {
-                              setSelectedTotalRange(range);
-                              setTotalDropdownOpen(false);
-                              setCurrentPage(1);
-                            }}
-                          >
-                            {range}
+                        <th>
+                          <div className="th-content">
+                            <span>Name</span>
+                            <div className="filter-input-wrapper">
+                              <img src={SearchIcon} className="filter-icon" />
+                              <input
+                                className="table-filter"
+                                placeholder="Search"
+                                value={nameFilter}
+                                onChange={(e) => setNameFilter(e.target.value)}
+                              />
+                            </div>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  
+                        </th>
+
+                        <th className="sortable" >
+                          <div className="th-content">
+
+                            <span className="th-label">
+                              Deal Amount
+                              <img src={SortIcon} className="sort-img" onClick={() => toggleSort("dealAmount")} />
+                            </span>
+
+                            <div className="investment-dropdown">
+                              <div
+                                className="dropdown-selected"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (amountDropdownOpen) {
+                                    setAmountDropdownOpen(false);
+                                  } else {
+                                    closeAllDropdowns();
+                                    setAmountDropdownOpen(true);
+                                  }
+                                }}
+                              >
+                                <span style={{ color: getTextColor(selectedAmountRange), margin: "0" }}>
+                                  {selectedAmountRange || "Select Range"}
+                                </span>
+                                <span className="arrow">⌄</span>
+                              </div>
+
+                              {amountDropdownOpen && (
+                                <div className="investment-popup" onClick={(e) => e.stopPropagation()}>
+                                  {amountRanges.map((range) => (
+                                    <div
+                                      key={range}
+                                      className={`investment-item ${selectedAmountRange === range ? "active" : ""
+                                        }`}
+                                      onClick={() => {
+                                        setSelectedAmountRange(range);
+                                        setAmountDropdownOpen(false);
+                                        setCurrentPage(1);
+                                      }}
+                                    >
+                                      {range}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+
+                          </div>
+                        </th>
+
+                        <th className="sortable" >
+                          <div className="th-content">
+
+                            <span className="th-label">
+                              Total Overall Amount
+                              <img src={SortIcon} className="sort-img" onClick={() => toggleSort("totalAmount")} />
+                            </span>
+
+                            <div className="investment-dropdown">
+                              <div
+                                className="dropdown-selected"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (totalDropdownOpen) {
+                                    setTotalDropdownOpen(false);
+                                  } else {
+                                    closeAllDropdowns();
+                                    setTotalDropdownOpen(true);
+                                  }
+                                }}
+                              >   
+                              <span style={{ color: getTextColor(selectedTotalRange), margin: "0" }}>
+                                  {selectedTotalRange || "Select Range"}
+                              </span>
+                              <span className="arrow">⌄</span>
+                              </div>
+
+                              {totalDropdownOpen && (
+                                <div className="investment-popup" onClick={(e) => e.stopPropagation()}>
+                                  {amountRanges.map((range) => (
+                                    <div
+                                      key={range}
+                                      className={`investment-item ${selectedTotalRange === range ? "active" : ""
+                                        }`}
+                                      onClick={() => {
+                                        setSelectedTotalRange(range);
+                                        setTotalDropdownOpen(false);
+                                        setCurrentPage(1);
+                                      }}
+                                    >
+                                      {range}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+
+                          </div>
+                        </th>
+
+                        <th className="sortable" >
+                          <div className="th-content">
+
+                            {/* LABEL + SORT */}
+                            <span className="th-label">
+                              Repayment Date
+                              <img
+                                src={SortIcon}
+                                alt="sort"
+                                className={`sort-img ${sortConfig.key === "repaymentDate" ? sortConfig.order : ""
+                                  }`}
+                                onClick={() => toggleSort("repaymentDate")}
+                              />
+                            </span>
+
+                            {/* DATE DROPDOWN */}
+                            <div className="investment-dropdown">
+                              <div
+                                className="dropdown-selected"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (repaymentOpen) {
+                                    setRepaymentOpen(false);
+                                  } else {
+                                    closeAllDropdowns();
+                                    setRepaymentOpen(true);
+                                  }
+                                }}
+                              >
+                                <span style={{ color: getTextColor(repayFrom && repayTo), margin: "0" }}>
+                                  {repayFrom && repayTo
+                                    ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
+                                    : "Select Date"}
+                                </span>
+                                <span className="arrow">⌄</span>
+                              </div>
+
+                              {repaymentOpen && (
+                                <div className="investment-popup" onClick={(e) => e.stopPropagation()}>
+
+                                  <DatePicker
+                                    selected={repayFrom}
+                                    onChange={(date) => setRepayFrom(date)}
+                                    selectsStart
+                                    startDate={repayFrom}
+                                    endDate={repayTo}
+                                    placeholderText="From Date"
+                                    dateFormat="dd/MM/yyyy"
+                                    className="date-input"
+                                    portalId="root-portal"
+                                  />
+
+                                  <DatePicker
+                                    selected={repayTo}
+                                    onChange={(date) => setRepayTo(date)}
+                                    selectsEnd
+                                    startDate={repayFrom}
+                                    endDate={repayTo}
+                                    minDate={repayFrom}
+                                    placeholderText="To Date"
+                                    dateFormat="dd/MM/yyyy"
+                                    className="date-input"
+                                  />
+
+                                </div>
+                              )}
+                            </div>
+
+                          </div>
+                        </th>
+
+                        <th>
+                          <div className="th-content">
+                            <span>No. Investor</span>
+                          </div>
+                        </th>
+
+                        <th>
+                          <div className="th-content">
+                            <span>Action</span>
+                          </div>
+                        </th>
+
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {paginated.map((item, index) => (
+                        <tr
+                          key={index}
+                          className={item.isAssured ? "assured-row" : ""}
+                        >
+
+                          <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
+
+                          <td
+                            style={{ cursor: "pointer" }}
+                            onClick={() => navigate("/payout/repayment/detail")}>{item.name}
+                          </td>
+
+                          <td>₹{item.dealAmount.toLocaleString()}</td>
+
+                          <td>₹{item.totalAmount.toLocaleString()}</td>
+
+                          <td>{item.repaymentDate}</td>
+
+                          <td>{item.investors}</td>
+
+                          <td>
+                            <span
+                              className="action-icon"
+                              style={{ cursor: "pointer" }}
+                              onClick={() => navigate("/payout/repayment/detail")}
+                            >
+                              👁
+                            </span>
+                          </td>
+
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              </th>
-              
-              <th className="sortable" onClick={() => toggleSort("repaymentDate")}>
-                <div className="th-content">
+              </div>
+            </div>
 
-                  {/* LABEL + SORT */}
-                  <span className="th-label">
-                    Repayment Date
-                    <img
-                      src={SortIcon}
-                      alt="sort"
-                      className={`sort-img ${
-                        sortConfig.key === "repaymentDate" ? sortConfig.order : ""
-                      }`}
-                    />
-                  </span>
-                    
-                  {/* DATE DROPDOWN */}
-                  <div className="investment-dropdown">
-                    <div
-                      className="dropdown-selected"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setRepaymentOpen((p) => !p);
-                      }}
-                    >
-                      {repayFrom && repayTo
-                        ? `${formatDate(repayFrom)} ⇄ ${formatDate(repayTo)}`
-                        : "Select Date"}
-                      <span className="arrow">⌄</span>
-                    </div>
-                      
-                    {repaymentOpen && (
-                      <div className="investment-popup">
-                      
-                        <DatePicker
-                          selected={repayFrom}
-                          onChange={(date) => setRepayFrom(date)}
-                          selectsStart
-                          startDate={repayFrom}
-                          endDate={repayTo}
-                          placeholderText="From Date"
-                          dateFormat="dd/MM/yyyy"
-                          className="date-input"
-                        />
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
 
-                        <DatePicker
-                          selected={repayTo}
-                          onChange={(date) => setRepayTo(date)}
-                          selectsEnd
-                          startDate={repayFrom}
-                          endDate={repayTo}
-                          minDate={repayFrom}
-                          placeholderText="To Date"
-                          dateFormat="dd/MM/yyyy"
-                          className="date-input"
-                        />
-
-                      </div>
-                    )}
-                  </div>
-                  
+                <div className="pagination-controls">
+                  <button className="page-btn" onClick={() => setCurrentPage(1)} >«</button>
+                  <button
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  >
+                    ‹
+                  </button>
+                  <span className="page-number active">{currentPage}</span>
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
+                    }
+                  >
+                    ›
+                  </button>
+                  <button className="page-btn" onClick={() => setCurrentPage(Math.ceil(totalItems / itemsPerPage))} >»</button>
                 </div>
-              </th>
-
-              <th>
-                <div className="th-content">
-                  <span>No. Investor</span>
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <option value={15}>15</option>
+                    <option value={20}>20</option>
+                    <option value={30}>30</option>
+                    <option value={40}>40</option>
+                    <option value={50}>50</option>
+                  </select>
+                  <span>Items Per Page</span>
                 </div>
-              </th>
+              </div>
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
+            </div>
 
-              <th>
-                <div className="th-content">
-                  <span>Action</span>
-                </div>
-              </th>
-
-            </tr>
-          </thead>
-
-            <tbody>
-              {paginated.map((item, index) => (
-                <tr
-                  key={index}
-                  className={item.isAssured ? "assured-row" : ""}
-                >
-                
-                  <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
-              
-                  <td 
-                  style={{ cursor: "pointer" }}
-                  onClick={() => navigate("/payout/repayment/detail")}>{item.name}
-                  </td>
-              
-                  <td>₹{item.dealAmount.toLocaleString()}</td>
-              
-                  <td>₹{item.totalAmount.toLocaleString()}</td>
-              
-                  <td>{item.repaymentDate}</td>
-              
-                  <td>{item.investors}</td>
-              
-                  <td>
-                    <span
-                      className="action-icon"
-                      style={{ cursor: "pointer" }}
-                      onClick={() => navigate("/payout/repayment/detail")}
-                    >
-                      👁
-                    </span>
-                  </td>
-              
-                </tr>
-              ))}
-            </tbody>
-        </table>
-      </div>
-
-      {/* PAGINATION (EXACT SAME) */}
-      <div className="si-pagination">
-        <div className="pagination-controls">
-          <button className="page-btn">«</button>
-
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-          >
-            ‹
-          </button>
-
-          <span className="page-number active">{currentPage}</span>
-
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) => (endIndex < totalItems ? p + 1 : p))
-            }
-          >
-            ›
-          </button>
-
-          <button className="page-btn">»</button>
-        </div>
-
-        <div className="items-per-page">
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={50}>50</option>
-            <option value={25}>25</option>
-            <option value={10}>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-
-        <div className="page-counter">
-          {endIndex}/{totalItems}
+          </div>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../../Vendor/CreateVendor/BusinessInformation.css";
 import "../Deal.css";
 import UploadIcon from "../../../assets/images/upload.png";
@@ -24,6 +24,17 @@ const DealInputParameters = ({ formData, setFormData, errors, setErrors }) => {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   };
   const localDate = getTodayLocal();
+  useEffect(() => {
+    if (formData.vendor) {
+      setVendorOptionsState((prev) => {
+        const exists = prev.some((opt) => opt.value === formData.vendor);
+        if (!exists) {
+          return [...prev, { label: formData.vendor, value: formData.vendor }];
+        }
+        return prev;
+      });
+    }
+  }, [formData.vendor]);
   return (
     <div className="vendor-form-card">
       <h3 className="vendor-form-title" style={{ fontSize: "22px" }}>Deal Input Parameters</h3>

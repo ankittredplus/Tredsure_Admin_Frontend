@@ -71,7 +71,9 @@ const DealRow = ({ item, type, onDelete }) => {
             alt="edit"
             className="action-icon"
             onClick={() =>
-              navigate("/deals/create")
+              navigate("/deals/create", {
+                state: { from: "future", deal: item },
+              })
             }
           />
         )}

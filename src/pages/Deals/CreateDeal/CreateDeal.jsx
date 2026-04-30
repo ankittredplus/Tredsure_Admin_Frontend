@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "./CreateDeal.css";
 import DealInputParameters from "../../../components/Deals/CreateDeals/DealInputParameters";
 import CalculatedDealOutputs from "../../../components/Deals/CreateDeals/CalculatedDealOutputs";
@@ -6,17 +7,26 @@ import RiskMitigationFactors from "../../../components/Deals/CreateDeals/RiskMit
 import { calculateDeal } from "@/utils/dealCalculator";
 
 const CreateDeal = () => {
+  const location = useLocation();
+  const isEditMode = location.state?.from === "future";
+  const existingDeal = location.state?.deal;
+  const toInputDate = (dateStr) => {
+    if (!dateStr) return "";
+    const parts = dateStr.split("/");
+    if (parts.length !== 3) return "";
+    return `${parts[2]}-${parts[1]}-${parts[0]}`;
+  };
   const [formData, setFormData] = useState({
-    vendor: "",
-    dealStartDate: "",
-    dealAmount: "",
-    netYield: "",
-    grossYield: "",
-    referredYield: "",
-    dealDays: "",
-    invoiceNo: "",
-    invoiceIssuedBy: "",
-    invoiceFile: null,
+    vendor: existingDeal?.name || "",
+    dealStartDate: toInputDate(existingDeal?.dateOfDeal) || "",
+    dealAmount: existingDeal?.dealAmount || "",
+    netYield: existingDeal?.netInt || "",
+    grossYield: existingDeal?.grossInt || "",
+    referredYield: existingDeal?.referred || "",
+    dealDays: existingDeal?.dealDays || "",
+    invoiceNo: existingDeal?.invoiceNo || "",
+    invoiceIssuedBy: existingDeal?.invoiceIssuedBy || "",
+    invoiceFile: existingDeal?.invoiceFile || "null",
     repaymentDate: "",
     grossAmount: "",
     netAmount: "",
@@ -124,7 +134,7 @@ const CreateDeal = () => {
 
       <div className="button-row">
         <button onClick={handleSubmit} className="submit-btn">
-          {isFutureDeal() ? "Schedule Now" : "Create Deal"}
+          {isEditMode ? "Update Deal" : isFutureDeal() ? "Schedule Now" : "Create Deal"}
         </button>
         <button className="cancel-btn">Cancel</button>
       </div>
