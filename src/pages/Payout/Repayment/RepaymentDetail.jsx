@@ -1,7 +1,9 @@
 import "./RepaymentDetail.css";
+import "../../Investor/Shared/InvestorDetails/InvestorDetails.css"
 import { useState } from "react";
 import ArrowDown from "../../../assets/images/arrowdown.png";
 import MailModal from "../../../components/MailModal/MailModal";
+
 const RepaymentDetail = () => {
     const [open, setOpen] = useState(false);
     const [showInvestors, setShowInvestors] = useState(true);
@@ -28,7 +30,7 @@ const RepaymentDetail = () => {
     }));
 
   return (
-    <div className="rd-page">
+    <div className="rd-page repayment-detail-page">
 
       {/* ================= HEADER ================= */}
       <div className="rd-header">
@@ -340,104 +342,102 @@ const RepaymentDetail = () => {
               />
             </div>
             
-            {showInvestors && (
-              <div className="rd-table-card">
-                <div className="rd-table-wrapper">
-                  <table className="rd-table">
-                          
-                    <thead>
-                      <tr className="th-row">
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Sr no.</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Date of Invested</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Investor Name</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Type of User</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Invested Amount</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>TDS Amount</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Net Investor Earning</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Platform Fees</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Repayment Amount</span>
-                          </div>
-                        </th>
-                          
-                      </tr>
-                    </thead>
-                          
-                    <tbody>
-                      {investorData.map((item, index) => (
-                        <tr key={item.id}>
-                      
-                          <td>{String(index + 1).padStart(2, "0")}</td>
-                      
-                          <td>{item.date}</td>
-                      
-                          <td>{item.name}</td>
-                      
-                          <td>{item.userType}</td>
-                      
-                          <td>₹{item.invested.toLocaleString()}</td>
-                      
-                          <td>₹{item.tds.toLocaleString()}</td>
-                      
-                          <td>₹{item.net.toLocaleString()}</td>
-                      
-                          <td>₹{item.fees.toLocaleString()}</td>
-                      
-                          <td>₹{item.repayment.toLocaleString()}</td>
-                      
-                        </tr>
-                      ))}
-                    </tbody>
-                  
+            { showInvestors && (
+              <div className="rd-investor-table-wrap">
+                <div className="rd-investor-table-scroll">
+                  <table>
+
+                          <thead>
+                            <tr className="th-row">
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Sr no.</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Date of Invested</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Investor Name</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Type of User</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Invested Amount</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>TDS Amount</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Net Investor Earning</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Platform Fees</span>
+                                </div>
+                              </th>
+
+                              <th>
+                                <div className="th-content">
+                                  <span>Repayment Amount</span>
+                                </div>
+                              </th>
+
+                            </tr>
+                          </thead>
+
+                          <tbody>
+                            {investorData.map((item, index) => (
+                              <tr key={item.id}>
+
+                                <td>{String(index + 1).padStart(2, "0")}</td>
+
+                                <td>{item.date}</td>
+
+                                <td>{item.name}</td>
+
+                                <td>{item.userType}</td>
+
+                                <td>₹{item.invested.toLocaleString()}</td>
+
+                                <td>₹{item.tds.toLocaleString()}</td>
+
+                                <td>₹{item.net.toLocaleString()}</td>
+
+                                <td>₹{item.fees.toLocaleString()}</td>
+
+                                <td>₹{item.repayment.toLocaleString()}</td>
+
+                              </tr>
+                            ))}
+                          </tbody>
+
                   </table>
                 </div>
               </div>
-            )}
-
-          </div>
-        
+             )}
+        </div>
           {/* ===== REFERRAL WRAPPER ===== */}
           <div className="rd-accordion">
         
@@ -456,69 +456,34 @@ const RepaymentDetail = () => {
               />
             </div>
             
-            {showReferrals && (
-              <div className="rd-table-card">
-                <div className="rd-table-wrapper">
-                  <table className="rd-table">
-                          
-                    <thead>
-                      <tr className="th-row">
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Sr no.</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Referrer Name</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Referrer Code</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Referral Commission</span>
-                          </div>
-                        </th>
-                          
-                        <th>
-                          <div className="th-content">
-                            <span>Referee Code</span>
-                          </div>
-                        </th>
-                          
+          {showReferrals && (
+            <div className="rd-referral-table-wrap">
+              <div className="rd-referral-table-scroll">
+                <table>
+                  <thead>
+                    <tr className="th-row">
+                      <th><div className="th-content"><span>Sr no.</span></div></th>
+                      <th><div className="th-content"><span>Referrer Name</span></div></th>
+                      <th><div className="th-content"><span>Referrer Code</span></div></th>
+                      <th><div className="th-content"><span>Referral Commission</span></div></th>
+                      <th><div className="th-content"><span>Referee Code</span></div></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {referralData.map((item, index) => (
+                      <tr key={item.id}>
+                        <td>{String(index + 1).padStart(2, "0")}</td>
+                        <td>{item.name}</td>
+                        <td>{item.referrerCode}</td>
+                        <td>₹{item.commission.toLocaleString()}</td>
+                        <td>{item.refereeCode}</td>
                       </tr>
-                    </thead>
-                          
-                    <tbody>
-                      {referralData.map((item, index) => (
-                        <tr key={item.id}>
-                      
-                          <td>{String(index + 1).padStart(2, "0")}</td>
-                      
-                          <td>{item.name}</td>
-                      
-                          <td>{item.referrerCode}</td>
-                      
-                          <td>₹{item.commission.toLocaleString()}</td>
-                      
-                          <td>{item.refereeCode}</td>
-                      
-                        </tr>
-                      ))}
-                    </tbody>
-                  
-                  </table>
-                </div>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            )}
+            </div>
+          )}
 
           </div>
         

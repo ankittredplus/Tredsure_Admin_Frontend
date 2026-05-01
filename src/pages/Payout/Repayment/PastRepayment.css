@@ -6,3 +6,13 @@
   color: #FACC15 !important;
   font-size: 20px;
 }
+
+.rd-table-card .page-counter {
+    background: #0e1628 !important;
+    border: 1px solid #1e2a44 !important;
+    border-radius: 10px !important;
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}

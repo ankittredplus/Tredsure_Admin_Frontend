@@ -21,7 +21,7 @@
   border-radius: 10px;
   border: none;
 
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
 
@@ -37,7 +37,7 @@
 /* ================= SMALL MOBILE ================= */
 @media (min-width: 480px) {
   .rd-btn {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -80,7 +80,7 @@
 /* ================= LARGE DESKTOP ================= */
 @media (min-width: 1536px) {
   .rd-btn {
-    font-size: 15px;
+    font-size: 17px;
     padding: 12px 18px;
   }
 }
@@ -102,7 +102,7 @@
 
 /* ================= TITLE ================= */
 .rd-card-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: #f9fafb;
 }
@@ -118,7 +118,7 @@
   padding: 10px 14px;
 
   color: #22c55e;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -161,7 +161,7 @@
 
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -181,7 +181,7 @@
   }
 
   .rd-card-title {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
@@ -194,11 +194,11 @@
   }
 
   .rd-card-title {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .rd-card-row {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -224,7 +224,7 @@
 }
 
 .rd-deal-name {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: #e5e7eb;
 }
@@ -251,13 +251,13 @@
 
 /* LABEL */
 .rd-box-label {
-  font-size: 12px;
+  font-size: 14px;
   color: #9ca3af;
 }
 
 /* VALUE */
 .rd-box-value {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: #f9fafb;
 }
@@ -291,7 +291,7 @@
   }
 
   .rd-box-value {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
@@ -319,7 +319,7 @@
 /* TEXT ROW */
 .rd-vendor-info p {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -343,7 +343,7 @@
 /* ================= TABLET ================= */
 @media (min-width: 768px) {
   .rd-vendor-info p {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -354,14 +354,14 @@
   }
 
   .rd-vendor-info p {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
 /* ================= LARGE DESKTOP ================= */
 @media (min-width: 1536px) {
   .rd-vendor-info p {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 
@@ -387,13 +387,13 @@
 
 /* LABEL */
 .rd-wallet-label {
-  font-size: 12px;
+  font-size: 14px;
   color: #9ca3af;
 }
 
 /* VALUE */
 .rd-wallet-value {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: #f9fafb;
 }
@@ -409,7 +409,7 @@
   }
 
   .rd-wallet-value {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
@@ -424,7 +424,7 @@
 /* ================= LARGE DESKTOP ================= */
 @media (min-width: 1536px) {
   .rd-wallet-value {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 
@@ -475,7 +475,7 @@
 
   color: #f9fafb;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* ICON */
@@ -502,7 +502,7 @@
 @media (min-width: 768px) {
   .rd-accordion-header {
     padding: 18px 24px;
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
@@ -517,7 +517,7 @@
 /* ================= LARGE DESKTOP ================= */
 @media (min-width: 1536px) {
   .rd-accordion-header {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 
@@ -554,7 +554,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   z-index: 999;
 }
 
@@ -576,7 +575,7 @@
 }
 
 .rd-modal-title {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: #fff;
 }
@@ -599,7 +598,7 @@
   display: grid;
   grid-template-columns: 1fr 2fr 1fr 80px;
   color: #d1d5db;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .credit {
@@ -652,7 +651,7 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
 
   color: #ffffff;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
@@ -675,4 +674,304 @@
   .rd-header-right .rd-btn {
     width: 100%;
   }
+}
+
+/* ================= INVESTOR TABLE ================= */
+.rd-investor-table-wrap {
+  margin-top: 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.rd-investor-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rd-investor-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.rd-investor-table-scroll thead tr {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rd-investor-table-scroll th,
+.rd-investor-table-scroll td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+.rd-investor-table-scroll th {
+  color: #22c55e;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.rd-investor-table-scroll tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rd-investor-table-scroll tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+
+  .rd-investor-table-scroll th,
+  .rd-investor-table-scroll td {
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+
+  .rd-investor-table-scroll th,
+  .rd-investor-table-scroll td {
+    font-size: 15px;
+    padding: 14px 20px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+
+  .rd-investor-table-scroll th,
+  .rd-investor-table-scroll td {
+    font-size: 16px;
+    padding: 16px 24px;
+  }
+}
+/* ================= REFERRAL TABLE ================= */
+.rd-referral-table-wrap {
+  margin-top: 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.rd-referral-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rd-referral-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.rd-referral-table-scroll thead tr {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rd-referral-table-scroll th,
+.rd-referral-table-scroll td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+.rd-referral-table-scroll th {
+  color: #22c55e;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.rd-referral-table-scroll tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rd-referral-table-scroll tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+
+  .rd-referral-table-scroll th,
+  .rd-referral-table-scroll td {
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+
+  .rd-referral-table-scroll th,
+  .rd-referral-table-scroll td {
+    font-size: 15px;
+    padding: 14px 20px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+
+  .rd-referral-table-scroll th,
+  .rd-referral-table-scroll td {
+    font-size: 16px;
+    padding: 16px 24px;
+  }
+}
+
+/* ================= EARLY REPAYMENT — REFERRAL TABLE ================= */
+.rd-early-referral-table-wrap {
+  margin-top: 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.rd-early-referral-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rd-early-referral-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.rd-early-referral-table-scroll thead tr {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rd-early-referral-table-scroll th,
+.rd-early-referral-table-scroll td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 14px;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+  width: 25%;
+}
+
+.rd-early-referral-table-scroll th {
+  color: #22c55e;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.rd-early-referral-table-scroll tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rd-early-referral-table-scroll tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+
+  .rd-early-referral-table-scroll th,
+  .rd-early-referral-table-scroll td {
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+}
+
+/* ================= LAPTOP ================= */
+@media (min-width: 1024px) {
+
+  .rd-early-referral-table-scroll th,
+  .rd-early-referral-table-scroll td {
+    font-size: 15px;
+    padding: 14px 20px;
+  }
+}
+
+/* ================= LARGE DESKTOP ================= */
+@media (min-width: 1536px) {
+
+  .rd-early-referral-table-scroll th,
+  .rd-early-referral-table-scroll td {
+    font-size: 16px;
+    padding: 16px 24px;
+  }
+}
+
+/* ================= EARLY REPAYMENT — SUMMARY GRID OVERRIDE ================= */
+
+/* 1024px–1280px: 2x2 matrix */
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .rd-early-summary-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* 1281px+: col1 | col2 | [col3: stacked] */
+@media (min-width: 1281px) {
+  .rd-early-summary-grid {
+    grid-template-columns: 1fr 1fr 1fr !important;
+    grid-template-rows: auto !important;
+    align-items: start;
+    row-gap: 0;
+  }
+
+  /* Financial Snapshot — col 1, spans full height */
+  .rd-early-summary-grid .rd-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  /* Deal Details — col 2, spans full height */
+  .rd-early-summary-grid .rd-card:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  /* Investor Information — col 3, row 1 */
+  .rd-early-summary-grid .rd-card:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+    margin-bottom:18px;
+  }
+
+  /* Vendor Wallet — col 3, row 2 */
+  .rd-early-summary-grid .rd-card:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+ .rd-early-summary-grid {
+   align-items: stretch;
+ }
+
+ .rd-early-col3 {
+   height: 100%;
+   display: flex !important;
+   flex-direction: column !important;
+   gap: 10px !important;
+ }
+
+ .rd-early-col3 .rd-card:nth-child(1),
+ .rd-early-col3 .rd-card:nth-child(2) {
+   flex: 1;
+ }
+
+ .rd-early-col3 .rd-card:nth-child(1) {
+   border-bottom-left-radius: 0 !important;
+   border-bottom-right-radius: 0 !important;
+   border-bottom: none !important;
+ }
+
+ .rd-early-col3 .rd-card:nth-child(2) {
+   border-top-left-radius: 0 !important;
+   border-top-right-radius: 0 !important;
+ }
 }

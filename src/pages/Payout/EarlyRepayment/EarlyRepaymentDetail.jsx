@@ -95,7 +95,7 @@ const EarlyRepaymentDetail = () => {
       </div>
 
       {/* ================= SUMMARY GRID ================= */}
-      <div className="rd-summary-grid">
+      <div className="rd-summary-grid rd-early-summary-grid">
 
         <div className="rd-card">
           <h3 className="rd-card-title">
@@ -210,7 +210,7 @@ const EarlyRepaymentDetail = () => {
           </div>
         </div>
 
-                <div className="rd-card">
+        <div className="rd-card">
           <h3 className="rd-card-title">Investor Information</h3>
 
           <div className="rd-vendor-info">
@@ -279,57 +279,28 @@ const EarlyRepaymentDetail = () => {
             />
           </div>
           
-          {showReferrals  && (
-            <div className="rd-table-card">
-              <div className="rd-table-wrapper">
-                <table className="rd-table">
-                        
+          {showReferrals && (
+            <div className="rd-early-referral-table-wrap">
+              <div className="rd-early-referral-table-scroll">
+                <table>
                   <thead>
-                    <tr className="th-row">                             
-                        
-                      <th>
-                        <div className="th-content">
-                          <span>Referrer Name</span>
-                        </div>
-                      </th>
-                        
-                      <th>
-                        <div className="th-content">
-                          <span>Referrer Code</span>
-                        </div>
-                      </th>
-                        
-                      <th>
-                        <div className="th-content">
-                          <span>Referral Commission</span>
-                        </div>
-                      </th>
-                        
-                      <th>
-                        <div className="th-content">
-                          <span>Referee Code</span>
-                        </div>
-                      </th>                              
-                        
+                    <tr className="th-row">
+                      <th><div className="th-content"><span>Referrer Name</span></div></th>
+                      <th><div className="th-content"><span>Referrer Code</span></div></th>
+                      <th><div className="th-content"><span>Referral Commission</span></div></th>
+                      <th><div className="th-content"><span>Referee Code</span></div></th>
                     </tr>
                   </thead>
-                         
                   <tbody>
-                    {referralData.map((item, index) => (
+                    {referralData.map((item) => (
                       <tr key={item.id}>
-                                                                      
                         <td>{item.name}</td>
-                    
                         <td>{item.referrerCode}</td>
-                    
                         <td>₹{item.commission.toLocaleString()}</td>
-                    
                         <td>{item.refereeCode}</td>
-                    
                       </tr>
                     ))}
                   </tbody>
-                
                 </table>
               </div>
             </div>

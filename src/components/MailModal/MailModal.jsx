@@ -88,7 +88,7 @@ const MailModal = ({ open, onClose }) => {
                   {Array.from({ length: 8 }).map((_, i) => (
                     <tr key={i}>
                       <td>{String(i + 1).padStart(2, "0")}</td>
-                      <td>Dinjan Infotech Pvt Ltd</td>
+                      <td>Dinjan Infotech Pvt Ltd </td>
                       <td>TRVO07896N</td>
                       <td>₹10,12,052.56</td>
                       <td>10%</td>

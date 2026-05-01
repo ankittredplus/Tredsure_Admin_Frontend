@@ -1,12 +1,14 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "./PastRepayment.css"
+import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import SortIcon from "../../../assets/images/sort.png";
- 
+import SortIcon from "@assets/images/sort.png";
+import SearchIcon from "@assets/images/search.png";
+
 const PastRepayment = () => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
+  const dropdownRef = useRef(null);
   const data = [
     {
       id: 1,
@@ -129,351 +131,465 @@ const PastRepayment = () => {
       isAssured: true,
     },
   ];
-// FILTER STATES
-const [sortConfig, setSortConfig] = useState({
-  key: "date",
-  order: "asc",
-});
+  const [sortConfig, setSortConfig] = useState({
+    key: "date",
+    order: "asc",
+  });
+  const [searchTerm, setSearchTerm] = useState("");
+  const [dateOpen, setDateOpen] = useState(false);
+  const [fromDate, setFromDate] = useState(null);
+  const [toDate, setToDate] = useState(null);
 
-const [dateOpen, setDateOpen] = useState(false);
-const [fromDate, setFromDate] = useState(null);
-const [toDate, setToDate] = useState(null);
+  const [amountOpen, setAmountOpen] = useState(false);
+  const [selectedRange, setSelectedRange] = useState("");
 
-const [amountOpen, setAmountOpen] = useState(false);
-const [selectedRange, setSelectedRange] = useState("");
+  const [balanceOpen, setBalanceOpen] = useState(false);
+  const [selectedBalanceRange, setSelectedBalanceRange] = useState("");
 
-const [balanceOpen, setBalanceOpen] = useState(false);
-const [selectedBalanceRange, setSelectedBalanceRange] = useState("");
+  const closeAllDropdowns = () => {
+    setDateOpen(false);
+    setAmountOpen(false);
+    setBalanceOpen(false);
+  };
 
-// PAGINATION
-const [currentPage, setCurrentPage] = useState(1);
-const [itemsPerPage, setItemsPerPage] = useState(10);
-const parseDate = (dateStr) => {
-  return new Date(dateStr.split("/").reverse().join("-"));
-};
+  const formatDate = (date) => {
+    if (!date) return "Select Date";
+    return date.toLocaleDateString("en-GB");
+  };
 
-const toggleSort = (key) => {
-  setSortConfig((prev) => ({
-    key,
-    order: prev.key === key && prev.order === "asc" ? "desc" : "asc",
-  }));
-};
+  // ---------------------Helper functions--------------------
 
-const matchDateRange = (dateStr) => {
-  if (!fromDate && !toDate) return true;
+  const toggleSort = (key) => {
+    setSortConfig((prev) => ({
+      key,
+      order: prev.key === key && prev.order === "asc" ? "desc" : "asc",
+    }));
+  };
 
-  const d = parseDate(dateStr);
+  const parseDate = (dateStr) => {
+    return new Date(dateStr.split("/").reverse().join("-"));
+  };
 
-  if (fromDate && d < fromDate) return false;
-  if (toDate && d > toDate) return false;
+  const matchDateRange = (dateStr) => {
+    if (!fromDate && !toDate) return true;
 
-  return true;
-};
+    const d = parseDate(dateStr);
 
-const matchAmountRange = (amount) => {
-  if (!selectedRange) return true;
+    if (fromDate && d < fromDate) return false;
+    if (toDate && d > toDate) return false;
 
-  if (selectedRange === "₹0 - ₹1 Lakh") return amount <= 100000;
-  if (selectedRange === "₹1 Lakh - ₹5 Lakh") return amount <= 500000;
-  if (selectedRange === "₹5 Lakh - ₹25 Lakh") return amount <= 2500000;
+    return true;
+  };
 
-  return true;
-};
+  const matchAmountRange = (amount) => {
+    if (!selectedRange) return true;
 
-const matchBalanceRange = (amount) => {
-  if (!selectedBalanceRange) return true;
+    if (selectedRange === "₹0 - ₹1 Lakh") return amount <= 100000;
 
-  if (selectedBalanceRange === "₹0 - ₹1 Lakh") return amount <= 100000;
-  if (selectedBalanceRange === "₹1 Lakh - ₹5 Lakh") return amount <= 500000;
-  if (selectedBalanceRange === "₹5 Lakh - ₹25 Lakh") return amount <= 2500000;
-  if (selectedBalanceRange === "₹25 Lakh & Above") return amount > 2500000;
+    if (selectedRange === "₹1 Lakh - ₹5 Lakh")
+      return amount > 100000 && amount <= 500000;
 
-  return true;
-};
-const filtered = data
-  .filter((item) => matchDateRange(item.date))
-  .filter((item) => matchAmountRange(item.repayment))
-  .filter((item) => matchBalanceRange(item.balance));
+    if (selectedRange === "₹5 Lakh - ₹25 Lakh")
+      return amount > 500000 && amount <= 2500000;
 
-const sorted = [...filtered].sort((a, b) => {
-  if (sortConfig.key === "date") {
-    return sortConfig.order === "asc"
-      ? parseDate(a.date) - parseDate(b.date)
-      : parseDate(b.date) - parseDate(a.date);
-  }
-  return 0;
-});
+    return true;
+  };
 
-const totalItems = sorted.length;
+  const matchBalanceRange = (amount) => {
+    if (!selectedBalanceRange) return true;
 
-const startIndex = (currentPage - 1) * itemsPerPage;
-const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+    if (selectedBalanceRange === "₹0 - ₹1 Lakh") return amount <= 100000;
 
-const totalPages = Math.ceil(totalItems / itemsPerPage);
+    if (selectedBalanceRange === "₹1 Lakh - ₹5 Lakh")
+      return amount > 100000 && amount <= 500000;
 
-const currentData = sorted.slice(startIndex, endIndex);
-const getPageNumbers = () => {
-  const pages = [];
-  for (let i = 1; i <= totalPages; i++) {
-    pages.push(i);
-  }
-  return pages;
-};
+    if (selectedBalanceRange === "₹5 Lakh - ₹25 Lakh")
+      return amount > 500000 && amount <= 2500000;
+
+    if (selectedBalanceRange === "₹25 Lakh & Above")
+      return amount > 2500000;
+
+    return true;
+  };
+  
+  const filtered = data
+    .filter((item) =>
+      item.vendor.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+    .filter((item) => matchDateRange(item.date))
+    .filter((item) => matchAmountRange(item.repayment))
+    .filter((item) => matchBalanceRange(item.balance));
+
+  const sorted = [...filtered].sort((a, b) => {
+
+    if (sortConfig.key === "date") {
+      return sortConfig.order === "asc"
+        ? parseDate(a.date) - parseDate(b.date)
+        : parseDate(b.date) - parseDate(a.date);
+    }
+
+    if (sortConfig.key === "vendor") {
+      return sortConfig.order === "asc"
+        ? a.vendor.localeCompare(b.vendor)
+        : b.vendor.localeCompare(a.vendor);
+    }
+
+    if (sortConfig.key === "repayment") {
+      return sortConfig.order === "asc"
+        ? a.repayment - b.repayment
+        : b.repayment - a.repayment;
+    }
+
+    if (sortConfig.key === "balance") {
+      return sortConfig.order === "asc"
+        ? a.balance - b.balance
+        : b.balance - a.balance;
+    }
+
+    return 0;
+  });
+
+  const getTextColor = (value) => (value ? "#ffffff" : "#aaaaaa");
+
+  // PAGINATION
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
+  const totalItems = sorted.length;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
+  const currentData = sorted.slice(startIndex, endIndex);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const isInsideDropdown = dropdownRef.current?.contains(event.target);
+      const isDatePicker = event.target.closest(".react-datepicker");
+
+      if (!isInsideDropdown && !isDatePicker) {
+        closeAllDropdowns();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+  
+  useEffect(() => {
+    if (fromDate && toDate) {
+      closeAllDropdowns();
+    }
+  }, [fromDate, toDate]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedRange, selectedBalanceRange, fromDate, toDate, searchTerm]);
+
   return (
     <div className="rd-table-card">
 
-      <div className="rd-table-wrapper">
-        <table className="rd-table">
+      {/* TABLE + PAGINATION */}
+      <div className="page-wrapper">
+        <div className="vendor-table-container">
+          <div className="page-wrapper">
 
-          <thead>
-            <tr className="th-row">
+            <div className="si-table-scroll-outer">
+              <div className="si-table-card" ref={dropdownRef}>
+                <div className="si-table-inner">
+                  <table className="rd-table">
 
-              <th>
-                <div className="th-content">
-                  <span>Sr no.</span>
+                    <thead>
+                      <tr className="th-row">
+
+                        <th>
+                          <div className="th-content">
+                            <span>Sr no.</span>
+                          </div>
+                        </th>
+
+                        <th className="sortable" >
+                          <div className="th-content">
+                            <span className="th-label">
+                              Vendor Name
+                              <img
+                                src={SortIcon}
+                                onClick={() => toggleSort("vendor")}
+                                className={`sort-img ${sortConfig.key === "vendor" ? sortConfig.order : ""
+                                  }`}
+                                style={{ cursor: "pointer" }}
+                              />
+                            </span>
+
+                            <div className="filter-input-wrapper">
+                              <img src={SearchIcon} className="filter-icon" />
+                              <input
+                                className="table-filter"
+                                placeholder="Search"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onClick={(e) => e.stopPropagation()}
+                              />
+                            </div>
+
+                          </div>
+                        </th>
+
+                        <th>
+                          <div className="th-content">
+                            <span className="th-label">
+                              Repayment Date
+                              <img
+                                src={SortIcon}
+                                className={`sort-img ${sortConfig.key === "date" ? sortConfig.order : ""
+                                  }`}
+                                onClick={() => toggleSort("date")}
+                                style={{ cursor: "pointer" }}
+                              />
+                            </span>
+
+                            <div className="investment-dropdown">
+                              <div
+                                className="dropdown-selected"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+
+                                  if (dateOpen) {
+                                    setDateOpen(false);
+                                  } else {
+                                    closeAllDropdowns();
+                                    setDateOpen(true);
+                                  }
+                                }}
+                              >
+                                <span style={{ color: getTextColor(fromDate && toDate), margin: "0" }}>
+                                  {fromDate && toDate
+                                    ? `${formatDate(fromDate)} ⇄ ${formatDate(toDate)}`
+                                    : "Select Date"}
+                                </span>
+                                <span>⌄</span>
+                              </div>
+
+                              {dateOpen && (
+                                <div className="investment-popup" onClick={(e) => e.stopPropagation()}>
+                                  <DatePicker
+                                    selected={fromDate}
+                                    onChange={(date) => setFromDate(date)}
+                                    placeholderText="From Date"
+                                    dateFormat="dd/MM/yyyy"
+                                    className="date-input"
+                                    portalId="root-portal"
+                                  />
+
+                                  <DatePicker
+                                    selected={toDate}
+                                    onChange={(date) => setToDate(date)}
+                                    placeholderText="To Date"
+                                    dateFormat="dd/MM/yyyy"
+                                    className="date-input"
+                                  />
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </th>
+
+                        <th>
+                          <div className="th-content">
+                            <span>Total Net Repayment Amount</span>
+
+                            <div className="investment-dropdown">
+                              <div
+                                className="dropdown-selected"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+
+                                  if (amountOpen) {
+                                    setAmountOpen(false);
+                                  } else {
+                                    closeAllDropdowns();
+                                    setAmountOpen(true);
+                                  }
+                                }}
+                              >
+                                <span style={{ color: getTextColor(selectedRange), margin: "0" }}>
+                                  {selectedRange || "Select Range"}
+                                </span>
+                                <span>⌄</span>
+                              </div>
+
+                              {amountOpen && (
+                                <div className="investment-popup" onClick={(e) => e.stopPropagation()}>
+                                  {["₹0 - ₹1 Lakh", "₹1 Lakh - ₹5 Lakh", "₹5 Lakh - ₹25 Lakh"].map(
+                                    (range) => (
+                                      <div
+                                        key={range}
+                                        className={`investment-item ${selectedRange === range ? "active" : ""
+                                          }`}
+                                        onClick={() => {
+                                          setSelectedRange(range);
+                                          setAmountOpen(false);
+                                          setCurrentPage(1);
+                                        }}
+                                      >
+                                        {range}
+                                      </div>
+                                    )
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </th>
+
+                        <th>
+                          <div className="th-content">
+                            <span className="th-label">
+                              Vendor Wallet Balance
+                              <img
+                                src={SortIcon}
+                                className={`sort-img ${sortConfig.key === "balance" ? sortConfig.order : ""}`}
+                                onClick={() => toggleSort("balance")}
+                                style={{ cursor: "pointer" }}
+                              />
+                            </span>
+
+                            <div className="investment-dropdown">
+                              <div
+                                className="dropdown-selected"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+
+                                  if (balanceOpen) {
+                                    setBalanceOpen(false);
+                                  } else {
+                                    closeAllDropdowns();
+                                    setBalanceOpen(true);
+                                  }
+                                }}
+                              >
+                                <span style={{ color: getTextColor(selectedBalanceRange), margin: "0" }}>
+                                  {selectedBalanceRange || "Select Range"}
+                                </span>
+                                <span>⌄</span>
+                              </div>
+
+                              {balanceOpen && (
+                                <div className="investment-popup" onClick={(e) => e.stopPropagation()}>
+                                  {[
+                                    "₹0 - ₹1 Lakh",
+                                    "₹1 Lakh - ₹5 Lakh",
+                                    "₹5 Lakh - ₹25 Lakh",
+                                    "₹25 Lakh & Above",
+                                  ].map((range) => (
+                                    <div
+                                      key={range}
+                                      className={`investment-item ${selectedBalanceRange === range ? "active" : ""
+                                        }`}
+                                      onClick={() => {
+                                        setSelectedBalanceRange(range);
+                                        setBalanceOpen(false);
+                                        setCurrentPage(1); 
+                                      }}
+                                    >
+                                      {range}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </th>
+
+                        <th>
+                          <div className="th-content">
+                            <span>Action</span>
+                          </div>
+                        </th>
+
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {currentData.map((item, index) => (
+                        <tr key={item.id} className={item.isAssured ? "rd-row-assured" : ""}>
+
+                          <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
+
+                          <td style={{ cursor: "pointer" }} onClick={() => navigate("/payout/repayment/past/detail")}>{item.vendor}</td>
+
+                          <td>{item.date}</td>
+
+                          <td>₹{item.repayment.toLocaleString()}</td>
+
+                          <td>₹{item.balance.toLocaleString()}</td>
+
+                          <td>
+                            <span
+                              className={item.isAssured ? "action-icon-assured" : "action-icon"}
+                              style={{ cursor: "pointer", fontSize: "20px" }}
+                              onClick={() => navigate("/payout/repayment/past/detail")}
+                            >
+                              👁
+                            </span>
+                          </td>
+
+                        </tr>
+                      ))}
+                    </tbody>
+
+                  </table>
                 </div>
-              </th>
+              </div>
+            </div>
 
-              <th>
-                <div className="th-content">
-                  <span>Vendor Name</span>
+            <div className="si-pagination">
+              {/* LEFT SIDE WRAPPER */}
+              <div className="si-pagination-left">
+
+                <div className="pagination-controls">
+                  <button className="page-btn" onClick={() => setCurrentPage(1)} >«</button>
+                  <button
+                    className="page-btn"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  >
+                    ‹
+                  </button>
+                  <span className="page-number active">{currentPage}</span>
+                  <button
+                    className="page-btn"
+                    onClick={() =>
+                      setCurrentPage((p) => (p < Math.ceil(totalItems / itemsPerPage) ? p + 1 : p))
+                    }
+                  >
+                    ›
+                  </button>
+                  <button className="page-btn" onClick={() => setCurrentPage(Math.ceil(totalItems / itemsPerPage))} >»</button>
                 </div>
-              </th>
-
-              <th>
-                <div className="th-content">
-                  <span className="th-label" onClick={() => toggleSort("date")}>
-                  Repayment Date
-                  <img
-                    src={SortIcon}
-                    className={`sort-img ${
-                      sortConfig.key === "date" ? sortConfig.order : ""
-                    }`}
-                  />
-                </span>
-                  
-                <div className="investment-dropdown">
-                  <div
-                    className="dropdown-selected"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setDateOpen((p) => !p);
+                <div className="items-per-page">
+                  <select
+                    value={itemsPerPage}
+                    onChange={(e) => {
+                      setItemsPerPage(Number(e.target.value));
+                      setCurrentPage(1);
                     }}
                   >
-                    {fromDate && toDate
-                      ? `${fromDate.toLocaleDateString()} - ${toDate.toLocaleDateString()}`
-                      : "Select Date"}
-                    <span>⌄</span>
-                  </div>
-                    
-                  {dateOpen && (
-                    <div className="investment-popup">
-                      <DatePicker
-                        selected={fromDate}
-                        onChange={(date) => setFromDate(date)}
-                        placeholderText="From Date"
-                        dateFormat="dd/MM/yyyy"
-                        className="date-input"
-                      />
-
-                      <DatePicker
-                        selected={toDate}
-                        onChange={(date) => setToDate(date)}
-                        placeholderText="To Date"
-                        dateFormat="dd/MM/yyyy"
-                        className="date-input"
-                      />
-                    </div>
-                  )}
+                    <option value={15}>15</option>
+                    <option value={20}>20</option>
+                    <option value={30}>30</option>
+                    <option value={40}>40</option>
+                    <option value={50}>50</option>
+                  </select>
+                  <span>Items Per Page</span>
                 </div>
-                </div>
-              </th>
+              </div>
+              {/* RIGHT SIDE WRAPPER */}
+              <div className="page-counter">
+                {endIndex}/{totalItems}
+              </div>
+            </div>
 
-              <th>
-                <div className="th-content">
-                  <span>Total Net Repayment Amount</span>
-
-<div className="investment-dropdown">
-  <div
-    className="dropdown-selected"
-    onClick={() => setAmountOpen((p) => !p)}
-  >
-    {selectedRange || "Select Range"}
-    <span>⌄</span>
-  </div>
-
-  {amountOpen && (
-    <div className="investment-popup">
-      {["₹0 - ₹1 Lakh", "₹1 Lakh - ₹5 Lakh", "₹5 Lakh - ₹25 Lakh"].map(
-        (range) => (
-          <div
-            key={range}
-            className={`investment-item ${
-              selectedRange === range ? "active" : ""
-            }`}
-            onClick={() => {
-              setSelectedRange(range);
-              setAmountOpen(false);
-            }}
-          >
-            {range}
           </div>
-        )
-      )}
-    </div>
-  )}
-</div>
-                </div>
-              </th>
-
-              <th>
-                <div className="th-content">
-                  <span>Vendor Wallet Balance</span>
-
-<div className="investment-dropdown">
-  <div
-    className="dropdown-selected"
-    onClick={() => setBalanceOpen((p) => !p)}
-  >
-    {selectedBalanceRange || "Select Range"}
-    <span>⌄</span>
-  </div>
-
-  {balanceOpen && (
-    <div className="investment-popup">
-      {[
-        "₹0 - ₹1 Lakh",
-        "₹1 Lakh - ₹5 Lakh",
-        "₹5 Lakh - ₹25 Lakh",
-        "₹25 Lakh & Above",
-      ].map((range) => (
-        <div
-          key={range}
-          className={`investment-item ${
-            selectedBalanceRange === range ? "active" : ""
-          }`}
-          onClick={() => {
-            setSelectedBalanceRange(range);
-            setBalanceOpen(false);
-            setCurrentPage(1); // reset pagination
-          }}
-        >
-          {range}
-        </div>
-      ))}
-    </div>
-  )}
-</div>
-                </div>
-              </th>
-
-              <th>
-                <div className="th-content">
-                  <span>Action</span>
-                </div>
-              </th>
-
-            </tr>
-          </thead>
-
-          <tbody>
-            {currentData.map((item, index) => (
-              <tr key={item.id} className={item.isAssured ? "rd-row-assured" : ""}>
-
-                <td>{String(startIndex + index + 1).padStart(2, "0")}</td>
-
-                <td style ={{cursor: "pointer"}} onClick={() => navigate("/payout/repayment/past/detail")}>{item.vendor}</td>
-
-                <td>{item.date}</td>
-
-                <td>₹{item.repayment.toLocaleString()}</td>
-
-                <td>₹{item.balance.toLocaleString()}</td>
-
-                <td> 
-                    <span
-                      className={item.isAssured ? "action-icon-assured" : "action-icon"}
-                      style={{ cursor: "pointer", fontSize: "20px" }}
-                      onClick={() => navigate("/payout/repayment/past/detail")}
-                    >
-                      👁
-                    </span>
-                  </td>
-
-              </tr>
-            ))}
-          </tbody>
-
-        </table>
-      </div>
-
-      {/* PAGINATION */}
-      <div className="si-pagination">
-        <div className="pagination-controls">
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage(1)}
-            disabled={currentPage === 1}
-          >
-            «
-          </button>
-
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-          >
-            ‹
-          </button>
-
-          {getPageNumbers().map((page) => (
-            <button
-              key={page}
-              className={`page-number ${currentPage === page ? "active" : ""}`}
-              onClick={() => setCurrentPage(page)}
-            >
-              {page}
-            </button>
-          ))}
-
-          <button
-            className="page-btn"
-            onClick={() =>
-              setCurrentPage((p) => (p < totalPages ? p + 1 : p))
-            }
-            disabled={currentPage === totalPages}
-          >
-            ›
-          </button>
-        
-          <button
-            className="page-btn"
-            onClick={() => setCurrentPage(totalPages)}
-            disabled={currentPage === totalPages}
-          >
-            »
-          </button>
-        </div>
-          
-        <div className="items-per-page">
-          <select
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-              setCurrentPage(1);
-            }}
-          >
-            <option value={50}>50</option>
-            <option value={25}>25</option>
-            <option value={10}>10</option>
-          </select>
-          <span>Items Per Page</span>
-        </div>
-          
-        <div className="page-counter">
-          {endIndex}/{totalItems}
         </div>
       </div>
+
     </div>
   );
 };
