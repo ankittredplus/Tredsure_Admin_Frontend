@@ -28,7 +28,7 @@ const PastRepaymentDetail = () => {
     }));
 
   return (
-    <div className="rd-page">
+    <div className="rd-page past-repayment-detail-page">
 
       {/* ================= HEADER ================= */}
       <div className="rd-header">
@@ -156,7 +156,7 @@ const PastRepaymentDetail = () => {
           </div>
         </div>
 
-                <div className="rd-card">
+        <div className="rd-card">
           <h3 className="rd-card-title">Deal Details</h3>
 
           {/* TOP COMPANY INFO */}
@@ -224,14 +224,6 @@ const PastRepaymentDetail = () => {
 
           <div className="rd-vendor-info">
 
-            {/* <p>
-              <span className="rd-vendor-label">Name of Vendor</span>
-              <span className="rd-vendor-sep"> - </span>
-              <span className="rd-vendor-value">
-                Hitran Industries India Pvt Ltd
-              </span>
-            </p> */}
-
             <p>
               <span className="rd-vendor-label">GST Number</span>
               <span className="rd-vendor-sep"> - </span>
@@ -250,7 +242,6 @@ const PastRepaymentDetail = () => {
 
           </div>
         </div>
-
 
       </div>
 
@@ -276,8 +267,8 @@ const PastRepaymentDetail = () => {
             </div>
             
             {showInvestors && (
-              <div className="rd-table-card">
-                <div className="rd-table-wrapper">
+            <div className="rd-investor-table-wrap">
+              <div className="rd-investor-table-scroll">
                   <table className="rd-table">
                           
                     <thead>
@@ -392,8 +383,8 @@ const PastRepaymentDetail = () => {
             </div>
             
             {showReferrals && (
-              <div className="rd-table-card">
-                <div className="rd-table-wrapper">
+            <div className="rd-referral-table-wrap">
+              <div className="rd-referral-table-scroll">
                   <table className="rd-table">
                           
                     <thead>

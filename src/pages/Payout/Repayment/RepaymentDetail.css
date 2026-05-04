@@ -29,17 +29,25 @@
   transition: all 0.2s ease;
 }
 
-.rd-btn-primary, .rd-btn-success {
+.rd-btn-primary,
+.rd-btn-success {
   background: #27AE60;
   color: #fff;
 }
 
 /* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+  .rd-btn-primary {
+    width: 100% !important;
+  }
+}
+
 @media (min-width: 480px) {
   .rd-btn {
     font-size: 16px;
   }
 }
+
 
 /* ================= TABLET ================= */
 @media (min-width: 768px) {
@@ -554,21 +562,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+  z-index: 9999;
+  inset:0;
 }
 
 .rd-modal {
-  width: 612px;
+  width: min(780px, 92vw);
   max-height: 90vh;
   height: auto;
   padding: 24px;
   border-radius: 28px;
-
-  background: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.10));
+  border: 1px solid rgba(255, 255, 255, 0.35);
   backdrop-filter: blur(20px);
-
   box-shadow: 0 0 21px rgba(15, 15, 15, 0.2);
-
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -591,16 +600,33 @@
   background: linear-gradient(180deg, #070811, #11121b);
   border: 1px solid rgba(255, 255, 255, 0.06);
   max-height: 300px;
+  overflow-x: auto;
   overflow-y: auto;
 }
 
 .rd-row {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr 80px;
+  grid-template-columns: 140px 240px 130px 90px;
   color: #d1d5db;
   font-size: 16px;
+  min-width: unset;
+  gap: 12px;
 }
 
+@media (max-width: 480px) {
+  .rd-row {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    row-gap: 4px;
+    font-size: 13px;
+    min-width: 580px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .rd-row {
+    font-size: 14px;
+  }
+}
 .credit {
   color: #22c55e;
 }
@@ -612,6 +638,12 @@
 .rd-modal-actions {
   display: flex;
   gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .rd-modal-actions {
+    flex-direction: column;
+  }
 }
 
 .rd-btn-success {
@@ -974,4 +1006,21 @@
    border-top-left-radius: 0 !important;
    border-top-right-radius: 0 !important;
  }
+}
+
+/* ===== PastRepaymentDetail ONLY — Summary Grid Override ===== */
+.past-repayment-detail-page .rd-summary-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .past-repayment-detail-page .rd-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .past-repayment-detail-page .rd-summary-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
 }

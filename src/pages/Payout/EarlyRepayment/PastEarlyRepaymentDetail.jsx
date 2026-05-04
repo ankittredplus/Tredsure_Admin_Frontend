@@ -15,7 +15,7 @@ const PastEarlyRepaymentDetail = () => {
       refereeCode: `USER${2000 + i}`,
     }));
   return (
-    <div className="rd-page">
+    <div className="rd-page past-repayment-detail-page">
 
       {/* ================= HEADER ================= */}
       <div className="rd-header">
@@ -259,8 +259,8 @@ const PastEarlyRepaymentDetail = () => {
           </div>
           
           {showReferrals  && (
-            <div className="rd-table-card">
-              <div className="rd-table-wrapper">
+            <div className="rd-referral-table-wrap">
+              <div className="rd-referral-table-scroll">
                 <table className="rd-table">
                         
                   <thead>

@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from "react";
 import "./ReusableDropdown.css";
-import ArrowIcon from "../../../assets/images/downwardarrow.png";
+import React, { useState, useRef, useEffect } from "react";
+
 const ReusableDropdown = ({
   value,
   options = [],
@@ -9,9 +9,10 @@ const ReusableDropdown = ({
   labelKey = "label",
   valueKey = "value",
   disabled = false,
- className = "",
- addOptionLabel,
- onAddOptionClick,
+  isMulti = false,
+  className = "",
+  addOptionLabel,
+  onAddOptionClick,
 }) => {
   const [open, setOpen] = useState(false);
   const [newValue, setNewValue] = useState("");
@@ -39,53 +40,85 @@ const ReusableDropdown = ({
     >
       {/* Selected Field */}
       <div
-        className={`rd-selected ${!selected ? "placeholder" : ""}`}
+        className={`rd-selected ${isMulti
+            ? (!value || value.length === 0 ? "placeholder" : "")
+            : (!selected ? "placeholder" : "")
+          }`}
         onClick={() => !disabled && setOpen(!open)}
       >
-        {selected ? selected[labelKey] : placeholder}
+        {
+          isMulti
+            ? Array.isArray(value) && value.length > 0
+              ? value.length > 1
+                ? `${value.length} selected`
+                : options
+                  .filter(opt => Array.isArray(value) && value.includes(opt[valueKey]))
+                  .map(opt => opt[labelKey])
+                  .join(", ")
+              : placeholder
+            : selected
+              ? selected[labelKey]
+              : placeholder
+        }
         <span className={`rd-arrow ${open ? "open" : ""}`}>⌄</span>
       </div>
 
       {/* Dropdown Menu */}
-{open && (
-  <div className="rd-menu">
-    
-    {/* OPTIONS */}
- {options.map((opt) => (
-      <div
-  key={opt[valueKey]}
-  className={`rd-item ${
-    value === opt[valueKey] ? "active" : ""
-  }`}
-  onClick={() => {
-    onChange(opt[valueKey]);
-    setOpen(false);
-  }}
->
-  {opt[labelKey]}
-</div>
-    ))}
+      {open && (
+        <div className="rd-menu">
 
-    {/* ✅ ADD INPUT INSIDE DROPDOWN */}
-    {addOptionLabel && (
-      <div className="rd-add-inline" onClick={(e) => e.stopPropagation()}>
-        <input
-          type="text"
-          value={newValue}
-          placeholder={addOptionLabel}
-          onChange={(e) => setNewValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && newValue.trim()) {
-              onAddOptionClick && onAddOptionClick(newValue);
-              setNewValue("");
-            }
-          }}
-        />
-      </div>
-    )}
+          {/* OPTIONS */}
+          {options.map((opt) => (
+            <div
+              key={opt[valueKey]}
+              className={`rd-item ${isMulti
+                  ? (Array.isArray(value) && value.includes(opt[valueKey])) ? "active" : ""
+                  : value === opt[valueKey] ? "active" : ""
+                }`}
+              onClick={() => {
+                if (isMulti) {
+                  if (Array.isArray(value) && value.includes(opt[valueKey])) {
+                    onChange(value.filter(v => v !== opt[valueKey]));
+                  } else {
+                    onChange([...(value || []), opt[valueKey]]);
+                  }
+                } else {
+                  onChange(opt[valueKey]);
+                  setOpen(false);
+                }
+              }}
+            >
+              {isMulti && (
+                <input
+                  type="checkbox"
+                  checked={Array.isArray(value) && value.includes(opt[valueKey])}
+                  readOnly
+                />
+              )}
+              {opt[labelKey]}
+            </div>
+          ))}
 
-  </div>
-)}
+          {/*  ADD INPUT INSIDE DROPDOWN */}
+          {addOptionLabel && (
+            <div className="rd-add-inline" onClick={(e) => e.stopPropagation()}>
+              <input
+                type="text"
+                value={newValue}
+                placeholder={addOptionLabel}
+                onChange={(e) => setNewValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && newValue.trim()) {
+                    onAddOptionClick && onAddOptionClick(newValue);
+                    setNewValue("");
+                  }
+                }}
+              />
+            </div>
+          )}
+
+        </div>
+      )}
     </div>
   );
 };

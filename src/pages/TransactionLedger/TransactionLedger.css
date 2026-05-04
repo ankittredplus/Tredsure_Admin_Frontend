@@ -1,6 +1,5 @@
-.transaction-ledger-page .filter-input-wrapper {
-  margin-left: auto;
-  transform: translateX(-36px); /* move LEFT from right edge */
+.transaction-ledger-page table{
+  margin: 0 32px;
 }
 /* Base */
 .transaction-ledger-page .status {
@@ -35,4 +34,234 @@
 /* On Hold */
 .transaction-ledger-page .status.on-hold {
   color: #3B82F6;
+}
+
+.transaction-ledger-page .th-label {
+  display: flex;
+  align-items: flex-start !important;
+}
+
+.transaction-ledger-page .sort-img {
+  margin-top: 4px !important;
+}
+
+/* ===============================
+   TRANSACTION LEDGER DROPDOWN
+   (SCOPED - NO GLOBAL IMPACT)
+================================= */
+
+.transaction-ledger-page .rd-container {
+  width: 100%;
+  position: relative;
+}
+
+/* SELECT FIELD */
+.transaction-ledger-page .rd-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #0b0f1a;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #ffffff;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.transaction-ledger-page .rd-selected:hover {
+  border-color: #334155;
+}
+
+.transaction-ledger-page .rd-selected {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #aaa !important;
+  cursor: pointer;
+  width: 130px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ARROW */
+.transaction-ledger-page .rd-arrow {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+/* DROPDOWN MENU */
+.transaction-ledger-page .rd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+
+  background: #0b0f1a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+
+  padding: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  z-index: 999;
+}
+
+/* ITEM */
+.transaction-ledger-page .rd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 8px;
+
+  font-size: 13px;
+  color: #d1d5db;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* spacing between items */
+.transaction-ledger-page .rd-item+.rd-item {
+  margin-top: 4px;
+}
+
+/* CHECKBOX */
+.transaction-ledger-page .rd-item input {
+  width: 14px;
+  height: 14px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+/* SCROLLBAR */
+.transaction-ledger-page .rd-menu::-webkit-scrollbar {
+  width: 4px;
+}
+
+.transaction-ledger-page .rd-menu::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 10px;
+}
+
+/* ===============================
+   RESPONSIVENESS
+================================= */
+
+/* Ultra Mobile (320px) */
+@media (max-width: 320px) {
+  .transaction-ledger-page .rd-selected {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .transaction-ledger-page .rd-item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile (480px) */
+@media (max-width: 480px) {
+  .transaction-ledger-page .rd-selected {
+    padding: 9px 10px;
+  }
+
+  .transaction-ledger-page .rd-menu {
+    max-height: 220px;
+  }
+}
+
+/* Tablet (768px) */
+@media (max-width: 768px) {
+  .transaction-ledger-page .rd-menu {
+    max-height: 240px;
+  }
+}
+
+/* Laptop (1024px) */
+@media (max-width: 1024px) {
+  .transaction-ledger-page .rd-selected {
+    font-size: 12.5px;
+  }
+}
+
+/* Desktop (1280px) */
+@media (min-width: 1280px) {
+  .transaction-ledger-page .rd-selected {
+    font-size: 13px;
+  }
+}
+
+/* Large Desktop (1600px) */
+@media (min-width: 1600px) {
+  .transaction-ledger-page .rd-selected {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .transaction-ledger-page .rd-item {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}
+
+/* ===============================
+   FIX DROPDOWN WIDTH (ONLY THIS PAGE)
+================================= */
+
+.transaction-ledger-page .rd-container {
+  position: relative;
+}
+
+/* Increase dropdown width */
+.transaction-ledger-page .rd-menu {
+  width: max-content;
+  /* auto expand based on content */
+  min-width: 220px;
+  /* minimum safe width */
+  max-width: 320px;
+  /* prevent too wide */
+
+  white-space: nowrap;
+  /* prevent text wrapping */
+}
+
+/* Prevent text cutting */
+.transaction-ledger-page .rd-item {
+  white-space: nowrap;
+}
+
+/* Ensure dropdown appears above table overflow */
+.transaction-ledger-page .si-table-card {
+  overflow: visible !important;
+}
+
+/* Hide checkbox only on this page */
+.transaction-ledger-page .rd-item input {
+  display: none;
+}
+
+.transaction-ledger-page .rd-item {
+  padding-left: 14px;
 }
