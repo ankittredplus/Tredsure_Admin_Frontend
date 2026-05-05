@@ -1,13 +1,13 @@
 import "./CreateUserModal.css";
 import { useState, useContext } from "react";
 import { UserContext } from "../../../context/UserContext";
-import UserIcon from "../../../assets/images/user.png";
-import LockIcon from "../../../assets/images/lock.png";
-import MailIcon from "../../../assets/images/mail.png";
-import PhoneIcon from "../../../assets/images/callcalling.png";
-import UploadIcon from "../../../assets/images/upload.png";
-import ManIcon from "../../../assets/images/man.png";
-import DesignationIcon from "../../../assets/images/designation.png";
+import UserIcon from "@assets/images/user.png";
+import LockIcon from "@assets/images/lock.png";
+import MailIcon from "@assets/images/mail.png";
+import PhoneIcon from "@assets/images/callcalling.png";
+import UploadIcon from "@assets/images/upload.png";
+import ManIcon from "@assets/images/man.png";
+import DesignationIcon from "@assets/images/designation.png";
 
 const CreateUserModal = ({ onClose }) => {
   const { addUser } = useContext(UserContext);
@@ -142,7 +142,7 @@ const CreateUserModal = ({ onClose }) => {
             </div>
 
             <div className="cu-field">
-              <label>Designation</label>
+              <label>Designation </label>
               <div className="cu-input">
                 <img src={DesignationIcon} />
                 <input

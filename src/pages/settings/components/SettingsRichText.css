@@ -3,38 +3,59 @@
   border: 1px solid rgba(255,255,255,0.08);
   background: linear-gradient(180deg, #070811, #11121b);
 }
+
 .editor-content {
-  min-height: 220px;
+  height: 220px;
   padding: 18px;
   color: #ffffff;
-
-  /* 🔥 FIX WRAPPING */
   word-break: break-word;
   overflow-wrap: break-word;
   white-space: pre-wrap;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.05);
 }
+
+.editor-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.editor-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+}
+
+.editor-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
 .toolbar-select {
   color: #ffffff;
 }
+
+.settings-editor .ProseMirror:focus {
+  outline: none !important;
+}
+
 /* Editor */
 .toolbar-select {
   max-width: 120px;              /* 👈 FIXED WIDTH */
   height: 180px;             /* match your toolbar height */
   border-radius: 12px;
-
   background: #0f111a;
   border: 1px solid rgba(255,255,255,0.08);
-
   color: #ffffff;
   font-size: 13px;
-
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-
   display: flex;
   align-items: center;
-
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -84,6 +105,7 @@
   position: fixed;
   z-index: 999999;
 }
+
 /* Color Circle */
 .color-circle {
   width: 20px;
@@ -93,54 +115,37 @@
   cursor: pointer;
   padding: 0;
 }
+
 /* Wrapper (this is the key) */
 .setting-input-box {
   display: flex;
   align-items: center;
-
   padding: 10px 26px 10px 10px;
   border-radius: 12px;
-
   background: linear-gradient(180deg, #070811 0%, #11121b 100%);
-
   border: 1px solid;
-  border-image: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.04),
-      rgba(255, 255, 255, 0.1)
-    )
-    1;
-
+  border: 1px solid rgba(255, 255, 255, 0.1);
   width: 100%;
 }
 
-/* Input itself */
+.setting-input-box:focus-within {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
 .setting-input-box input {
   width: 100%;
   background: transparent;
   border: none;
   outline: none;
-
   color: #ffffff;
   font-size: 14px;
 }
 
-/* Placeholder */
 .setting-input-box input::placeholder {
   color: #6b7280;
 }
 
-/* Focus effect (optional but 🔥) */
-.setting-input-box:focus-within {
-  border-image: linear-gradient(
-      to bottom,
-      rgba(34, 197, 94, 0.6),
-      rgba(34, 197, 94, 0.2)
-    )
-    1;
-}
-
-align-icon {
+.align-icon {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -148,7 +153,7 @@ align-icon {
   height: 12px;
 }
 
-/* All lines */
+
 .align-icon span {
   display: block;
   height: 2px;
@@ -208,7 +213,7 @@ align-icon {
 /* Placeholder styling */
 .settings-editor .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  color: #6b7280;   /* grey like your UI */
+  color: #6b7280;
   pointer-events: none;
   float: left;
   height: 0;

@@ -1,7 +1,7 @@
 import "./UserAccess.css";
 import { useState, useEffect, useContext } from "react";
 import { useLocation } from "react-router-dom";
-import DotIcon from "../../assets/images/dot.png";
+import DotToggle from "@components/common/DotToggle/DotToggle";
 import { UserContext } from "../../context/UserContext";
 import { permissionsConfig } from "../../config/permissionsConfig";
 
@@ -122,7 +122,10 @@ const UserAccess = () => {
             {/* MAIN ROW */}
             <div className="ua-row">
               <div className="ua-left">
-                <img src={DotIcon} alt="dot" className="ua-dot" />
+                <DotToggle
+                  active={permissions[item.name]?.view || false}
+                  onClick={() => togglePermission(item.name, "view")}
+                />
                 <span className="ua-name">{item.name}</span>
               </div>
 
@@ -159,7 +162,10 @@ const UserAccess = () => {
                   {/* LEFT */}
                   <div className="ua-left  ua-sub-left">
                     <span className="ua-subname">{sub.name}</span>
-                    <img src={DotIcon} alt="dot" className="ua-dot" />
+                    <DotToggle
+                      active={permissions[item.name]?.[sub.name]?.view || false}
+                      onClick={() => togglePermission(item.name, "view", sub.name)}
+                    />
                   </div>
 
                   {/* RIGHT */}

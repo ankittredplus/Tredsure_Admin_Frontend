@@ -22,7 +22,22 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Add border to the LAST submodule row */
+.ua-sub-row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 18px;
+}
+
+/* For modules WITHOUT submodules, keep border on the main row */
+.ua-row:not(:has(+ .ua-sub-row)) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ua-table>div:last-child .ua-sub-row:last-child,
+.ua-table>div:last-child .ua-row:not(:has(+ .ua-sub-row)) {
+  border-bottom: none;
 }
 
 .ua-sub-row {
@@ -33,7 +48,7 @@
 .ua-sub-left {
   display: flex;
   align-items: center;
-  gap: 16px !important; /* Figma gap */
+  gap: 16px !important;
 
   padding: 4px 13px;
   border-radius: 9px;
@@ -97,6 +112,7 @@
   height: 20px;
   object-fit: contain;
 }
+
 .ua-toggle.active {
   background-color: #1dd75b;
 }

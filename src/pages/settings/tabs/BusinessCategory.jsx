@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../Settings.css";
+import CrossIcon from "@assets/images/cross.png";
 
 export default function BusinessCategory() {
   const [input, setInput] = useState("");
@@ -88,12 +89,12 @@ export default function BusinessCategory() {
           {sortedCategories.map((item) => (
             <div key={item} className="bc-chip">
               {item}
-              <span
+              <img
+                src={CrossIcon}
                 className="bc-delete"
                 onClick={() => handleDelete(item)}
-              >
-                ×
-              </span>
+                alt="remove"
+              />
             </div>
           ))}
         </div>

@@ -42,17 +42,32 @@
   font-size: 14px;
   outline: none;
   transition: 0.2s ease;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.05);
+}
+
+.sla-textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sla-textarea::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.sla-textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+}
+
+.sla-textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
 }
 
 /* placeholder color */
 .sla-textarea::placeholder {
   color: #6b7280;
-}
-
-/* focus effect */
-.sla-textarea:focus {
-  border: 1px solid #22c55e;
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
 }
 
 /* SAVE BUTTON (FIGMA STYLE) */

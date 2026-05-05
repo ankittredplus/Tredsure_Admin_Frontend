@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "../Settings.css";
+import CrossIcon from "@assets/images/cross.png";
 
 export default function Contact() {
   // state
   const [form1, setForm1] = useState({ email: "", phone: "" });
   const [form2, setForm2] = useState({ email: "", phone: "", address: "" });
-
+  const [extraAddresses, setExtraAddresses] = useState([]);
   const [errors1, setErrors1] = useState({});
   const [errors2, setErrors2] = useState({});
 
@@ -57,6 +58,21 @@ export default function Contact() {
     if (validateForm2()) {
       console.log("Form2 valid", form2);
     }
+  };
+
+  const handleAddAddress = () => {
+    setExtraAddresses([...extraAddresses, ""]);
+  };
+
+  const handleExtraAddressChange = (index, value) => {
+    const updated = [...extraAddresses];
+    updated[index] = value;
+    setExtraAddresses(updated);
+  };
+
+  const handleRemoveAddress = (index) => {
+    const updated = extraAddresses.filter((_, i) => i !== index);
+    setExtraAddresses(updated);
   };
 
   return (
@@ -127,19 +143,34 @@ export default function Contact() {
         <textarea
           className="contact-textarea"
           value={form2.address}
-          onChange={(e) =>
-            setForm2({ ...form2, address: e.target.value })
-          }
+          onChange={(e) => setForm2({ ...form2, address: e.target.value })}
         />
         {errors2.address && (
           <p className="contact-error">{errors2.address}</p>
         )}
 
+        {/* Extra addresses appear here on each click */}
+        {extraAddresses.map((addr, index) => (
+          <div key={index} className="extra-address-wrapper">
+            <textarea
+              className="contact-textarea"
+              value={addr}
+              onChange={(e) => handleExtraAddressChange(index, e.target.value)}
+            />
+            <img
+              src={CrossIcon}
+              className="extra-address-remove"
+              onClick={() => handleRemoveAddress(index)}
+              alt="remove"
+            />
+          </div>
+        ))}
+
         <div className="contact-btn-row">
           <button className="contact-btn" onClick={handleSave2}>
             Save
           </button>
-          <button className="contact-btn secondary">
+          <button className="contact-btn secondary" onClick={handleAddAddress}>
             Add Address
           </button>
         </div>
@@ -157,6 +188,7 @@ export default function Contact() {
             <p className="info-sub">For Website</p>
             <p className="info-text">info@tredsure.com</p>
             <p className="info-text">+91 9898807488</p>
+            <p className="info-text">Maple Trade Center, Sal Hospital Road, Nr Surdhara Circle, Thaltej, Ahmedabad-380052, Gujarat</p>
           </div>
 
           <div className="contact-info-box">
@@ -164,6 +196,7 @@ export default function Contact() {
             <p className="info-sub">For Mobile Application</p>
             <p className="info-text">support@tredsure.com</p>
             <p className="info-text">+91 9898807488</p>
+            <p className="info-text">Maple Trade Center, Sal Hospital Road, Nr Surdhara Circle, Thaltej, Ahmedabad-380052, Gujarat</p>
           </div>
         </div>
       </div>
