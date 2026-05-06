@@ -749,7 +749,7 @@
 /* Laptop */
 @media (max-width: 1200px) {
   .contact-container {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 
